@@ -22,6 +22,14 @@ This update replaces 467 terrain/entity chunks in 17 region files. It prioritize
 
 Close Minecraft, extract the ZIP, and run `py Apply-Aracaju-v1.1.py "PATH TO Aracaju 1-1"` with Python 3.9+. The installer verifies the original affected chunks, backs up the affected region files and preserves untouched chunks. Use a fresh v1.0 copy; the installer refuses to overwrite changed chunks. The installer and chunk integrity have been tested offline, but the updated world has not been opened in a Minecraft client.
 
+## v1.2 — citywide detail update (26 December 2026)
+
+[Download or build v1.2](https://github.com/MRed1987/Aracaju/tree/main/v1.2) (reproducible builder for a fresh v1.1 world; requires Linux or WSL with Python, g++ and zlib).
+
+All 1,391,718 terrain chunks were examined. The procedural material pass changed 200,818 chunks, including asphalt, sidewalks, roof finishes and rooftop utilities. A further 13 public landmarks were individually modelled or refined, including Batistão, Ponte Aracaju–Barra dos Coqueiros, the historic centre, public parks, airport and shopping centres. All 893 protected terrain/entity chunks around the previously modelled landmarks remain byte-identical to v1.1. The underlying geographic footprint and horizontal scale are unchanged.
+
+The complete prebuilt v1.2 save is available separately from the project owner. The builder in this repository is a small reproducible update rather than the multi-gigabyte save. Details, installation instructions and limitations are in the [v1.2 README](v1.2/README.md).
+
 ## Data and acknowledgements
 
 Generated with [Arnis 3.6.0](https://github.com/louis-e/arnis). Municipal boundary: [IBGE](https://www.ibge.gov.br/cidades-e-estados/se/aracaju.html). Geographic data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Overture Maps Foundation, Mapterhorn/Copernicus GLO-30, ESA WorldCover, and Meta/WRI.
