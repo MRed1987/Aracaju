@@ -1,0 +1,34 @@
+{
+  "terrain_chunks": 1391718,
+  "changed_terrain_region_files": 695,
+  "protected_chunks_verified_unchanged_outside_manual_zones": 6725,
+  "new_display_entities_verified": 2454,
+  "tour_destinations": 22,
+  "game_version": "1.21.4",
+  "street_pass": {
+    "chunks_examined": 1391718,
+    "chunks_changed": 132876,
+    "asphalt_blocks": 89388,
+    "sidewalk_blocks": 748287
+  },
+  "local": {
+    "local_asphalt": 5319,
+    "entities_replaced": 218,
+    "crab_rebuilt": 1,
+    "fine_palms": 12,
+    "lights": 17,
+    "block_edits": 6148,
+    "entities_added": 2454,
+    "parasols": 15,
+    "table_sets": 13,
+    "extra_loungers": 3,
+    "pitu_table_settings": 8,
+    "pitu_new_tables": 4,
+    "tour_boat": 1,
+    "manual_chunks": 109,
+    "final_visual_check_edits": 312,
+    "final_visual_check_chunks": 7
+  },
+  "texture_count": 112,
+  "water_animation_frames": 16
+}
