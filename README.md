@@ -6,11 +6,21 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Coverage: all of Aracaju municipality plus surrounding areas (approximately 356 km²)
 - Generated chunks: 1,391,718
 - Game mode: Creative
-- Minecraft Java Edition 1.21.4 or newer (no mods required; keep bundled datapacks)
+- Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download and installation
+## Download — Ultimate Edition v2.0.0 (27 December 2026)
 
-Download **all four ZIP archives** from [Releases](https://github.com/MRed1987/Aracaju/releases). Extract them into the same directory so that they form a single `Aracaju 1-1` folder. Move this folder into your Minecraft saves directory (Windows: `%APPDATA%\.minecraft\saves`), then select the world in Singleplayer.
+**[Download the complete standalone world — Aracaju_Ultimate_v2.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.0.0/Aracaju_Ultimate_v2.0.zip)** (1.34 GiB / 1.44 GB; no older files or patches needed). [Release notes and assets](https://github.com/MRed1987/Aracaju/releases/tag/v2.0.0).
+
+Extract the ZIP and move `saves/Aracaju Ultimate` to your Minecraft saves folder (Windows: `%APPDATA%\.minecraft\saves`). Open Minecraft Java Edition **1.21.4** → Singleplayer → Aracaju 1:1 — Ultimate Edition. Keep the bundled datapacks. Type `/function aracaju:tour` to access 20 aerial viewpoints.
+
+This complete release integrates v1.1–v1.3, adds 255 palms across 108 mapped public parks/squares, additional landmark detailing, 37 lamps, 14 benches, two boats, and 105 original 128-pixel material textures. Includes Danish and English installation guides and preview renders. The full archive passed ZIP integrity verification and the uploaded GitHub SHA-256 matches `97eb68bd7cd9f0887dd48741070f9c8a00617ff2e4e5bfc3dd297e9894f67654`.
+
+[Technical notes](v2.0/README.md).
+
+### Older versions (optional)
+
+The original v1.0 release consists of four ZIP archives. Earlier incremental patches below are retained for archival purposes; they are not required for Ultimate Edition.
 
 The world was generated from geographic data; building appearances, heights and interiors are approximate where source data is incomplete. Chunk and archive integrity were checked, but the world has not been tested inside the Minecraft client.
 
@@ -28,7 +38,7 @@ Close Minecraft, extract the ZIP, and run `py Apply-Aracaju-v1.1.py "PATH TO Ara
 
 All 1,391,718 terrain chunks were examined. The procedural material pass changed 200,818 chunks, including asphalt, sidewalks, roof finishes and rooftop utilities. A further 13 public landmarks were individually modelled or refined, including Batistão, Ponte Aracaju–Barra dos Coqueiros, the historic centre, public parks, airport and shopping centres. All 893 protected terrain/entity chunks around the previously modelled landmarks remain byte-identical to v1.1. The underlying geographic footprint and horizontal scale are unchanged.
 
-The complete prebuilt v1.2 save is available separately from the project owner. The builder in this repository is a small reproducible update rather than the multi-gigabyte save. Details, installation instructions and limitations are in the [v1.2 README](v1.2/README.md).
+The prebuilt v1.2 changes are included in the complete v2.0 release. The builder in this repository is a small reproducible update rather than the multi-gigabyte save. Details, installation instructions and limitations are in the [v1.2 README](v1.2/README.md).
 
 ## v1.3 — Urban Edition (27 December 2026)
 
