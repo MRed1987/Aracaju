@@ -30,6 +30,12 @@ All 1,391,718 terrain chunks were examined. The procedural material pass changed
 
 The complete prebuilt v1.2 save is available separately from the project owner. The builder in this repository is a small reproducible update rather than the multi-gigabyte save. Details, installation instructions and limitations are in the [v1.2 README](v1.2/README.md).
 
+## v1.3 — Urban Edition (27 December 2026)
+
+[Download the v1.3 incremental patch and optional Aracaju Urban 64 texture pack](https://github.com/MRed1987/Aracaju/tree/main/v1.3).
+
+The patch refines 72 terrain/entity chunks in 9 region files, with 9,086 block edits, 154 additional display entities and 99 new invisible light blocks. Cleans up residual original geometry at three historic facades and the bridge's main navigation span. Includes 82 original 64×64 material textures for Minecraft Java 1.21.4. The v1.3 installer was tested against the original v1.2 chunks and verifies checksum matches before writing; untouched chunks were verified. The Minecraft client and texture pack have not been tested in-game.
+
 ## Data and acknowledgements
 
 Generated with [Arnis 3.6.0](https://github.com/louis-e/arnis). Municipal boundary: [IBGE](https://www.ibge.gov.br/cidades-e-estados/se/aracaju.html). Geographic data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Overture Maps Foundation, Mapterhorn/Copernicus GLO-30, ESA WorldCover, and Meta/WRI.
