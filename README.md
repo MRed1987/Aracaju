@@ -8,15 +8,21 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Ultimate Edition v2.0.0 (27 December 2026)
+## Download — Ultimate Coast Edition v2.1.0
 
-**[Download the complete standalone world — Aracaju_Ultimate_v2.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.0.0/Aracaju_Ultimate_v2.0.zip)** (1.34 GiB / 1.44 GB; no older files or patches needed). [Release notes and assets](https://github.com/MRed1987/Aracaju/releases/tag/v2.0.0).
+**[Download the complete standalone world — Aracaju_Ultimate_Coast_v2.1.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.1.0/Aracaju_Ultimate_Coast_v2.1.zip)** (1.35 GiB / 1.45 GB; no older files or patches needed). [Release notes and all preview images](https://github.com/MRed1987/Aracaju/releases/tag/v2.1.0).
 
-Extract the ZIP and move `saves/Aracaju Ultimate` to your Minecraft saves folder (Windows: `%APPDATA%\.minecraft\saves`). Open Minecraft Java Edition **1.21.4** → Singleplayer → Aracaju 1:1 — Ultimate Edition. Keep the bundled datapacks. Type `/function aracaju:tour` to access 20 aerial viewpoints.
+Extract the ZIP, back up an older save if it uses the same folder name, and move `saves/Aracaju Ultimate` into your Minecraft saves directory (Windows: `%APPDATA%\.minecraft\saves`). Use Java Edition **1.21.4** → Singleplayer → Aracaju 1:1 — Ultimate Coast Edition. Keep the included `arnis_tall` datapack. Type `/function aracaju:tour` to access 22 aerial viewpoints.
 
-This complete release integrates v1.1–v1.3, adds 255 palms across 108 mapped public parks/squares, additional landmark detailing, 37 lamps, 14 benches, two boats, and 105 original 128-pixel material textures. Includes Danish and English installation guides and preview renders. The full archive passed ZIP integrity verification and the uploaded GitHub SHA-256 matches `97eb68bd7cd9f0887dd48741070f9c8a00617ff2e4e5bfc3dd297e9894f67654`.
+v2.1 examined all 1,391,718 terrain chunks: 132,876 citywide chunks refined, 89,388 asphalt and 748,287 pavement edits, plus 6,148 additional local block edits, 2,454 new detailed block displays, 112 original 128-pixel material textures and 16-frame still-water animation. The full ZIP passed integrity verification and the uploaded Github SHA-256 matches `7fd485cd4ad298c5dc3b66788c72b0dad8fb122fc0439c59e5cd7c69593ef4e1`.
 
-[Technical notes](v2.0/README.md).
+Preview renders (actual saved geometry, not client screenshots): [Caranguejo](https://github.com/MRed1987/Aracaju/releases/download/v2.1.0/Aracaju_v2.1_Caranguejo.png) · [Aruanã](https://github.com/MRed1987/Aracaju/releases/download/v2.1.0/Aracaju_v2.1_Aruana.png) · [Pitú](https://github.com/MRed1987/Aracaju/releases/download/v2.1.0/Aracaju_v2.1_Pitu.png) · [Ilha dos Namorados](https://github.com/MRed1987/Aracaju/releases/download/v2.1.0/Aracaju_v2.1_Ilha.png) · [Centro](https://github.com/MRed1987/Aracaju/releases/download/v2.1.0/Aracaju_v2.1_Centro.png).
+
+[Technical notes and validation](v2.1/README.md).
+
+### v2.0 — Ultimate Edition
+
+The [complete v2.0 standalone world](https://github.com/MRed1987/Aracaju/releases/tag/v2.0.0) is retained as a previous version. Its citywide improvements, 255 palms across 108 mapped parks/squares, additional landmarks and original resource pack are integrated in v2.1. [v2.0 technical notes](v2.0/README.md).
 
 ### Older versions (optional)
 
