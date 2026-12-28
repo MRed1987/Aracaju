@@ -1,0 +1,114 @@
+name: Build, audit and publish Aracaju v2.8
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v28.yml']
+permissions:
+  contents: write
+concurrency:
+  group: aracaju-publish-v2-8
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'MRed1987/Aracaju'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile independent audit and test synthetic region
+        run: |
+          set -euo pipefail
+          python -m pip install numpy pillow
+          g++ -std=c++17 -O3 -pthread v2.8/renew.cpp -lz -o renew
+          g++ -std=c++17 -O3 -pthread v2.8/verify.cpp -lz -o verify
+          python v2.8/test_fixture.py "$PWD/renew" "$PWD/verify"
+      - name: Download exact validated v2.7 release
+        run: |
+          gh release download v2.7.0 --pattern Aracaju_Ultimate_Coast_Festival_v2.7.zip
+          echo '4409080e05fe734853e6aea08fdaf8c64ec0785ebcb17de2ab9a3c02342bcbc1  Aracaju_Ultimate_Coast_Festival_v2.7.zip' | sha256sum -c
+      - name: Extract terrain and protect every existing landmark and entity chunk
+        run: python v2.8/prepare.py Aracaju_Ultimate_Coast_Festival_v2.7.zip build-v28
+      - name: Audit all 1.39 million world chunks and renew safe interiors and facades
+        run: |
+          set -euo pipefail
+          ./renew build-v28/source build-v28/built build-v28/protected_chunks.txt 4 | tee build-v28/build.log
+      - name: Compare every changed block and every protected chunk independently
+        run: |
+          set -euo pipefail
+          ./verify build-v28/source build-v28/built build-v28/protected_chunks.txt 4 | tee build-v28/verify.log
+      - name: Assemble verified changes and render actual before/after geometry
+        run: python v2.8/assemble.py Aracaju_Ultimate_Coast_Festival_v2.7.zip build-v28
+      - name: Download and verify official Minecraft Java 1.21.4 server
+        run: |
+          curl -fL --retry 2 -o server-1.21.4.jar https://piston-data.mojang.com/v1/objects/4707d00eb834b446575d89a61a11b5d548d8c001/server.jar
+          echo '4707d00eb834b446575d89a61a11b5d548d8c001  server-1.21.4.jar' | sha1sum -c
+      - name: Test real changed chunks in private official server
+        env:
+          ACCEPT_MOJANG_EULA: '1'
+        run: python v2.8/test_server.py Aracaju_Ultimate_Coast_Festival_v2.7.zip build-v28 server-1.21.4.jar
+      - name: Package complete standalone world and verify archive
+        run: python v2.8/assemble.py Aracaju_Ultimate_Coast_Festival_v2.7.zip build-v28 --package
+      - name: Publish only fully verified v2.8
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd build-v28
+          cp overlay/previews/Aracaju_v2.8_*.png .
+          cp overlay/renewal_validation.json overlay/renewal_region_audit.tsv .
+          python ../v2.8/release_notes.py
+          release_json=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -c '.[] | select(.tag_name=="v2.8.0")' | head -n1)
+          if [[ -z "$release_json" ]]; then
+            release_json=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" -f tag_name=v2.8.0 -f target_commitish="$GITHUB_SHA" -f name='Aracaju 1:1 — Citywide Renewal Edition v2.8.0' -f body="$(cat release-notes.md)" -F draft=true -F prerelease=false)
+          fi
+          release_id=$(jq -r '.id' <<< "$release_json")
+          if [[ "$(jq -r '.draft' <<< "$release_json")" != true ]]; then
+            echo "v2.8.0 already published; refusing to replace published assets."
+            exit 1
+          fi
+          for file in Aracaju_Ultimate_Citywide_Renewal_v2.8.zip Aracaju_v2.8_interior_before_after.png Aracaju_v2.8_coverage.png renewal_validation.json renewal_region_audit.tsv server_test_results.json release_validation.json; do
+            expected_size=$(stat -c %s "$file")
+            expected_sha="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            asset=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" --jq ".[] | select(.name==\"$file\")")
+            if [[ -n "$asset" ]]; then
+              if [[ "$(jq -r '.state' <<< "$asset")" == uploaded && "$(jq -r '.size' <<< "$asset")" == "$expected_size" && "$(jq -r '.digest' <<< "$asset")" == "$expected_sha" ]]; then
+                echo "Already verified: $file"
+                continue
+              fi
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$(jq -r '.id' <<< "$asset")"
+            fi
+            curl --fail-with-body --silent --show-error --max-time 1200 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" \
+              -H "Accept: application/vnd.github+json" \
+              --data-binary "@$file" \
+              "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$release_id/assets?name=$file" > asset.json
+            jq -e --arg name "$file" --arg digest "$expected_sha" --argjson size "$expected_size" '.name==$name and .size==$size and .state=="uploaded" and (.digest==$digest or .digest==null)' asset.json
+          done
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$release_id" -F draft=false -F prerelease=false -f make_latest=true -f body="$(cat release-notes.md)" --jq '.html_url'
+      - name: Save diagnostic audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v28-audit-reports
+          path: |
+            build-v28/build.log
+            build-v28/verify.log
+            build-v28/protection.json
+            build-v28/built/regional_audit.tsv
+            build-v28/server_test_results.json
+            build-v28/release_validation.json
+            build-v28/minecraft_server_test.log
+            build-v28/overlay/renewal_validation.json
+            build-v28/overlay/previews/*.png
+          if-no-files-found: warn
