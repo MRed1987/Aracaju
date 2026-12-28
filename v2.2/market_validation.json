@@ -1,0 +1,63 @@
+{
+  "base": "v2.1.0",
+  "base_sha256": "7fd485cd4ad298c5dc3b66788c72b0dad8fb122fc0439c59e5cd7c69593ef4e1",
+  "terrain_chunks": 109,
+  "entity_chunks": 81,
+  "block_edit_operations": 74968,
+  "new_block_displays": 5500,
+  "new_text_displays": 16,
+  "counts": {
+    "antonio_franco": 974,
+    "stalls_spice": 19,
+    "stalls_craft": 33,
+    "antonio_franco_text": 2,
+    "thales_ferraz": 413,
+    "thales_ferraz_text": 1,
+    "passarela_das_flores": 380,
+    "stalls_flowers": 14,
+    "passarela_das_flores_text": 4,
+    "maria_virginia_leite_franco": 2186,
+    "stalls_fruit": 27,
+    "stalls_fish": 23,
+    "maria_virginia_leite_franco_text": 3
+  },
+  "thales_footprint_m2": 2294,
+  "albano_footprint_m2": 11397,
+  "coordinates": {
+    "antonio": [
+      5967,
+      -11632
+    ],
+    "thales": [
+      5967,
+      -11732
+    ],
+    "flowers": [
+      5967,
+      -11678
+    ],
+    "albano": [
+      5960,
+      -11920
+    ]
+  },
+  "verified_new_entity_uuids": 5516,
+  "affected_files": [
+    "entities/r.11.-23.mca",
+    "entities/r.11.-24.mca",
+    "region/r.11.-23.mca",
+    "region/r.11.-24.mca"
+  ],
+  "verified_heightmap_bits": 12,
+  "new_tour_destinations": 5,
+  "tour_destinations": 27,
+  "verified_arrival_positions": 5,
+  "terrain_chunk_locations_preserved": true,
+  "in_game_tested": false,
+  "additional_permanent_stalls": 66,
+  "total_stalls": 182,
+  "albano_light_fixtures": 138,
+  "polish_block_edit_operations": 474,
+  "unchanged_mca_files_crc_verified": 1463,
+  "changed_region_locations_verified": 2048
+}
