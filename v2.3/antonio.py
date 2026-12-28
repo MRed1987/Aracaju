@@ -33,7 +33,7 @@ def beam(a,b,w,mat,depth=None,group='architecture'):
  yy=v/L;aux=np.array([0.,0.,1.]) if abs(yy[2])<.95 else np.array([1.,0.,0.]);xx=np.cross(yy,aux);xx/=np.linalg.norm(xx);zz=np.cross(xx,yy);display((a+b)/2,(w,L+.012,depth or w),mat,np.column_stack([xx,yy,zz]),group)
 def text(p,msg,scale,yaw,colour='white'):
  p=world(p);ident=uuid.uuid5(uuid.NAMESPACE_URL,'aracaju-v23-antonio/text/'+str(len(text_ids)))
- e={'id':T(8,'minecraft:text_display'),'UUID':T(11,ident.bytes),'Pos':T(9,(6,p.tolist())),'Rotation':T(9,(5,[float(yaw),0.])), 'Tags':T(9,(8,['aracaju_v23','antonio_franco'])),'NoGravity':T(1,1),'Invulnerable':T(1,1),'text':T(8,json.dumps({'text':msg,'color':colour,'bold':True},ensure_ascii=False)),'billboard':T(8,'fixed'),'background':T(3,0),'shadow':T(1,0),'see_through':T(1,0),'line_width':T(3,450),'transformation':T(10,{'translation':T(9,(5,[0.,0.,0.])),'scale':T(9,(5,[scale]*3)),'left_rotation':T(9,(5,[0.,0.,0.,1.])),'right_rotation':T(9,(5,[0.,0.,0.,1.]))}),'view_range':T(5,2.0)}
+ e={'id':T(8,'minecraft:text_display'),'UUID':T(11,ident.bytes),'Pos':T(9,(6,p.tolist())),'Rotation':T(9,(5,[float(-yaw),0.])), 'Tags':T(9,(8,['aracaju_v23','antonio_franco'])),'NoGravity':T(1,1),'Invulnerable':T(1,1),'text':T(8,json.dumps({'text':msg,'color':colour,'bold':True},ensure_ascii=False)),'billboard':T(8,'fixed'),'background':T(3,0),'shadow':T(1,0),'see_through':T(1,0),'line_width':T(3,450),'transformation':T(10,{'translation':T(9,(5,[0.,0.,0.])),'scale':T(9,(5,[scale]*3)),'left_rotation':T(9,(5,[0.,0.,0.,1.])),'right_rotation':T(9,(5,[0.,0.,0.,1.]))}),'view_range':T(5,2.0)}
  W.add_entity(p[0],p[2],e);text_ids.append(ident.bytes)
 def frame(i,o=(0,0,0),group='architecture'):
  R=rot(i);o=np.array(o,float)
