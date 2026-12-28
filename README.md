@@ -8,7 +8,19 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — City Life Edition v2.6.0
+## Download — Coast & São João Edition v2.7.0
+
+**[Download the complete standalone world — Aracaju_Ultimate_Coast_Festival_v2.7.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.7.0/Aracaju_Ultimate_Coast_Festival_v2.7.zip)** (1.46 GiB / 1.57 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v2.7.0). Minecraft Java Edition **1.21.4**; no mods, prior versions or external patches needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- 8 moving cyclists, 7 additional moving boats, 6 moving beach pedestrians and 4 animated dancing couples.
+- 27 beach groups, 15 towel groups, 45 seated guests (18 on previously modeled public dining cushions), 2 simulated São João squares, 4 food stalls, 4 vanilla merchants with 12 trade offers, and 8 real light-block locations.
+- 30 new original models, 134 new entities and 773.8 m of checked routes; all 53 earlier vehicles and 1,432 original terrain region entries preserved. Use `/trigger coast_menu` for destinations and pause/resume.
+- Representative actual Minecraft 1.21.4 server tests verified boat, bike, dancer and beach pedestrian motion, normal game-tick boat motion, pause, guest pose changes, native merchant trade data and actual light. Full ZIP CRC validation passed. Client graphics, FPS and physical boarding/trading UI are not tested; routes and festival layouts are simulated.
+- [Coastal route map](https://github.com/MRed1987/Aracaju/releases/download/v2.7.0/Aracaju_v2.7_coastal_network.png) · [Model preview](https://github.com/MRed1987/Aracaju/releases/download/v2.7.0/Aracaju_v2.7_models.png) · [Technical notes](v2.7/README.md) · [Server test results](https://github.com/MRed1987/Aracaju/releases/download/v2.7.0/server_test_results.json) · [Archive verification](https://github.com/MRed1987/Aracaju/releases/download/v2.7.0/release_validation.json). Previews are offline renders, not in-game screenshots.
+
+Published ZIP SHA-256: `4409080e05fe734853e6aea08fdaf8c64ec0785ebcb17de2ab9a3c02342bcbc1`.
+
+### Previous version — City Life Edition v2.6.0
 
 **[Download the complete standalone world — Aracaju_Ultimate_City_Life_v2.6.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.6.0/Aracaju_Ultimate_City_Life_v2.6.zip)** (1.46 GiB / 1.57 GB). [Release notes and previews](https://github.com/MRed1987/Aracaju/releases/tag/v2.6.0). Minecraft Java Edition **1.21.4**; no previous release, mods or external patches needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
