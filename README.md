@@ -8,7 +8,20 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Ultimate Living City Edition v2.4.0
+## Download — Living Traffic Edition v2.5.0
+
+**[Download the complete standalone world — Aracaju_Ultimate_Living_Traffic_v2.5.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.5.0/Aracaju_Ultimate_Living_Traffic_v2.5.zip)** (1.46 GiB / 1.56 GB). [Release notes and previews](https://github.com/MRed1987/Aracaju/releases/tag/v2.5.0).
+
+Minecraft Java Edition **1.21.4** only; no mods or external patches. Extract the ZIP and move `saves/Aracaju Ultimate` into your saves directory after backing up any previous edition. Keep the included datapacks and embedded resource pack. Open `/function aracaju:tour` or `/trigger traffic_menu`.
+
+- **53 moving vehicles** (15 buses, 28 cars, 8 horse-drawn carts, 2 boats), 26 closed routes in 14 districts, 6,573.8 m of paths, 8,409 animation keyframes.
+- Ten original vehicle models and four AI villagers near Mercado Antônio Franco. All 1,432 original terrain region files retained unchanged, including all earlier architectural and interior detail.
+- **Tested with the official Minecraft Java 1.21.4 server:** representative bus, car, cart and boat all changed position and preserved model components; 26,291 offline swept-surface checks. Actual player boarding, client graphics and FPS remain untested; vehicles are moving displays, not physically steerable cars. 
+- [Vehicle model preview](https://github.com/MRed1987/Aracaju/releases/download/v2.5.0/Aracaju_v2.5_vehicles.png) · [Route map](https://github.com/MRed1987/Aracaju/releases/download/v2.5.0/Aracaju_v2.5_routes.png) · [Technical notes](v2.5/README.md) · [Server test results](v2.5/server_test_results.json).
+
+The complete ZIP passed full integrity verification, and its GitHub SHA-256 matches `110fec6bc681e039992c52a8041360daa752d12d6fcbe420fbc343a75b1142cd`.
+
+### Previous version — Ultimate Living City Edition v2.4.0
 
 **[Download the complete standalone world — Aracaju_Ultimate_Living_City_v2.4.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.4.0/Aracaju_Ultimate_Living_City_v2.4.zip)** (1.45 GiB / 1.56 GB; no older files or patches needed). [Release notes and all five new preview images](https://github.com/MRed1987/Aracaju/releases/tag/v2.4.0).
 
