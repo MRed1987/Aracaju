@@ -8,7 +8,17 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Coast & São João Edition v2.7.0
+## Download — Citywide Renewal Edition v2.8.0
+
+**[Download the complete standalone world — Aracaju_Ultimate_Citywide_Renewal_v2.8.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.8.0/Aracaju_Ultimate_Citywide_Renewal_v2.8.zip)** (1.57 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v2.8.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- All 1,391,718 terrain chunks audited; 125,180 detected floor areas received new furniture. 379,406 new furniture blocks, 76,605 decorative accents, 31,915 invisible lights, 1,695 inferred glazing blocks and 3,838 same-colour roof material replacements.
+- 88,274 modified chunks, 7,773 protected chunks unchanged, 45 existing entity region files intact. Independent block/NBT verification and private official Minecraft 1.21.4 server tests passed. 14,156 detected areas remained without recognized furniture; uncertain candidates excluded. Procedural layouts and inferred glazing are not a measured survey.
+- [Before/after cutaways](https://github.com/MRed1987/Aracaju/releases/download/v2.8.0/Aracaju_v2.8_interior_before_after.png) · [Whole-city audit map](https://github.com/MRed1987/Aracaju/releases/download/v2.8.0/Aracaju_v2.8_coverage.png) · [Validation report](https://github.com/MRed1987/Aracaju/releases/download/v2.8.0/renewal_validation.json) · [Technical notes](v2.8/README.md).
+
+Published ZIP SHA-256: `07e71278a8500527216c807b18e687681687bda1e7c7d567a7840056a636ac26`. Previews are offline renderings; client FPS and visuals have not been tested.
+
+### Previous version — Coast & São João Edition v2.7.0
 
 **[Download the complete standalone world — Aracaju_Ultimate_Coast_Festival_v2.7.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.7.0/Aracaju_Ultimate_Coast_Festival_v2.7.zip)** (1.46 GiB / 1.57 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v2.7.0). Minecraft Java Edition **1.21.4**; no mods, prior versions or external patches needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
