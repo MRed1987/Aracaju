@@ -1,0 +1,517 @@
+{
+  "base_url": "https://github.com/MRed1987/Aracaju/releases/download/v2.5.0/Aracaju_Ultimate_Living_Traffic_v2.5.zip",
+  "base_sha256": "110fec6bc681e039992c52a8041360daa752d12d6fcbe420fbc343a75b1142cd",
+  "output_name": "Aracaju_Ultimate_City_Life_v2.6.zip",
+  "output_sha256": "154039ce7e20d531ae06aaa553dbcc0a80e6d84eb88fc39931911d7fb70fd7e0",
+  "output_size": 1568230980,
+  "parts": [
+    {
+      "name": "patch-000.bin",
+      "sha256": "b3516e05ba59e1f5bbf5f427f0a287ce8930bc43578c0aaefd86206f4ff1805c",
+      "size": 131072
+    },
+    {
+      "name": "patch-001.bin",
+      "sha256": "ba34d652f55543418c2bde693abb22c5486c9f8889e4a19c106db943950a153a",
+      "size": 131072
+    },
+    {
+      "name": "patch-002.bin",
+      "sha256": "b9cee0fa40d947e94bb5b10faa0f67550a1ccea9bc4a04b916b87dee92f46a0a",
+      "size": 131072
+    },
+    {
+      "name": "patch-003.bin",
+      "sha256": "fcf157c40273e3f4b2788b5f1534b5565ada66ae97e163d917adc3b1a2ca3dc7",
+      "size": 131072
+    },
+    {
+      "name": "patch-004.bin",
+      "sha256": "f370c930e54666d66d29e0741445d66dcbd7c2c94ca475792dc8ac564eb6b92b",
+      "size": 131072
+    },
+    {
+      "name": "patch-005.bin",
+      "sha256": "0a7d25df614d390a611c12443bb61587d8708ed18553b7a99050b1bb85c7c367",
+      "size": 131072
+    },
+    {
+      "name": "patch-006.bin",
+      "sha256": "ea45627d4b3cadbf1c274e72b01a02b2bb7a3f1f5149f31c8836392d4aea6b36",
+      "size": 131072
+    },
+    {
+      "name": "patch-007.bin",
+      "sha256": "9fe1a46ffcd87559598e4b968b7145ac6bcda7919fbf85182cfb837f473f3e12",
+      "size": 131072
+    },
+    {
+      "name": "patch-008.bin",
+      "sha256": "8c3663026e034ff06baf98b1297c8b1ccd7e73917310656bca226431b9bbf674",
+      "size": 131072
+    },
+    {
+      "name": "patch-009.bin",
+      "sha256": "e505519ba5ac83a3048a9f289740c00b6f9c5666e78f1800e63d8188c601609c",
+      "size": 131072
+    },
+    {
+      "name": "patch-010.bin",
+      "sha256": "6f66c14eb3e0cc44b70844d36428e32913ae45a0ea83a9b47663527c1b25aa1f",
+      "size": 131072
+    },
+    {
+      "name": "patch-011.bin",
+      "sha256": "2c6e8147dd19ab3cde3519d6a2afe9f9635dcaa38583ba6775a2593a66b420f8",
+      "size": 131072
+    },
+    {
+      "name": "patch-012.bin",
+      "sha256": "12015be32cbef0e244bff819234b20f31ec8fc196166925ac810f57cfe85acf2",
+      "size": 131072
+    },
+    {
+      "name": "patch-013.bin",
+      "sha256": "7db10e7a78fef060b4d9dbc5e44d4f4774a24a9a4eb0fe46cdc04e45886597b6",
+      "size": 131072
+    },
+    {
+      "name": "patch-014.bin",
+      "sha256": "ad01afd71a67495c6e39216441120859d3de2c02bbeb94378da7712325f28c34",
+      "size": 131072
+    },
+    {
+      "name": "patch-015.bin",
+      "sha256": "de784fd188992882b4bd8d2170e170d4ec660c3c031ce122e7f4e049783c4dc7",
+      "size": 131072
+    },
+    {
+      "name": "patch-016.bin",
+      "sha256": "5e07927b3ed75a8c027e340af81fa61477ed371ef83b9dd094a4c0a669056de7",
+      "size": 131072
+    },
+    {
+      "name": "patch-017.bin",
+      "sha256": "bad25888bbc35c3ce26439e46aaf5bdc84da4583c50256dea36f43bd4f637a53",
+      "size": 131072
+    },
+    {
+      "name": "patch-018.bin",
+      "sha256": "90e0deaff4e698515f3fb08b1a48b4d2dbdba7f9f100342d046198f29c035296",
+      "size": 131072
+    },
+    {
+      "name": "patch-019.bin",
+      "sha256": "1900d8abaf3cae139ef579b31b0db6b33b3b205581453b4ce8e3bcbf733fec7f",
+      "size": 131072
+    },
+    {
+      "name": "patch-020.bin",
+      "sha256": "7d0599d30dd901a1024260a73ba5b4c978696d6d34641e184af924bc1ccda60e",
+      "size": 131072
+    },
+    {
+      "name": "patch-021.bin",
+      "sha256": "008b19d36b182dff1e989c1005fc366db00a64606d7f109a82c565e1b0622d45",
+      "size": 131072
+    },
+    {
+      "name": "patch-022.bin",
+      "sha256": "d973f21878d9762f1b2af798929ff260937f7656522dd619e5fb42cd0378fa09",
+      "size": 131072
+    },
+    {
+      "name": "patch-023.bin",
+      "sha256": "7dc3cbbdcd9c4939e59071c83b670c75038e6e8109b45b1f0ce57662ed94285e",
+      "size": 131072
+    },
+    {
+      "name": "patch-024.bin",
+      "sha256": "f52599dd941c16000152a1f32f07daa12dba407437e16b8f321522ef82b52468",
+      "size": 131072
+    },
+    {
+      "name": "patch-025.bin",
+      "sha256": "10fa71f6624d5e664794182fe8c29c3d926047020ddebcbc2116aa3b7990681a",
+      "size": 131072
+    },
+    {
+      "name": "patch-026.bin",
+      "sha256": "b0e60baf85ed9457ae5a06c44847dfe352da14a1dca065760fff3f70e3045464",
+      "size": 131072
+    },
+    {
+      "name": "patch-027.bin",
+      "sha256": "46388096766bb2af9bbac097237e4c1f64924ede66a3e29ec70618858efea7d0",
+      "size": 131072
+    },
+    {
+      "name": "patch-028.bin",
+      "sha256": "fa8cadf7aa9208dada8953be077485e0f9880e0a1f6795d51858a11c84bb0afe",
+      "size": 131072
+    },
+    {
+      "name": "patch-029.bin",
+      "sha256": "db0e867cfbb0ddac9295d74079343b37282d0e139737ae374f4f2accce31162c",
+      "size": 131072
+    },
+    {
+      "name": "patch-030.bin",
+      "sha256": "0ee62dc01dc2b6717bc72033ed54dc2480999e62aa925374c37d6be9e90c056d",
+      "size": 131072
+    },
+    {
+      "name": "patch-031.bin",
+      "sha256": "e462467e7e45a16ad362abc3bc3e6d0fb299018454c86ac6a71a558250c074b3",
+      "size": 131072
+    },
+    {
+      "name": "patch-032.bin",
+      "sha256": "1132c2f10ea86ca0b4611e1b6da98ff93bb69fb5b7595bb46b4b1987ff778b38",
+      "size": 131072
+    },
+    {
+      "name": "patch-033.bin",
+      "sha256": "445e306896fe0fbb71fa838d8c44b5d779556a4980559c54f2c2f2a392718fd4",
+      "size": 131072
+    },
+    {
+      "name": "patch-034.bin",
+      "sha256": "7982c2fe1a65d1f71d48bceed2538ec1ca674f845774eca8a5bd3e0704120be0",
+      "size": 131072
+    },
+    {
+      "name": "patch-035.bin",
+      "sha256": "aa7fe9f62397316fef56225ede0a8a7a199d18292facee3cb6d633420e608e54",
+      "size": 131072
+    },
+    {
+      "name": "patch-036.bin",
+      "sha256": "6e88086343f530972cbedf98262399bd91de0457c3ec3c26a3a11be53c2e9f50",
+      "size": 131072
+    },
+    {
+      "name": "patch-037.bin",
+      "sha256": "1d038560f7f45507d50d0a3225af3fc31a44253a6b6594f9d5794dddd1cdf235",
+      "size": 131072
+    },
+    {
+      "name": "patch-038.bin",
+      "sha256": "dbd52f465bbb94267460b887e9b3d5ae300296f2fd91d4069be313ac3439c86d",
+      "size": 131072
+    },
+    {
+      "name": "patch-039.bin",
+      "sha256": "90e2214f6af5ae80b4ea62bb7c8e3c7a2b591bd842455d57af42d7cdd99ecf5d",
+      "size": 131072
+    },
+    {
+      "name": "patch-040.bin",
+      "sha256": "ea888a0614c964b1a237cec3fb25f514164dcae08d72f452ca913bc4b4a3d18b",
+      "size": 131072
+    },
+    {
+      "name": "patch-041.bin",
+      "sha256": "434a418c26147184cb96dd262c86f5f52ea26fb074fe36108ca98212c83281d7",
+      "size": 131072
+    },
+    {
+      "name": "patch-042.bin",
+      "sha256": "444777f2f86b70167822bb10572a2476048ad8e074ff8730b7894b2618eb4b4b",
+      "size": 131072
+    },
+    {
+      "name": "patch-043.bin",
+      "sha256": "27559e3e2aeb9fb4cf0fc7a617bf38bd3ad5e46e31e9374b2cb17e99b98413e6",
+      "size": 131072
+    },
+    {
+      "name": "patch-044.bin",
+      "sha256": "98c6662434235bad82f1b165ba211d72b287e824f278ccbc8233a47c09e6ad76",
+      "size": 131072
+    },
+    {
+      "name": "patch-045.bin",
+      "sha256": "1c01351b6df8001a218895a68a03e92f4716e3291946d8ab0a70dfc2610ddec9",
+      "size": 131072
+    },
+    {
+      "name": "patch-046.bin",
+      "sha256": "67fbc9eea6a5a7b510b59139ff97d09ac9b1e091d662296dda217c98f00e0d5a",
+      "size": 131072
+    },
+    {
+      "name": "patch-047.bin",
+      "sha256": "b0b4723f26dea82325616a53d8b0495016c58b2485302098c8e54120ed48d968",
+      "size": 131072
+    },
+    {
+      "name": "patch-048.bin",
+      "sha256": "e00be9e94e27d6a9bdf58f7670fa4c162a7b7e3418740bde8640e1d8cdd5087f",
+      "size": 131072
+    },
+    {
+      "name": "patch-049.bin",
+      "sha256": "6d1e8a72bb52521875f68f81f3b0ec6a073c25e3815109bde61d118c84fafc82",
+      "size": 131072
+    },
+    {
+      "name": "patch-050.bin",
+      "sha256": "c992f06b78a335091e15e8dcf2317ffc62eaaa5cecebc5323b487e6e9f061368",
+      "size": 131072
+    },
+    {
+      "name": "patch-051.bin",
+      "sha256": "4fa144d7ad5b368e1026e449b55643bd577c420a4e85ab7474dd508194304760",
+      "size": 131072
+    },
+    {
+      "name": "patch-052.bin",
+      "sha256": "1598a3e5079c44ee7b840f487a80efd9935bc58bcb0690d3fe1fc371bf4a1ef7",
+      "size": 131072
+    },
+    {
+      "name": "patch-053.bin",
+      "sha256": "8b9a6c1b8543beec94c184c4c00d131d08c719c68602d25418528d395af7ceb5",
+      "size": 131072
+    },
+    {
+      "name": "patch-054.bin",
+      "sha256": "9b2151bf322fc4c9f88d77dc0826bef2445b593ff4ec63e8040a0248a0ca8d96",
+      "size": 131072
+    },
+    {
+      "name": "patch-055.bin",
+      "sha256": "e40274a025889585430b45f52515fc868d5e641c93564f5270183d604109a31a",
+      "size": 131072
+    },
+    {
+      "name": "patch-056.bin",
+      "sha256": "7da967a4968658475e44528be1c128e7e99042a7bd23b696c56888310fe46ace",
+      "size": 131072
+    },
+    {
+      "name": "patch-057.bin",
+      "sha256": "eb025e7453face5eea2c42beded996fe4bcfa1709c3e619fed3c1a4e2eaaf6e3",
+      "size": 131072
+    },
+    {
+      "name": "patch-058.bin",
+      "sha256": "4fd05d9c12f3149c01aa3a56e706afe5bd852b127563b2a00bba55131f58e9a2",
+      "size": 131072
+    },
+    {
+      "name": "patch-059.bin",
+      "sha256": "89e2ad5487e70f532fdedd7ed002e337f1236fb4af08ba5ae484d0405277941c",
+      "size": 131072
+    },
+    {
+      "name": "patch-060.bin",
+      "sha256": "8778d821973e95e9a2c736a2d945f04d52a27eba867e7c22cea2449c7108db0f",
+      "size": 14494
+    }
+  ],
+  "patch_raw_size": 8667846,
+  "recipe": [
+    [
+      "base",
+      0,
+      145
+    ],
+    [
+      "patch",
+      0,
+      1743005
+    ],
+    [
+      "base",
+      1699912,
+      8835359
+    ],
+    [
+      "patch",
+      1743005,
+      666275
+    ],
+    [
+      "base",
+      11194426,
+      75720
+    ],
+    [
+      "patch",
+      2409280,
+      151377
+    ],
+    [
+      "base",
+      11420967,
+      22730
+    ],
+    [
+      "patch",
+      2560657,
+      55947
+    ],
+    [
+      "base",
+      11497957,
+      6911
+    ],
+    [
+      "patch",
+      2616604,
+      171007
+    ],
+    [
+      "base",
+      11674321,
+      38065
+    ],
+    [
+      "patch",
+      2787611,
+      27305
+    ],
+    [
+      "base",
+      11734374,
+      2897
+    ],
+    [
+      "patch",
+      2814916,
+      1562
+    ],
+    [
+      "base",
+      11738805,
+      1491586755
+    ],
+    [
+      "patch",
+      2816478,
+      2686
+    ],
+    [
+      "base",
+      1503328287,
+      28853781
+    ],
+    [
+      "patch",
+      2819164,
+      6392
+    ],
+    [
+      "base",
+      1532186271,
+      30130964
+    ],
+    [
+      "patch",
+      2825556,
+      256
+    ],
+    [
+      "base",
+      1562317482,
+      588
+    ],
+    [
+      "patch",
+      2825812,
+      499
+    ],
+    [
+      "base",
+      1562318541,
+      890
+    ],
+    [
+      "patch",
+      2826311,
+      416
+    ],
+    [
+      "base",
+      1562319814,
+      1498
+    ],
+    [
+      "patch",
+      2826727,
+      3135
+    ],
+    [
+      "base",
+      1562323976,
+      756
+    ],
+    [
+      "patch",
+      2829862,
+      509
+    ],
+    [
+      "base",
+      1562325126,
+      397
+    ],
+    [
+      "patch",
+      2830371,
+      1394
+    ],
+    [
+      "base",
+      1562326685,
+      397
+    ],
+    [
+      "patch",
+      2831765,
+      476
+    ],
+    [
+      "base",
+      1562327470,
+      1143
+    ],
+    [
+      "patch",
+      2832241,
+      422
+    ],
+    [
+      "base",
+      1562329004,
+      564
+    ],
+    [
+      "patch",
+      2832663,
+      1094
+    ],
+    [
+      "base",
+      1562330638,
+      758
+    ],
+    [
+      "patch",
+      2833757,
+      16262
+    ],
+    [
+      "base",
+      1562340112,
+      2816
+    ],
+    [
+      "patch",
+      2850019,
+      5817827
+    ]
+  ]
+}

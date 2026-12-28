@@ -8,6 +8,13 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
+## City Life Edition v2.6.0 — verified build, release upload pending
+
+The complete standalone v2.6 world (1.57 GB) has passed archive integrity and official Minecraft Java 1.21.4 server tests. Direct release-asset uploads failed; the checked-in [exact archive recovery](v2.6/recovery/README.md) can reconstruct the identical, checksum-verified v2.6 ZIP from the existing v2.5 release in one command. See [city life notes](v2.6/README.md), [server test results](v2.6/server_test_results.json), [Ícone street render](v2.6/recovery/icone_street.jpg) and [city network](v2.6/recovery/city_network.jpg).
+
+- 9 controlled zebra crossings and traffic signals, 8 operating bus stops, 37 moving pedestrians and 8 new native AI market merchants with 24 trade offers.
+- 53 earlier moving vehicles and all 1,432 earlier terrain regions preserved. No mods required; locations and routines are simulated, and previews are offline renders, not screenshots.
+
 ## Download — Living Traffic Edition v2.5.0
 
 **[Download the complete standalone world — Aracaju_Ultimate_Living_Traffic_v2.5.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.5.0/Aracaju_Ultimate_Living_Traffic_v2.5.zip)** (1.46 GiB / 1.56 GB). [Release notes and previews](https://github.com/MRed1987/Aracaju/releases/tag/v2.5.0).
