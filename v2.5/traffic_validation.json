@@ -1,0 +1,37 @@
+{
+  "base_release": "v2.4.0",
+  "minecraft_java": "1.21.4",
+  "pack_format": 61,
+  "mods_required": false,
+  "routes": 26,
+  "districts": 14,
+  "route_metres": 6573.8,
+  "frames": 8409,
+  "swept_surface_samples": 26291,
+  "vehicles": 53,
+  "types": {
+    "bus": 15,
+    "car": 28,
+    "cart": 8,
+    "boat": 2
+  },
+  "citizens": 4,
+  "models": 10,
+  "model_cuboids": 424,
+  "modified_terrain_region_files": 0,
+  "modified_entity_region_files": 18,
+  "modified_entity_chunks": 56,
+  "original_entities_preserved_in_modified_chunks": 3754,
+  "unchanged_nonempty_entity_chunks_verified": 99,
+  "live_server_tested": true,
+  "client_tested": false,
+  "server_tested_vehicles": 4,
+  "server_tested_displacements_m": {
+    "icone_bus": 21.8,
+    "aruana_car": 10.37,
+    "mercado_cart": 11.31,
+    "ilha_boat": 16.09
+  },
+  "all_new_terrain_unchanged": true,
+  "boarding_player_tested": false
+}
