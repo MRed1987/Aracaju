@@ -1,0 +1,73 @@
+{
+  "base_release": "v2.2.0",
+  "retired_v22_market_entities": 976,
+  "new_block_displays": 11167,
+  "new_text_displays": 49,
+  "detail_counts": {
+    "facades": 1608,
+    "roof": 2940,
+    "tower": 1692,
+    "fixtures": 404,
+    "merchandise": 3899,
+    "terrace": 576,
+    "courtyard": 48
+  },
+  "stalls": 32,
+  "stall_types": {
+    "ceramics": 6,
+    "hammocks": 5,
+    "textiles": 4,
+    "baskets": 5,
+    "mixed": 6,
+    "spice": 6
+  },
+  "block_edit_operations": 14741,
+  "terrain_chunks": 16,
+  "entity_chunks": 16,
+  "affected_region_files": [
+    "region/r.11.-23.mca",
+    "entities/r.11.-23.mca"
+  ],
+  "verified_untouched_chunks_inside_changed_regions": 2016,
+  "footprint_m": [
+    54,
+    53
+  ],
+  "tower_height_m_approx": 29.19,
+  "verified_arrivals": {
+    "antonio_franco": [
+      5967,
+      -1576,
+      -11640
+    ],
+    "antonio_entrada": [
+      5938,
+      -1576,
+      -11632
+    ],
+    "antonio_artesanato": [
+      5957,
+      -1576,
+      -11616
+    ],
+    "antonio_cacarola": [
+      5990,
+      -1570,
+      -11628
+    ],
+    "antonio_panorama": [
+      6007,
+      -1538,
+      -11599
+    ]
+  },
+  "in_game_tested": false,
+  "notes": "OSM footprint; dimensions and tenant interiors reconstructed from photographs, not a survey.",
+  "verified_entity_uuids": 11216,
+  "verified_exact_unchanged_columns_outside_footprint": true,
+  "verified_original_region_chunk_positions": true,
+  "verified_heightmap_bits": 12,
+  "verified_preserved_nonmarket_entities": true,
+  "base_sha256": "ca2f98ce74d67fdf5f9456051453e75a2093206464aaee246752d3c5ad7940c2",
+  "tour_destinations": 31
+}
