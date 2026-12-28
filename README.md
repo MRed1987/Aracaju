@@ -8,7 +8,19 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Ultimate Mercados Edition v2.2.0
+## Download — Ultimate Antônio Franco Edition v2.3.0
+
+**[Download the complete standalone world — Aracaju_Ultimate_Antonio_Franco_v2.3.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.3.0/Aracaju_Ultimate_Antonio_Franco_v2.3.zip)** (1.37 GiB / 1.47 GB; no older files or patches needed). [Release notes and three new preview images](https://github.com/MRed1987/Aracaju/releases/tag/v2.3.0).
+
+Extract the ZIP, back up an older save if it uses the same folder name, and move `saves/Aracaju Ultimate` into your Minecraft saves directory (Windows: `%APPDATA%\.minecraft\saves`). Use Java Edition **1.21.4** → Singleplayer → Aracaju 1:1 — Ultimate Antônio Franco Edition. Keep the included `arnis_tall` datapack. Type `/function aracaju:tour` to access 31 destinations.
+
+v2.3 rebuilds Mercado Municipal Antônio Franco on its mapped 54 × 53 m footprint with tapered clock tower, all four clock faces, historical ochre façades, decorated arch gateways, patterned roof parapets, striped metal roofs with skylights, courtyard, upper terraces, and **32 individually furnished artisan stalls**. 11,167 new block-display details and 49 text displays; 976 old market entities replaced. 16 terrain chunks and 16 entity chunks changed; 1,465 other MCA files unchanged by CRC and size, all original city geography retained. The complete ZIP passed integrity verification and the published GitHub SHA-256 matches `e601fb5b8f2a6d6d6035766cee8c085b8b8bae17d4ad85feacc647f549d4b43c`.
+
+Preview renders (actual saved geometry, not client screenshots): [Aerial view](https://github.com/MRed1987/Aracaju/releases/download/v2.3.0/Aracaju_v2.3_Antonio_aerial.png) · [Clock tower and courtyard](https://github.com/MRed1987/Aracaju/releases/download/v2.3.0/Aracaju_v2.3_Antonio_courtyard.png) · [Craft stall details](https://github.com/MRed1987/Aracaju/releases/download/v2.3.0/Aracaju_v2.3_Antonio_craft_detail.png).
+
+[Technical notes, photo references and validation](v2.3/README.md). Architectural dimensions and interior furnishings are photo-based interpretations, not a measured survey. Client testing has not been performed; high detail can affect FPS.
+
+### Previous version — Ultimate Mercados Edition v2.2.0
 
 **[Download the complete standalone world — Aracaju_Ultimate_Mercados_v2.2.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.2.0/Aracaju_Ultimate_Mercados_v2.2.zip)** (1.36 GiB / 1.47 GB; no older files or patches needed). [Release notes and all five new preview images](https://github.com/MRed1987/Aracaju/releases/tag/v2.2.0).
 
