@@ -1,4 +1,4 @@
-name: Build, audit and publish Aracaju v2.8.1
+name: Build, audit and publish Aracaju v2.8.1 (material verification)
 on:
   workflow_dispatch:
   push:
@@ -96,6 +96,7 @@ jobs:
           name: v281-compact-inventory-reports
           path: |
             build-v281/rescue.log
+            build-v281/scan/shelves.tsv
             build-v281/target_report.json
             build-v281/compact_inventory_validation.json
             build-v281/server_test_results.json
