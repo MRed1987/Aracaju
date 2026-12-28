@@ -1,0 +1,125 @@
+{
+  "server_version": "1.21.4",
+  "server_jar_sha1": "4707d00eb834b446575d89a61a11b5d548d8c001",
+  "actual_game_motor": true,
+  "routes": [
+    {
+      "route": "icone_bus",
+      "uuid": "6737ae36-a10f-5f0c-8b8d-b8bf40b98a54",
+      "before": "[4334.639d, -1575.66d, -8037.525d]",
+      "after": "[4313.613d, -1575.66d, -8043.3d]",
+      "moved": true,
+      "item": {
+        "components": [
+          10,
+          {
+            "minecraft:item_model": [
+              8,
+              "aracaju:bus_green"
+            ]
+          }
+        ],
+        "count": [
+          3,
+          1
+        ],
+        "id": [
+          8,
+          "minecraft:paper"
+        ]
+      },
+      "teleport_duration": 4,
+      "displacement_m": 21.8
+    },
+    {
+      "route": "aruana_car",
+      "uuid": "9fb847d2-f7b7-5f0c-86e2-0e2edc9745d5",
+      "before": "[2940.266d, -1577.13d, 1679.059d]",
+      "after": "[2947.006d, -1577.13d, 1671.175d]",
+      "moved": true,
+      "item": {
+        "components": [
+          10,
+          {
+            "minecraft:item_model": [
+              8,
+              "aracaju:car_white"
+            ]
+          }
+        ],
+        "count": [
+          3,
+          1
+        ],
+        "id": [
+          8,
+          "minecraft:paper"
+        ]
+      },
+      "teleport_duration": 4,
+      "displacement_m": 10.37
+    },
+    {
+      "route": "mercado_cart",
+      "uuid": "e4719f39-ea92-5413-a52d-e041a425d1e7",
+      "before": "[5927.495d, -1574.98d, -11631.514d]",
+      "after": "[5927.5d, -1574.98d, -11620.203d]",
+      "moved": true,
+      "item": {
+        "components": [
+          10,
+          {
+            "minecraft:item_model": [
+              8,
+              "aracaju:cart_0"
+            ]
+          }
+        ],
+        "count": [
+          3,
+          1
+        ],
+        "id": [
+          8,
+          "minecraft:paper"
+        ]
+      },
+      "teleport_duration": 4,
+      "displacement_m": 11.31
+    },
+    {
+      "route": "ilha_boat",
+      "uuid": "60b01ff1-b2b1-55a0-a1b9-5c2f3652992b",
+      "before": "[-6492.063d, -1582.37d, 15086.04d]",
+      "after": "[-6500.926d, -1582.37d, 15072.617d]",
+      "moved": true,
+      "item": {
+        "components": [
+          10,
+          {
+            "minecraft:item_model": [
+              8,
+              "aracaju:boat_teal"
+            ]
+          }
+        ],
+        "count": [
+          3,
+          1
+        ],
+        "id": [
+          8,
+          "minecraft:paper"
+        ]
+      },
+      "teleport_duration": 4,
+      "displacement_m": 16.09
+    }
+  ],
+  "all_items_persisted": true,
+  "datapacks_loaded": 4,
+  "limitations": [
+    "Four representative vehicles were runtime-tested in a fixture with copied real chunks. No client-side graphics or player mounting test.",
+    "Local server had an authentication-service connectivity warning and legacy display decoding warnings from the existing world; all selected new item models persisted."
+  ]
+}
