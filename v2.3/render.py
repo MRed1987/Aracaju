@@ -64,10 +64,10 @@ for e in meta['texts']:
  if not isinstance(txt,dict) or not txt.get('text'):continue
  curve=bpy.data.curves.new('sign','FONT');curve.body=txt['text'];curve.align_x='CENTER';curve.size=float(e['scale'][0])*.28;curve.extrude=.002
  ob=bpy.data.objects.new('sign_'+txt['text'],curve);bpy.context.collection.objects.link(ob)
- ob.location=trans(e['p']);ob.rotation_euler=(math.pi/2,0,math.pi+math.radians(e['r'][0]))
+ ob.location=trans(e['p']);ob.rotation_euler=(math.pi/2,0,-math.radians(e['r'][0]))
  color=txt.get('color','white');curve.materials.append(mat('blue_wool' if color=='blue' else 'black_concrete' if color=='dark_gray' else 'white_concrete'))
 # Sky, direct sunshine, practical room lighting.
-sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=40;sc.cycles.max_bounces=5;sc.cycles.diffuse_bounces=3;sc.cycles.use_denoising=False
+sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=40 if view!='craft_detail' else 32;sc.cycles.max_bounces=5;sc.cycles.diffuse_bounces=3;sc.cycles.use_denoising=False
 world=bpy.data.worlds.new('Tropical sky') if bpy.data.worlds.get('Tropical sky') is None else bpy.data.worlds['Tropical sky'];sc.world=world;world.use_nodes=True
 nt=world.node_tree;sky=nt.nodes.new('ShaderNodeTexSky');sky.sky_type='NISHITA';sky.sun_elevation=math.radians(47);sky.sun_rotation=math.radians(138);sky.sun_disc=False;nt.links.new(sky.outputs[0],nt.nodes['Background'].inputs[0]);nt.nodes['Background'].inputs['Strength'].default_value=.38
 bg=nt.nodes.new('ShaderNodeBackground');bg.inputs['Color'].default_value=(.16,.43,.83,1);bg.inputs['Strength'].default_value=.8
@@ -84,10 +84,11 @@ cams={
  'courtyard':((5977,-1573.6,-11642),(5967,-1565,-11632),16),
  'craft':((5951,-1574.3,-11615.5),(5985,-1573.9,-11613.8),22),
  'facade':((5917,-1571.8,-11629),(5967,-1568,-11632),22),
+ 'craft_detail':((5953,-1574.15,-11615.5),(5956,-1574.0,-11612),22),
  'terrace':((5989.8,-1568.4,-11643),(5992,-1566.1,-11621),23)
 }
 p,t,lens=cams[view]
-if view in ('craft','courtyard','terrace','facade'):
+if view in ('craft','courtyard','terrace','facade','craft_detail'):
  # Warm illumination of selected existing invisible light blocks, not invented geometry.
  selected=[]
  for x,y,z in sorted(meta['lights'],key=lambda a:(a[0]-p[0])**2+(a[2]-p[2])**2):
@@ -97,9 +98,9 @@ if view in ('craft','courtyard','terrace','facade'):
   if len(selected)>=34:break
  for i,xyz in enumerate(selected):light('POINT','Market light '+str(i),xyz,75 if view=='flowers' else 155,(1.,.79,.52),.4)
  # Camera fill for readable shadows as in a render/shader.
- ob=light('AREA','Soft camera fill',p,500,(1.,.90,.75),4);ob.rotation_euler=(Vector(trans(t))-ob.location).to_track_quat('-Z','Y').to_euler()
+ ob=light('AREA','Soft camera fill',p,1050 if view=='craft_detail' else 500,(1.,.90,.75),4);ob.rotation_euler=(Vector(trans(t))-ob.location).to_track_quat('-Z','Y').to_euler()
 bpy.ops.object.camera_add(location=trans(p));cam=bpy.context.object;cam.rotation_euler=(Vector(trans(t))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.lens=lens;cam.data.clip_end=350;sc.camera=cam
-sc.render.resolution_x=1500;sc.render.resolution_y=940;sc.render.resolution_percentage=100
+sc.render.resolution_x=1300 if view=='craft_detail' else 1500;sc.render.resolution_y=820 if view=='craft_detail' else 940;sc.render.resolution_percentage=100
 sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.08
 sc.render.image_settings.file_format='PNG';sc.render.filepath=str(Path('package/previews')/('Aracaju_v2.3_Antonio_'+view+'.png'));bpy.ops.render.render(write_still=True)
 
