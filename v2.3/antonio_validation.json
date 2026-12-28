@@ -69,5 +69,16 @@
   "verified_heightmap_bits": 12,
   "verified_preserved_nonmarket_entities": true,
   "base_sha256": "ca2f98ce74d67fdf5f9456051453e75a2093206464aaee246752d3c5ad7940c2",
-  "tour_destinations": 31
+  "tour_destinations": 31,
+  "unchanged_mca_files_crc_verified": 1465,
+  "changed_mca_files": [
+    "saves/Aracaju Ultimate/entities/r.11.-23.mca",
+    "saves/Aracaju Ultimate/region/r.11.-23.mca"
+  ],
+  "text_display_orientation_corrected": true,
+  "preview_images": [
+    "Aracaju_v2.3_Antonio_aerial.png",
+    "Aracaju_v2.3_Antonio_courtyard.png",
+    "Aracaju_v2.3_Antonio_craft_detail.png"
+  ]
 }
