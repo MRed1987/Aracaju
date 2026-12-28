@@ -8,7 +8,18 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Citywide Renewal Edition v2.8.0
+## Download — Citywide Renewal Edition v2.8.1
+
+**[Download the complete standalone world — Aracaju_Ultimate_Citywide_Renewal_v2.8.1.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.8.1/Aracaju_Ultimate_Citywide_Renewal_v2.8.1.zip)** (1.57 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v2.8.1). Minecraft Java Edition **1.21.4**; no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- Includes all of v2.8's citywide improvements: 1,391,718 terrain chunks audited, 379,406 new furniture blocks, 76,605 accents, 31,915 new lights, 1,695 inferred glazing and 3,838 same-colour roof material replacements.
+- Follow-up: 753 previously unresolved regions rescanned, 14,089 additional detected floor areas furnished with 11,222 shallow wall shelves and 2,867 slim cabinets, 56,356 original vanilla display components. 67 of the 14,156 detected empty areas still lacked a suitable verified position.
+- All existing entity chunks and all 1,432 v2.8 terrain region entries preserved, independent placement checks, official private Minecraft 1.21.4 server test and full ZIP verification passed. Compact display inventory is decorative and non-colliding; layouts and inferred facades are not a measured survey. Client graphics/FPS remain untested.
+- [Compact inventory model preview](https://github.com/MRed1987/Aracaju/releases/download/v2.8.1/Aracaju_v2.8.1_compact_inventory.png) · [Placement validation](https://github.com/MRed1987/Aracaju/releases/download/v2.8.1/compact_inventory_validation.json) · [Server test](https://github.com/MRed1987/Aracaju/releases/download/v2.8.1/server_test_results.json) · [Technical notes](v2.8.1/README.md).
+
+Published ZIP SHA-256: `9b034659964ebaf5ef3521b1217b9fe91859d42547a05f3f46d3f21cf8bdb7e2`.
+
+### Previous version — Citywide Renewal Edition v2.8.0
 
 **[Download the complete standalone world — Aracaju_Ultimate_Citywide_Renewal_v2.8.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.8.0/Aracaju_Ultimate_Citywide_Renewal_v2.8.zip)** (1.57 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v2.8.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
