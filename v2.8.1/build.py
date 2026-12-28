@@ -32,7 +32,7 @@ def prepare(base,work):
 class Saved(World):
  def __init__(self,src):super().__init__(src.parent);self.src=src
  def region(self,x,z,kind='region'):return self.src/f'r.{x//32}.{z//32}.mca'
-def wall(n):return any(k in n for k in ('concrete','terracotta','planks','glass','wool','stone','quartz','bricks','andesite','diorite','granite','sandstone','iron_block','calcite','deepslate_tiles','mud_bricks'))
+def wall(n):return (n.startswith('polished_') and not n.endswith(('_slab','_stairs'))) or any(k in n for k in ('concrete','terracotta','planks','glass','wool','stone','quartz','bricks','andesite','diorite','granite','sandstone','iron_block','calcite','deepslate_tiles','mud_bricks'))
 def parts(theme,mode):
  wood=['dark_oak_planks','spruce_planks','birch_planks','jungle_planks'][theme]
  # Coordinates (along wall, height above floor, depth inward from wall).
