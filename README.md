@@ -8,14 +8,18 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## City Life Edition v2.6.0 — verified build, release upload pending
+## Download — City Life Edition v2.6.0
 
-The complete standalone v2.6 world (1.57 GB) has passed archive integrity and official Minecraft Java 1.21.4 server tests. Direct release-asset uploads failed; the checked-in [exact archive recovery](v2.6/recovery/README.md) can reconstruct the identical, checksum-verified v2.6 ZIP from the existing v2.5 release in one command. See [city life notes](v2.6/README.md), [server test results](v2.6/server_test_results.json), [Ícone street render](v2.6/recovery/icone_street.jpg) and [city network](v2.6/recovery/city_network.jpg).
+**[Download the complete standalone world — Aracaju_Ultimate_City_Life_v2.6.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.6.0/Aracaju_Ultimate_City_Life_v2.6.zip)** (1.46 GiB / 1.57 GB). [Release notes and previews](https://github.com/MRed1987/Aracaju/releases/tag/v2.6.0). Minecraft Java Edition **1.21.4**; no previous release, mods or external patches needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
-- 9 controlled zebra crossings and traffic signals, 8 operating bus stops, 37 moving pedestrians and 8 new native AI market merchants with 24 trade offers.
-- 53 earlier moving vehicles and all 1,432 earlier terrain regions preserved. No mods required; locations and routines are simulated, and previews are offline renders, not screenshots.
+- 9 controlled zebra crossings and traffic signals, 8 operating bus stops, 37 moving pedestrians and 8 new native AI market merchants with 24 trade offers (12 native villagers in total).
+- All 53 previous moving vehicles and all 1,432 original terrain region files retained. No previous architecture or interiors were removed.
+- Official Minecraft Java 1.21.4 server tests verified red/amber stops, green departure, bus stop dwell, clear-crossing logic, pedestrian motion and market trade data. Client graphics, FPS, player mounting/trading UI are not yet client-tested. Locations and routines are simulated; previews are offline renders of the saved geometry, not game screenshots.
+- [Ícone street render](https://github.com/MRed1987/Aracaju/releases/download/v2.6.0/Aracaju_v2.6_icone_street.png) · [City network map](https://github.com/MRed1987/Aracaju/releases/download/v2.6.0/Aracaju_v2.6_city_network.png) · [Technical notes](v2.6/README.md) · [Server test results](v2.6/server_test_results.json).
 
-## Download — Living Traffic Edition v2.5.0
+The complete ZIP was reconstructed and published by GitHub Actions after direct upload failed. Its published SHA-256 matches the original verified archive: `154039ce7e20d531ae06aaa553dbcc0a80e6d84eb88fc39931911d7fb70fd7e0`. The [exact archive recovery](v2.6/recovery/README.md) is retained for reproducibility; it is **not required** for normal installation.
+
+### Previous version — Living Traffic Edition v2.5.0
 
 **[Download the complete standalone world — Aracaju_Ultimate_Living_Traffic_v2.5.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.5.0/Aracaju_Ultimate_Living_Traffic_v2.5.zip)** (1.46 GiB / 1.56 GB). [Release notes and previews](https://github.com/MRed1987/Aracaju/releases/tag/v2.5.0).
 
