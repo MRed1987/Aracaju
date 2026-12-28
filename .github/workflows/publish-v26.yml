@@ -1,0 +1,57 @@
+name: Reconstruct and publish Aracaju v2.6.0
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v26.yml']
+permissions:
+  contents: write
+concurrency:
+  group: aracaju-publish-v2-6
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'MRed1987/Aracaju'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download original validated ZIP
+        run: gh release download v2.5.0 --pattern Aracaju_Ultimate_Living_Traffic_v2.5.zip
+      - name: Reconstruct and verify full standalone ZIP
+        run: python3 v2.6/recovery/reconstruct.py --extract-previews
+      - name: Publish completed release
+        shell: bash
+        run: |
+          set -euo pipefail
+          release_json=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -c '.[] | select(.tag_name=="v2.6.0")' | head -n1)
+          if [[ -z "$release_json" ]]; then
+            release_json=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" -f tag_name=v2.6.0 -f target_commitish="$GITHUB_SHA" -f name='Aracaju 1:1 — City Life Edition v2.6.0' -f body="$(cat v2.6/README.md)" -F draft=true -F prerelease=false)
+          fi
+          release_id=$(jq -r '.id' <<< "$release_json")
+          if [[ "$(jq -r '.draft' <<< "$release_json")" != true ]]; then
+            echo "v2.6.0 is already published; refusing to replace published assets."
+            exit 1
+          fi
+          for file in Aracaju_Ultimate_City_Life_v2.6.zip Aracaju_v2.6_city_network.png Aracaju_v2.6_icone_street.png; do
+            expected_size=$(stat -c %s "$file")
+            expected_sha="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            asset=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" --jq ".[] | select(.name==\"$file\")")
+            if [[ -n "$asset" ]]; then
+              if [[ "$(jq -r '.state' <<< "$asset")" == uploaded && "$(jq -r '.size' <<< "$asset")" == "$expected_size" && "$(jq -r '.digest' <<< "$asset")" == "$expected_sha" ]]; then
+                echo "Already verified: $file"
+                continue
+              fi
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$(jq -r '.id' <<< "$asset")"
+            fi
+            curl --fail-with-body --silent --show-error --max-time 1200 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" \
+              -H "Accept: application/vnd.github+json" \
+              --data-binary "@$file" \
+              "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$release_id/assets?name=$file" > asset.json
+            jq -e --arg name "$file" --arg digest "$expected_sha" --argjson size "$expected_size" '.name==$name and .size==$size and .state=="uploaded" and (.digest==$digest or .digest==null)' asset.json
+          done
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$release_id" -F draft=false -F prerelease=false -f make_latest=true --jq '.html_url'
