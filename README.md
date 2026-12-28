@@ -8,7 +8,19 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Ultimate Coast Edition v2.1.0
+## Download — Ultimate Mercados Edition v2.2.0
+
+**[Download the complete standalone world — Aracaju_Ultimate_Mercados_v2.2.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.2.0/Aracaju_Ultimate_Mercados_v2.2.zip)** (1.36 GiB / 1.47 GB; no older files or patches needed). [Release notes and all five new preview images](https://github.com/MRed1987/Aracaju/releases/tag/v2.2.0).
+
+Extract the ZIP, back up an older save if it uses the same folder name, and move `saves/Aracaju Ultimate` into your Minecraft saves directory (Windows: `%APPDATA%\.minecraft\saves`). Use Java Edition **1.21.4** → Singleplayer → Aracaju 1:1 — Ultimate Mercados Edition. Keep the included `arnis_tall` datapack. Type `/function aracaju:tour` to access 27 viewpoints.
+
+v2.2 reconstructs the central market district: Mercado Antônio Franco's clock tower and courtyard, Mercado Thales Ferraz's curved footprint and arcades, Passarela das Flores, and the vaulted Maria Virgínia Leite Franco (formerly Albano Franco) market hall. Includes **191 modeled stalls**, 5,797 new block displays, 16 text displays and 138 hanging light fixtures. 112 terrain and 84 entity chunks modified, with the original 1,391,718 terrain chunk positions retained and 1,463 untouched region/entity files verified. The full ZIP passed integrity verification and the uploaded GitHub SHA-256 matches `ca2f98ce74d67fdf5f9456051453e75a2093206464aaee246752d3c5ad7940c2`.
+
+Preview renders (actual saved geometry, not client screenshots): [Antônio Franco](https://github.com/MRed1987/Aracaju/releases/download/v2.2.0/Aracaju_v2.2_antonio.png) · [Thales Ferraz](https://github.com/MRed1987/Aracaju/releases/download/v2.2.0/Aracaju_v2.2_thales.png) · [Passarela das Flores](https://github.com/MRed1987/Aracaju/releases/download/v2.2.0/Aracaju_v2.2_flowers.png) · [Albano Franco exterior](https://github.com/MRed1987/Aracaju/releases/download/v2.2.0/Aracaju_v2.2_albano_ext.png) · [Albano Franco interior](https://github.com/MRed1987/Aracaju/releases/download/v2.2.0/Aracaju_v2.2_albano_int.png).
+
+[Technical notes, sources and validation](v2.2/README.md).
+
+### Previous version — Ultimate Coast Edition v2.1.0
 
 **[Download the complete standalone world — Aracaju_Ultimate_Coast_v2.1.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.1.0/Aracaju_Ultimate_Coast_v2.1.zip)** (1.35 GiB / 1.45 GB; no older files or patches needed). [Release notes and all preview images](https://github.com/MRed1987/Aracaju/releases/tag/v2.1.0).
 
