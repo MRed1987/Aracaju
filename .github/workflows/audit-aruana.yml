@@ -1,0 +1,20 @@
+name: Survey existing Aruana geometry
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/audit-aruana.yml']
+permissions:
+  contents: read
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy
+      - run: |
+          gh release download v2.8.1 --pattern Aracaju_Ultimate_Citywide_Renewal_v2.8.1.zip
+          echo '9b034659964ebaf5ef3521b1217b9fe91859d42547a05f3f46d3f21cf8bdb7e2  Aracaju_Ultimate_Citywide_Renewal_v2.8.1.zip' | sha256sum -c
+          python v2.9/audit.py Aracaju_Ultimate_Citywide_Renewal_v2.8.1.zip
