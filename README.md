@@ -8,7 +8,19 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Ultimate Antônio Franco Edition v2.3.0
+## Download — Ultimate Living City Edition v2.4.0
+
+**[Download the complete standalone world — Aracaju_Ultimate_Living_City_v2.4.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.4.0/Aracaju_Ultimate_Living_City_v2.4.zip)** (1.45 GiB / 1.56 GB; no older files or patches needed). [Release notes and all five new preview images](https://github.com/MRed1987/Aracaju/releases/tag/v2.4.0).
+
+Extract the ZIP, back up any older save using the same folder name, and move `saves/Aracaju Ultimate` into your Minecraft saves directory (Windows: `%APPDATA%\.minecraft\saves`). Use Java Edition **1.21.4** → Singleplayer → Aracaju 1:1 — Ultimate Living City Edition. Keep the included `arnis_tall` datapack. Type `/function aracaju:tour` to access 41 destinations.
+
+v2.4 scans every original terrain chunk and furnishes **305,363 qualifying connected indoor floor areas** (not unique buildings): 3,802,645 furniture blocks, 3,104,572 carpet blocks, 761,516 invisible lights and 150,803 new inter-floor ladder connections. 8,624,435 independently verified generic block-state changes in 213,336 terrain chunks; all 7,666 protected chunks stayed unchanged by the procedural pass. Additional manual fitting at Aruanã (Sollo-inspired dining and three illustrative hotel rooms), Pitú (additional dining and shelving), and Ícone (24 fictional tower floor areas including kitchens, lounges, bedrooms, cabinetry, partitions and two ladder shafts). **6,005 new bespoke block-display objects.** All original geographic coverage and previous landmarks retained.
+
+Preview renders (actual saved geometry, not client screenshots): [Aruanã dining](https://github.com/MRed1987/Aracaju/releases/download/v2.4.0/Aracaju_v2.4_aruana_dining.png) · [Aruanã guestroom](https://github.com/MRed1987/Aracaju/releases/download/v2.4.0/Aracaju_v2.4_aruana_room.png) · [Pitú](https://github.com/MRed1987/Aracaju/releases/download/v2.4.0/Aracaju_v2.4_pitu_dining.png) · [Ícone interior cutaway](https://github.com/MRed1987/Aracaju/releases/download/v2.4.0/Aracaju_v2.4_icone_cutaway.png) · [Generic city interior](https://github.com/MRed1987/Aracaju/releases/download/v2.4.0/Aracaju_v2.4_generic_interior.png).
+
+The 1,559,778,308-byte archive passed full ZIP integrity verification and the published GitHub SHA-256 matches `2446dedbe1e3937941b16bc7c0b5338ec635c020ee5e02b549cd017fa3f44023`. [Technical notes, sources and validation](v2.4/README.md). Interior layouts are interpretive, not measured surveys; not every building or room is furnished. Ícone interiors are fictional, not private plans. Client testing has not been performed; fine displays are decorative and dense detail may affect FPS.
+
+### Previous version — Ultimate Antônio Franco Edition v2.3.0
 
 **[Download the complete standalone world — Aracaju_Ultimate_Antonio_Franco_v2.3.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.3.0/Aracaju_Ultimate_Antonio_Franco_v2.3.zip)** (1.37 GiB / 1.47 GB; no older files or patches needed). [Release notes and three new preview images](https://github.com/MRed1987/Aracaju/releases/tag/v2.3.0).
 
