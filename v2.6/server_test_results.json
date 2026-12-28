@@ -1,0 +1,47 @@
+{
+  "minecraft_java": "1.21.4",
+  "server_jar_sha1": "4707d00eb834b446575d89a61a11b5d548d8c001",
+  "fixture": "copied actual world chunks",
+  "tests": {
+    "aspect_red": "\"aracaju:city_signal_red\"",
+    "aspect_amber": "\"aracaju:city_signal_amber\"",
+    "aspect_green": "\"aracaju:city_signal_green\"",
+    "red_stop": {
+      "before": [
+        4350.861,
+        -1575.66,
+        -8039.571
+      ],
+      "after": [
+        4350.861,
+        -1575.66,
+        -8039.571
+      ],
+      "distance_m": 0,
+      "gate": 145
+    },
+    "amber_stop": {
+      "distance_m": 0
+    },
+    "green_release": {
+      "distance_m": 2.46
+    },
+    "occupied_crossing_blocked": true,
+    "pedestrian_crossing": {
+      "distance_m": 1.54,
+      "bus_remained_stopped": true
+    },
+    "bus_stop": {
+      "stationary_before_timer": true,
+      "wait_steps": 30,
+      "departure_distance_m": 4.1,
+      "boarding_sign": "\"aracaju:city_shelter_1\"",
+      "departed_sign": "\"aracaju:city_shelter_0\""
+    },
+    "autonomous_walker": {
+      "distance_m": 6.217
+    },
+    "native_merchant_offers": "[{maxUses: 1024, sell: {count: 4, id: \"minecraft:apple\"}, buy: {count: 1, id: \"minecraft:emerald\"}, xp: 0, rewardExp: 0b}, {maxUses: 1024, sell: {count: 5, id: \"minecraft:melon_slice\"}, buy: {count: 1, id: \"minecraft:emerald\"}, xp: 0, rewardExp: 0b}, {maxUses: 1024, sell: {count: 5, id: \"minecraft:sweet_berries\"}, buy: {count: 1, id: \"minecraft:emerald\"}, xp: 0, rewardExp: 0b}]"
+  },
+  "success": true
+}
