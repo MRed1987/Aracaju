@@ -1,0 +1,117 @@
+name: Build, test and publish Authentic Interiors v3.2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v32.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: aracaju-publish-v3-2
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'MRed1987/Aracaju'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies and verify planner fixture
+        run: |
+          python -m pip install numpy shapely pillow
+          g++ -std=c++17 -O3 -pthread v3.2/plan.cpp -o /tmp/aracaju-plan32 -lz
+          python v3.2/test_fixture.py /tmp/aracaju-plan32
+      - name: Download exact validated v3.1.0 and fixed public OSM source artifacts
+        run: |
+          gh release download v3.1.0 --pattern Aracaju_Living_City_v3.1.0.zip
+          echo '67bf63f2810a70be3fda50e0965f57049acda9a9730a992916aee4c27edd36b9  Aracaju_Living_City_v3.1.0.zip' | sha256sum -c
+          mkdir -p build-v32
+          gh run download 52479617205 --name v32-interior-source --dir build-v32
+          gh run download 52479922928 --name v32-poi-building-source --dir build-v32
+          jq -e '.provenance.typed_building_ways==3902 and .provenance.poi_nodes==1987' build-v32/osm_interiors.json >/dev/null
+          jq -e '.buildings | length == 278' build-v32/osm_poi_buildings.json >/dev/null
+      - name: Match source footprints and plan against actual saved rooms
+        run: |
+          set -o pipefail
+          python v3.2/prepare.py Aracaju_Living_City_v3.1.0.zip build-v32 | tee build-v32/source.log
+          /tmp/aracaju-plan32 build-v32/source build-v32/masks build-v32/scan build-v32/protected_chunks.txt | tee build-v32/scan.log
+      - name: Independently verify placements, extend resource pack and entity regions
+        run: |
+          set -o pipefail
+          python v3.2/build.py build Aracaju_Living_City_v3.1.0.zip build-v32 | tee build-v32/build.log
+      - name: Download verified Minecraft Java 1.21.4 server
+        run: |
+          curl -fL --retry 2 -o server-1.21.4.jar https://piston-data.mojang.com/v1/objects/4707d00eb834b446575d89a61a11b5d548d8c001/server.jar
+          echo '4707d00eb834b446575d89a61a11b5d548d8c001  server-1.21.4.jar' | sha1sum -c
+      - name: Verify real saved furniture and interior menu on private Minecraft server
+        env:
+          ACCEPT_MOJANG_EULA: '1'
+        run: python v3.2/test_server.py Aracaju_Living_City_v3.1.0.zip build-v32 server-1.21.4.jar
+      - name: Assemble complete standalone world and verify archive
+        run: python v3.2/build.py package Aracaju_Living_City_v3.1.0.zip build-v32
+      - name: Publish only fully verified v3.2.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd build-v32
+          cp overlay/previews/Aracaju_v3.2_*.png .
+          cp ../v3.2/README.md release-notes.md
+          printf '\n## Verified build statistics\n\n' >> release-notes.md
+          jq -r '.stats | to_entries[] | "- \(.key): \(.value)"' interior_validation.json >> release-notes.md
+          release_json=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -c '.[] | select(.tag_name=="v3.2.0")' | head -n1)
+          if [[ -z "$release_json" ]]; then
+            release_json=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" -f tag_name=v3.2.0 -f target_commitish="$GITHUB_SHA" -f name='Aracaju 1:1 — Authentic Interiors v3.2.0' -f body="$(cat release-notes.md)" -F draft=true -F prerelease=false)
+          fi
+          release_id=$(jq -r '.id' <<< "$release_json")
+          if [[ "$(jq -r '.draft' <<< "$release_json")" != true ]]; then
+            echo "v3.2.0 already published; refusing to replace published assets."
+            exit 1
+          fi
+          for file in Aracaju_Authentic_Interiors_v3.2.0.zip Aracaju_v3.2_*.png interior_validation.json osm_interiors.json osm_poi_buildings.json building_use_audit.csv source_validation.json server_test_results.json release_validation.json; do
+            expected_size=$(stat -c %s "$file")
+            expected_sha="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            asset=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" --jq ".[] | select(.name==\"$file\")")
+            if [[ -n "$asset" ]]; then
+              if [[ "$(jq -r '.state' <<< "$asset")" == uploaded && "$(jq -r '.size' <<< "$asset")" == "$expected_size" && "$(jq -r '.digest' <<< "$asset")" == "$expected_sha" ]]; then
+                echo "Already verified: $file"
+                continue
+              fi
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$(jq -r '.id' <<< "$asset")"
+            fi
+            curl --fail-with-body --silent --show-error --max-time 1200 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" \
+              -H "Accept: application/vnd.github+json" \
+              --data-binary "@$file" \
+              "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$release_id/assets?name=$file" > asset.json
+            jq -e --arg name "$file" --arg digest "$expected_sha" --argjson size "$expected_size" '.name==$name and .size==$size and .state=="uploaded" and (.digest==$digest or .digest==null)' asset.json
+          done
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$release_id" -F draft=false -F prerelease=false -f make_latest=true -f body="$(cat release-notes.md)" --jq '.html_url'
+      - name: Save diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v32-interior-audit
+          path: |
+            build-v32/source.log
+            build-v32/scan.log
+            build-v32/source_validation.json
+            build-v32/building_use_audit.csv
+            build-v32/build.log
+            build-v32/interior_validation.json
+            build-v32/server_test_results.json
+            build-v32/release_validation.json
+            build-v32/minecraft_server_test.log
+            build-v32/overlay/previews/Aracaju_v3.2_*.png
+          if-no-files-found: warn
