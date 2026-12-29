@@ -1,0 +1,34 @@
+name: Audit real commercial streets v4.0
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/audit-v40.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy shapely pillow
+      - run: |
+          gh release download v3.9.0 --pattern Aracaju_Cultural_Center_v3.9.0.zip
+          echo '837e37720770c91331d7a9ba6ee75a9b5c5f20dd6dba0a33de8c6cf352dc0bfc  Aracaju_Cultural_Center_v3.9.0.zip' | sha256sum -c
+          python v4.0/audit.py Aracaju_Cultural_Center_v3.9.0.zip centro-audit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v40-centro-audit
+          path: |
+            centro-audit/*.json
+            centro-audit/*.npz
+            centro-audit/*_audit.png
+          retention-days: 30
