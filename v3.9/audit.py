@@ -7,7 +7,7 @@ HERE=Path(__file__).resolve().parent
 p=HERE.parent/('v3.7' if (HERE.parent/'v3.7').exists() else 'v37')/'audit.py'
 spec=importlib.util.spec_from_file_location('audit37',p);a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a)
 Saved,project,sourcegeom,sha,PREFIX,extract,colors=a.Saved,a.project,a.sourcegeom,a.sha,a.PREFIX,a.extract,a.colors
-BASE_SHA='ca858ecff2584387397735577e3212f26553b7db256561b1d0dcb120c752e4'
+BASE_SHA='ca858ecff2584387397735577e3212f26553b7db256561b1d1b0dcb120c752e4'
 LABELS={'museu':'Museu da Gente Sergipana','alfandega':'Centro Cultural de Aracaju'}
 BOUNDS={'museu':(6066,6152,-10546,-10484,-1585,-1540),'alfandega':(5985,6063,-11481,-11413,-1585,-1540)}
 IDS={'museu':('relation',12006554),'alfandega':('way',365709069)}
