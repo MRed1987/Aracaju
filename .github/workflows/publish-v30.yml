@@ -122,3 +122,5 @@ jobs:
             build-v30/minecraft_server_test.log
             build-v30/overlay/previews/*.png
           if-no-files-found: warn
+
+# Assembly corrected to keep archive handle separate from tour Z coordinates.
