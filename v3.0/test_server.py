@@ -53,7 +53,7 @@ def main(base,work,jar):
  result={'minecraft_java':'1.21.4','server_jar_sha1':SERVER_SHA,'fixture':'copied actual changed chunks, loopback-only','tests':[]}
  try:
   print(wait(r'Done \(',240),flush=True)
-  cmd('datapack list enabled');s=wait('enabled',30);assert 'aracaju_coast' in s and 'aracaju_explorer' in s,s;result['enabled_datapacks']=s.strip()
+  cmd('datapack list enabled');s=wait('enabled',30);assert 'aracaju_coast' in s and 'aracaju_explorer' in s and 'architecture' in s,s;result['enabled_datapacks']=s.strip()
   cmd('function coast:pause');wait('Running function coast:pause',30)
   cmd('function traffic:pause');wait('Running function traffic:pause',30)
   for x,y,z in locations:cmd(f'forceload add {x} {z}')
@@ -62,7 +62,6 @@ def main(base,work,jar):
    x,y,z=s['pos'];id=f'RENEW_BLOCK_OK_{i}'
    cmd(f'execute if block {x} {y} {z} minecraft:{s["block"]} run say {id}')
    wait(id,45);result['tests'].append(s);print('PASS',s,flush=True)
-  cmd('datapack list enabled');s=wait('enabled',30);assert 'architecture' in s,s
   result['architecture_datapack_enabled']=True
   result['success']=True
   (work/'server_test_results.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n');(overlay/'architecture_server_test_results.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
