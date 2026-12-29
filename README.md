@@ -8,7 +8,18 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Tropical Landscape v3.5.0
+## Download — Public Landmarks v3.6.0
+
+**[Download the complete standalone world — Aracaju_Public_Landmarks_v3.6.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.6.0/Aracaju_Public_Landmarks_v3.6.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.6.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- 4,292 verified new displays across 1,103 building footprints and 11 public spaces, including 511 named facade plaques, 600 modern facade accents, 484 pilasters, 150 cornices, 74 rounded window surrounds, and 2,462 interior furnishings in 976 buildings. Three priority named venues received additional details: Shopping Jardins, RioMar Shopping, and Teatro Tobias Barreto.
+- All 1,432 original terrain region files and 8,388 original archive files unchanged; 1,997 prior entities preserved in modified chunks; 16,130 untouched entity chunk streams are byte-identical. Sixteen sample model entities and supporting/clear block checks passed the official private Java 1.21.4 server test; complete ZIP CRC and uploaded SHA passed.
+- `/trigger cultura36_menu` opens 60 checked visit destinations. [Model atlas](https://github.com/MRed1987/Aracaju/releases/download/v3.6.0/Aracaju_v3.6_model_atlas.png) · [Saved public details](https://github.com/MRed1987/Aracaju/releases/download/v3.6.0/Aracaju_v3.6_saved_public_details.png) · [Placement map](https://github.com/MRed1987/Aracaju/releases/download/v3.6.0/Aracaju_v3.6_location_map.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v3.6.0/public_validation.json) · [Server test](https://github.com/MRed1987/Aracaju/releases/download/v3.6.0/server_test_results.json) · [Technical notes](v3.6/README.md).
+- Public OSM building/use matching and saved geometry verify placements; decorative facade styles, signs and interior layouts are inferred, not surveyed or exact reconstructions. Protected Catedral Metropolitana and Centro Cultural were preserved; Palácio Olímpio Campos, Museu da Gente and Igreja de São Salvador require a separate named-site pass. Images are offline visualizations, not Minecraft client screenshots. Client visuals and FPS have not been tested.
+
+Published ZIP SHA-256: `2ae3b5e5f06c1381bd0a077d0263205a2f2d5c06fc3179651848bd627f669562`.
+
+### Previous version — Tropical Landscape v3.5.0
 
 **[Download the complete standalone world — Aracaju_Tropical_Landscape_v3.5.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.5.0/Aracaju_Tropical_Landscape_v3.5.0.zip)** (1.60 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.5.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
