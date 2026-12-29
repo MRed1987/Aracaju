@@ -8,7 +8,19 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Architectural Realism v3.0.0
+## Download — Living City v3.1.0
+
+**[Download the complete standalone world — Aracaju_Living_City_v3.1.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.1.0/Aracaju_Living_City_v3.1.0.zip)** (1.58 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.1.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- 46 new moving road vehicles (38 cars, four buses and four carts), 30 new road circuits totaling 14.495 km across 22 named areas, 29 moving pedestrians on 29 new checked walking routes, and two functional compact bus-stop signs. Four buses dwell near mapped bus stops for approximately six seconds.
+- Source: 13,068 OpenStreetMap road ways, 464 mapped bus stops and 104 named places. 3,543,212 swept footprint samples and 48,338 distinct-per-route road surface cells checked; 29 geographic cells activated. Routes honor the source's one-way tags and avoid existing circuits; these are mapped simulation circuits, not official municipal schedules.
+- All 1,432 existing terrain region entries and the original embedded resource pack are unchanged, prior entities preserved. Official Minecraft Java 1.21.4 private server representative movement and pause tests, full ZIP validation and verified GitHub upload passed.
+- `/trigger live_menu` opens route destinations and pause/resume controls. [Traffic network map](https://github.com/MRed1987/Aracaju/releases/download/v3.1.0/Aracaju_v3.1_traffic_network.png) · [Route detail map](https://github.com/MRed1987/Aracaju/releases/download/v3.1.0/Aracaju_v3.1_route_details.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v3.1.0/living_city_validation.json) · [Server test](https://github.com/MRed1987/Aracaju/releases/download/v3.1.0/server_test_results.json) · [Technical notes](v3.1/README.md).
+- Maps are offline plots, not Minecraft screenshots. Vehicles/pedestrians are moving item displays with checked footprints, not physically drivable vehicles; client graphics and FPS have not been tested. Source © OpenStreetMap contributors ([ODbL](https://www.openstreetmap.org/copyright)).
+
+Published ZIP SHA-256: `67bf63f2810a70be3fda50e0965f57049acda9a9730a992916aee4c27edd36b9`.
+
+### Previous version — Architectural Realism v3.0.0
 
 **[Download the complete standalone world — Aracaju_Architectural_Realism_v3.0.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.0.0/Aracaju_Architectural_Realism_v3.0.0.zip)** (1.58 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.0.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
