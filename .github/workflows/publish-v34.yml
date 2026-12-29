@@ -118,3 +118,5 @@ jobs:
             build-v34/minecraft_server_test.log
             build-v34/overlay/previews/Aracaju_v3.4_*.png
           if-no-files-found: warn
+
+# Fixture path variable fix.

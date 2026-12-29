@@ -13,7 +13,7 @@ def run():
    for y in (0,90,180,270):assert volumes(n,[10.5,-1500,20.5],y)
   # Model front never intersects the existing wall behind -Z facing anchor.
   for y in (0,90,180,270):
-   d=rotate([0,-1],y);p=np.array([.5,.5])+d*.535
+   direction=rotate([0,-1],y);p=np.array([.5,.5])+direction*.535
    for x,h,z in volumes('trim_ivory',[p[0],5.5,p[1]],y):
     assert (x,z)!=(0,0),((x,h,z),y,p)
   assert palette('cyan_concrete',{},1)=='aqua'
