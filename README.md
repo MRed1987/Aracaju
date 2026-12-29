@@ -8,7 +8,19 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Aruanã Resort Edition v2.9.0
+## Download — Architectural Realism v3.0.0
+
+**[Download the complete standalone world — Aracaju_Architectural_Realism_v3.0.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.0.0/Aracaju_Architectural_Realism_v3.0.0.zip)** (1.58 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.0.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- All 1,391,718 terrain chunks and 1,432 original terrain regions audited. The exterior pass changed 45,749 chunks: 1,870 inferred glazing blocks, 172,458 sill blocks, 14,113 cornice blocks; the subsequent source-tagged facade pass applied 859 additional block operations.
+- 4,195 OpenStreetMap building outlines with architectural tags audited; 3,132 high-confidence and 434 probable footprint matches. Four buildings received explicitly source-tagged material refinements. Heights are evaluated but not automatically altered; missing/unverified architecture remains inferred. No surveyed facade accuracy is implied.
+- 19,518 protected chunks unchanged; all original entity region files intact. Independent terrain verification, official Minecraft Java 1.21.4 private server sample tests and full archive CRC validation passed. Client visuals and FPS have not been tested.
+- `/function architecture:tour` opens spectator viewpoints. [Citywide architecture coverage](https://github.com/MRed1987/Aracaju/releases/download/v3.0.0/Aracaju_v3.0_citywide_architecture.png) · [Facade comparison 1](https://github.com/MRed1987/Aracaju/releases/download/v3.0.0/Aracaju_v3.0_facades_1.png) · [Facade comparison 2](https://github.com/MRed1987/Aracaju/releases/download/v3.0.0/Aracaju_v3.0_facades_2.png) · [Facade comparison 3](https://github.com/MRed1987/Aracaju/releases/download/v3.0.0/Aracaju_v3.0_facades_3.png) · [Architecture validation](https://github.com/MRed1987/Aracaju/releases/download/v3.0.0/architecture_validation.json) · [Building audit](https://github.com/MRed1987/Aracaju/releases/download/v3.0.0/geographic_building_audit.csv) · [Server test](https://github.com/MRed1987/Aracaju/releases/download/v3.0.0/server_test_results.json) · [Technical notes](v3.0/README.md).
+- Previews are offline renderings of actual saved blocks, not Minecraft client screenshots. Architectural source: © OpenStreetMap contributors ([ODbL](https://www.openstreetmap.org/copyright)).
+
+Published ZIP SHA-256: `48725085d201c20f76db2e2e7917bab55ac5c7e7788faa11718eb5d93af7ada1`.
+
+### Previous version — Aruanã Resort Edition v2.9.0
 
 **[Download the complete standalone world — Aracaju_Aruana_Resort_Edition_v2.9.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.9.0/Aracaju_Aruana_Resort_Edition_v2.9.0.zip)** (1.57 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v2.9.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
