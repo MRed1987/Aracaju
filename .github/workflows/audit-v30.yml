@@ -1,0 +1,28 @@
+name: Survey architecture v3.0 source and geography
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/audit-v30.yml']
+permissions:
+  contents: read
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy
+      - name: Download verified complete v2.9.0
+        run: |
+          gh release download v2.9.0 --pattern Aracaju_Aruana_Resort_Edition_v2.9.0.zip
+          echo 'bcbaa02ea95179dbfa59d43b10dcd352813f6f4eb89a602469ad3f1d53e67dac  Aracaju_Aruana_Resort_Edition_v2.9.0.zip' | sha256sum -c
+          python v3.0/audit.py Aracaju_Aruana_Resort_Edition_v2.9.0.zip
+      - name: Check open map tag data availability
+        continue-on-error: true
+        run: |
+          QUERY='[out:json][timeout:90];way["building"][~"^(height|building:levels|roof:shape|roof:material|roof:colour|building:colour|building:material)$"~"."](-11.10,-37.20,-10.83,-36.97);out count;'
+          for endpoint in 'https://overpass-api.de/api/interpreter' 'https://overpass.kumi.systems/api/interpreter'; do
+            curl -fsS --max-time 100 --data-urlencode "data=$QUERY" "$endpoint" && break
+          done
