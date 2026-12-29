@@ -1,0 +1,124 @@
+name: Build, test and publish Tropical Landscape v3.5
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v35.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: aracaju-publish-v3-5
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'MRed1987/Aracaju'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies and verify model and geometry fixture
+        run: |
+          python -m pip install numpy scipy shapely pillow
+          python v3.5/test_fixture.py
+      - name: Download exact validated v3.4.0 and fixed public landscape source
+        run: |
+          gh release download v3.4.0 --pattern Aracaju_Neighborhood_Character_v3.4.0.zip
+          echo '08a82b4af679b9f4d6c5f99ca1778a567df1010b33de2fc580c4ea7dad8cf846  Aracaju_Neighborhood_Character_v3.4.0.zip' | sha256sum -c
+          mkdir -p build-v35
+          gh run download 52491266976 --name v35-landscape-source --dir build-v35
+          jq -e '.provenance.features==9760 and .provenance.points==273' build-v35/osm_landscape.json >/dev/null
+      - name: Match mapped habitats, sports and recreation features and verify serializable voxel coordinates
+        run: |
+          set -o pipefail
+          python v3.5/planner.py Aracaju_Neighborhood_Character_v3.4.0.zip build-v35 | tee build-v35/planning.log
+      - name: Save verified placement checkpoint
+        uses: actions/upload-artifact@v4
+        with:
+          name: v35-placement-checkpoint
+          path: |
+            build-v35/landscape_placements.json
+            build-v35/landscape_plantings.json
+            build-v35/planning_report.json
+          retention-days: 7
+      - name: Independently verify placements, extend resource pack, entity records and air-only planting
+        run: |
+          set -o pipefail
+          python v3.5/build.py build Aracaju_Neighborhood_Character_v3.4.0.zip build-v35 | tee build-v35/build.log
+      - name: Download verified Minecraft Java 1.21.4 server
+        run: |
+          curl -fL --retry 2 -o server-1.21.4.jar https://piston-data.mojang.com/v1/objects/4707d00eb834b446575d89a61a11b5d548d8c001/server.jar
+          echo '4707d00eb834b446575d89a61a11b5d548d8c001  server-1.21.4.jar' | sha1sum -c
+      - name: Verify saved landscape models, actual plant blocks and menu on private Minecraft server
+        env:
+          ACCEPT_MOJANG_EULA: '1'
+        run: python v3.5/test_server.py Aracaju_Neighborhood_Character_v3.4.0.zip build-v35 server-1.21.4.jar
+      - name: Assemble complete standalone world and verify archive
+        run: python v3.5/build.py package Aracaju_Neighborhood_Character_v3.4.0.zip build-v35
+      - name: Publish only fully verified v3.5.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd build-v35
+          cp overlay/previews/Aracaju_v3.5_*.png .
+          cp ../v3.5/README.md release-notes.md
+          printf '\n## Verified build statistics\n\n' >> release-notes.md
+          jq -r '.verified_stats | to_entries[] | "- \(.key): \(.value)"' landscape_validation.json >> release-notes.md
+          release_json=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -c '.[] | select(.tag_name=="v3.5.0")' | head -n1)
+          if [[ -z "$release_json" ]]; then
+            release_json=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" -f tag_name=v3.5.0 -f target_commitish="$GITHUB_SHA" -f name='Aracaju 1:1 — Tropical Landscape v3.5.0' -f body="$(cat release-notes.md)" -F draft=true -F prerelease=false)
+          fi
+          release_id=$(jq -r '.id' <<< "$release_json")
+          if [[ "$(jq -r '.draft' <<< "$release_json")" != true ]]; then
+            echo "v3.5.0 already published; refusing to replace published assets."
+            exit 1
+          fi
+          for file in Aracaju_Tropical_Landscape_v3.5.0.zip Aracaju_v3.5_*.png landscape_validation.json osm_landscape.json planning_report.json server_test_results.json release_validation.json; do
+            expected_size=$(stat -c %s "$file")
+            expected_sha="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            asset=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" --jq ".[] | select(.name==\"$file\")")
+            if [[ -n "$asset" ]]; then
+              if [[ "$(jq -r '.state' <<< "$asset")" == uploaded && "$(jq -r '.size' <<< "$asset")" == "$expected_size" && "$(jq -r '.digest' <<< "$asset")" == "$expected_sha" ]]; then
+                echo "Already verified: $file"
+                continue
+              fi
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$(jq -r '.id' <<< "$asset")"
+            fi
+            curl --fail-with-body --silent --show-error --max-time 1200 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" \
+              -H "Accept: application/vnd.github+json" \
+              --data-binary "@$file" \
+              "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$release_id/assets?name=$file" > asset.json
+            jq -e --arg name "$file" --arg digest "$expected_sha" --argjson size "$expected_size" '.name==$name and .size==$size and .state=="uploaded" and (.digest==$digest or .digest==null)' asset.json
+          done
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$release_id" -F draft=false -F prerelease=false -f make_latest=true -f body="$(cat release-notes.md)" --jq '.html_url'
+      - name: Save diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v35-landscape-audit
+          path: |
+            build-v35/planning.log
+            build-v35/planning_report.json
+            build-v35/landscape_placements.json
+            build-v35/landscape_plantings.json
+            build-v35/build.log
+            build-v35/landscape_validation.json
+            build-v35/server_test_results.json
+            build-v35/release_validation.json
+            build-v35/minecraft_server_test.log
+            build-v35/overlay/previews/Aracaju_v3.5_*.png
+          if-no-files-found: warn
+
+
