@@ -1,7 +1,7 @@
 """Offline verified geometry views. No game screenshots."""
 import math,collections
 from PIL import Image,ImageDraw,ImageFont
-from models import COLORS
+from models import COLORS,text_texture
 def font(n,b=False):return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if b else '')+'.ttf',n)
 def shade(c,v):return tuple(max(0,min(255,round(i*v))) for i in c)
 def render(draw,parts,center,scale):
@@ -45,6 +45,8 @@ def previews(path,world,geo,records,samples):
   scale=min(67,175/max(1.0,height),75/max(.5,width));render(d,[(p['from'],p['to'],rgb(p['material'])) for p in g['parts']],(x+140,y+185),scale)
   label=g.get('text',n.replace('_',' ').title())
   if len(label)>27:label=label[:25]+'…'
+  if g.get('text'):
+   tex=text_texture(g['text'],g['style']);tex.thumbnail((190,48));im.paste(tex,(x+8,y+12))
   d.text((x+12,y+215),label,font=font(16,True),fill='white')
  im.save(path/'Aracaju_v3.3_model_atlas.png')
  # Actual geographic distribution (not photos).

@@ -113,7 +113,7 @@ def font(n,b=True):
 def text_texture(text,style):
  # Handwritten sign appearance is original, use mapped text only, not copied logos.
  bg={'street':'#164b82','business':'#e6dcc3','parking':'#1f5885','stop':'#b6252c'}[style];fg='#ffffff' if style!='business' else '#263e42'
- W,H=(256,64) if style!='business' else (512,128)
+ W,H=(256,128) if style=='stop' else (512,128) if style=='business' else (256,64)
  im=Image.new('RGB',(W,H),bg);d=ImageDraw.Draw(im);d.rectangle((2,2,W-3,H-3),outline=fg,width=2)
  text=' '.join(text.split())
  for size in range(int(H*.60),10,-1):
@@ -149,7 +149,7 @@ class Library:
    # Wall panel; anchor at centre of board, local front -Z.
    m.b(-.96,-.24,-.042,.96,.24,.04,'cream');m.b(-.945,-.225,-.044,.945,.225,-.042,tk,{'north'})
   elif style=='stop':
-   m.post(2.22);m.b(-.31,1.72,-.043,.31,2.27,.043,'red');m.b(-.29,1.74,-.045,.29,2.25,-.043,tk,{'north'})
+   m.post(2.22);m.b(-.20,1.72,-.043,.20,1.81,.043,'red');m.b(-.31,1.81,-.043,.31,2.18,.043,'red');m.b(-.20,2.18,-.043,.20,2.27,.043,'red');m.b(-.295,1.825,-.045,.295,2.165,-.043,tk,{'north'})
   else:m.sign(tk,1.42 if style=='street' else 1.15)
   g={'parts':m.parts,'scale':SCALE,'text':text,'style':style};self.dynamic[n]=g;self.geo[n]=g;self.store(n,g)
   return n

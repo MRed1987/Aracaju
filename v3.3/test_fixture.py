@@ -15,5 +15,6 @@ def run():
   assert np.isclose(np.linalg.norm(align_z([4.,1.,-3.])),1)
   assert len(Plan.footprint(None,[.5,.5],0,(.34,.34)))==1
   assert len(Plan.footprint(None,[.5,.5],0,(1.9,.7)))==3
+  write(Path(d)/'numpy.json',{'coordinates':[np.int64(12),np.float64(3.2)]});assert json.loads((Path(d)/'numpy.json').read_text())['coordinates']==[12,3.2]
   print('PASS original model assets, normalized orientation and footprint checks')
 if __name__=='__main__':run()

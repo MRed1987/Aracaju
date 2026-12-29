@@ -19,7 +19,7 @@ OUT='Aracaju_Real_Streetscape_v3.3.0.zip'
 def sha(p):
  with open(p,'rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def write(p,v):
- p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+ p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v,ensure_ascii=False,indent=2,default=lambda x:x.item() if isinstance(x,np.generic) else x.tolist() if isinstance(x,np.ndarray) else (_ for _ in ()).throw(TypeError(type(x).__name__)))+'\n')
 def unit(a):
  a=np.asarray(a,dtype=float);n=np.linalg.norm(a);return a/n if n>1e-8 else np.array([0.,1.])
 def face(v):return math.degrees(math.atan2(-float(v[0]),-float(v[1])))
@@ -160,6 +160,49 @@ class Plan:
     if kind=='stop_sign':a['text']='PARE'
     return self.add(a,kind,model,'mapped_point_roadside_inferred' if junction else 'mapped_point',n['id'],a.get('text'),scale=scale)
   self.reject[kind+'_no_fit']+=1;return None
+ def existing_support(self,n):
+  p=self.xy(n);seen=[]
+  def support(b):
+   return b in ('iron_block','iron_bars','smooth_stone','stone','cobblestone','polished_andesite','stone_bricks','light_gray_concrete','gray_concrete','white_concrete','andesite','lightning_rod','chain') or b.endswith(('_wall','_fence','_fence_gate','_log'))
+  for x,z in sorted({cell(p+np.array([a,b])) for a in range(-2,3) for b in range(-2,3)},key=lambda q:math.dist(q,p)):
+   if self.locked(x,z):continue
+   try:y,bk=self.world.top(x,z)
+   except ValueError:continue
+   seen.append([int(x),int(y),int(z),bk])
+   if not support(bk):continue
+   low=[]
+   for dx,dz in ((3,0),(-3,0),(0,3),(0,-3),(3,3),(3,-3),(-3,3),(-3,-3)):
+    gy,b,ok=self.world.surface(x+dx,z+dz)
+    if -1610<gy<-1450 and b in SITE|GRAY:low.append(gy)
+   if len(low)<3:continue
+   g=int(np.median(low))
+   if not 4<=y-g<=32:continue
+   # Narrow, elevated support: no adjacent roof of comparable height.
+   if any(self.world.get(x,y-i,z) not in AIR and not support(self.world.get(x,y-i,z)) for i in range(0,min(5,y-g))):continue
+   if sum(support(self.world.get(x,y-i,z)) for i in range(0,min(7,y-g)))<3:continue
+   high=0
+   for dx,dz in ((2,0),(-2,0),(0,2),(0,-2)):
+    try:high+=self.world.top(x+dx,z+dz)[0]>=y-1
+    except ValueError:pass
+   if high>=2:continue
+   self.stats['existing_mapped_utility_supports']+=1
+   return {'pos':[x+.5,g+1.,z+.5],'cable_y':y+1.15,'evidence':'mapped_existing_voxel_support','top_block':bk,'support_top':[x,y,z],'source_id':n['id']}
+  if len(self.audit)<12:self.audit.append({'node':n['id'],'kind':'utility_no_fit','nearby_top':seen[:9]})
+  return None
+ def existing_tree(self,n):
+  p=self.xy(n)
+  for a in range(-2,3):
+   for b in range(-2,3):
+    x,z=cell(p+np.array([a,b]))
+    try:y,k=self.world.top(x,z)
+    except ValueError:continue
+    if not k.endswith('_leaves'):continue
+    for i in range(1,8):
+     try:
+      if any(self.world.get(x+dx,y-i,z+dz).endswith(('_log','_wood')) for dx,dz in ((0,0),(1,0),(-1,0),(0,1),(0,-1))):
+       self.stats['existing_mapped_trees_preserved']+=1;return True
+     except ValueError:continue
+  return False
  def mapped(self):
   points=sorted(self.source['points'],key=lambda x:((int(self.xy(x)[0])//512,int(self.xy(x)[1])//512),x['id']))
   line_nodes={n for w in self.source['ways'] if w['tags'].get('power') in ('line','minor_line') for n in w['nodes']}
@@ -180,9 +223,12 @@ class Plan:
    elif a=='waste_basket':r=self.point(n,'waste_bin','waste_bin',(.44,.44),.9,.35,limit=2.5)
    elif a=='bicycle_parking':r=self.point(n,'bike_rack','bike_rack',(1.35,.63),.82,.8,limit=2.5)
    elif t.get('natural')=='tree':
+    if self.existing_tree(n):continue
     tag=' '.join(t.get(k,'') for k in ('genus','species','leaf_type')).lower();palm=any(q in tag for q in ('cocos','arec','palma','palm','phoenix','roystonea'))
     r=self.point(n,'mapped_tree','palm' if palm else 'tropical_tree',(.42,.42),5.0,1.7,GARDEN,limit=1.5,upper=(4.,4.) if palm else (3.,3.))
    elif p in ('pole','tower') and n['id'] in line_nodes:
+    old=self.existing_support(n)
+    if old:self.poles[n['id']]=old;continue
     if p=='tower':
      # A mapped tower is not a street pole. Use a distinct generic lattice model.
      try:height=float(re.sub('[^0-9.]','',t.get('height','10.0')))
@@ -195,6 +241,7 @@ class Plan:
      if r:r['cable_y']=r['pos'][1]+6.35
     if r:self.poles[n['id']]=r
   print('MAPPED',dict(self.stats),dict(self.reject),flush=True)
+  print('UTILITY SUPPORT DIAGNOSTICS',json.dumps(self.audit,default=lambda x:x.item()),flush=True)
  def signs(self):
   by=collections.defaultdict(list)
   for n,neighbors in self.roads.neigh.items():
@@ -215,7 +262,8 @@ class Plan:
    for key,vals in sorted(by.items()):
     if layer>=len(vals):continue
     _,n,name,u,w,p=vals[layer]
-    if self.stats['street_name']>=1800:return
+    if self.stats['street_name']>=1800:
+     print('STREET NAMES',self.stats['street_name'],flush=True);return
     if any(math.dist(p,q)<170 for q in locations[name]):continue
     if n in seen:continue
     road=self.road(p,10)
@@ -356,10 +404,10 @@ class Plan:
       # No cables clipping existing blocks or hanging close above ground.
       if any(self.world.get(ix,math.floor(y)+h,iz) not in AIR for h in (-1,0,1)):ok=False;break
       sy,bk=self.world.top(ix,iz)
-      if sy>y-4:ok=False;break
+      if min(math.dist(p2,p),math.dist(p2,q))>2.5 and sy>y-4:ok=False;break
      except ValueError:ok=False;break
     if not ok:continue
-    r={'pos':((p+q)/2).tolist(),'yaw':0.,'height':0.,'radius':L/2,'endpoints':[p.tolist(),q.tolist()],'source_nodes':[a,b],'support_cells':[]}
+    r={'pos':((p+q)/2).tolist(),'yaw':0.,'height':0.,'radius':L/2,'endpoints':[p.tolist(),q.tolist()],'source_nodes':[a,b],'support_cells':[r['support_top']+[r['top_block']] for r in (A,B) if 'support_top' in r]}
     self.add(r,'utility_wire','wire','mapped_power_way_between_verified_supports',w['id'],scale=[8.,8.,8.*L],quat=align_z(q-p),occupy=False)
   print('WIRES',self.stats['utility_wire'],flush=True)
  def businesses(self):
@@ -434,6 +482,6 @@ class Plan:
   self.mapped();self.signs();self.lit();self.coastal_palms();self.crossings();self.parking();self.businesses();self.curbs();self.wires()
   self.stats['terrain_surface_columns_checked']=self.world.lookups;self.stats['total_new_displays']=len(self.records)
   assert len(self.records)>=100 and self.stats['street_name']>=10,dict(self.stats)
-  write(self.work/'street_placements.json',self.records);write(self.work/'planning_report.json',{'stats':dict(self.stats),'rejected':dict(self.reject),'source':self.source['provenance'],'protected_chunks':len(self.protected),'baseline_sha256':BASE_SHA})
+  write(self.work/'street_placements.json',self.records);write(self.work/'planning_report.json',{'stats':dict(self.stats),'rejected':dict(self.reject),'source':self.source['provenance'],'protected_chunks':len(self.protected),'baseline_sha256':BASE_SHA,'utility_diagnostics':self.audit})
   print('PLAN VERIFIED',json.dumps(dict(self.stats)),flush=True)
 if __name__=='__main__':Plan(Path(sys.argv[1]),Path(sys.argv[2])).run()

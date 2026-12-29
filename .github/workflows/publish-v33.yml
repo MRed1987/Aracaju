@@ -38,7 +38,7 @@ jobs:
           mkdir -p build-v33
           gh run download 52483605696 --name v33-streetscape-source --dir build-v33
           jq -e '.provenance.point_features==5089 and .provenance.tagged_ways==2581' build-v33/osm_streetscape.json >/dev/null
-      - name: Match mapped street features and signed roads to actual voxel geometry
+      - name: Match mapped street features and verify serializable voxel coordinates
         run: |
           set -o pipefail
           python v3.3/planner.py Aracaju_Authentic_Interiors_v3.2.0.zip build-v33 | tee build-v33/planning.log
