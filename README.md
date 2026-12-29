@@ -8,7 +8,18 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Living City v3.1.0
+## Download — Authentic Interiors v3.2.0
+
+**[Download the complete standalone world — Aracaju_Authentic_Interiors_v3.2.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.2.0/Aracaju_Authentic_Interiors_v3.2.0.zip)** (1.58 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.2.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- 2,529 source-matched building footprints; 1,710 buildings newly furnished with 20,235 furniture suites, using 30 original models from a 33-model catalogue across 14 use categories. 430,701 rendered cuboid parts.
+- All 1,432 original terrain region files unchanged. All prior resource assets retained and original entity chunk streams preserved. Official Minecraft Java 1.21.4 private server tests, archive CRC verification and GitHub upload passed.
+- `/trigger interior_menu` opens 14 independently checked interior tour destinations. [Model atlas](https://github.com/MRed1987/Aracaju/releases/download/v3.2.0/Aracaju_v3.2_model_atlas.png) · [Saved-room cutaways](https://github.com/MRed1987/Aracaju/releases/download/v3.2.0/Aracaju_v3.2_saved_room_cutaways.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v3.2.0/interior_validation.json) · [Server test](https://github.com/MRed1987/Aracaju/releases/download/v3.2.0/server_test_results.json) · [Technical notes](v3.2/README.md).
+- Interiors are inferred from public building-use tags and actual saved room geometry, not surveyed private room layouts. Furniture is visual-only vanilla display decoration. Existing protected landmarks, entity-bearing chunks and unclassifiable buildings were not modified in this interior pass. Images are offline geometry renders, not client screenshots. Client visuals and FPS have not been tested.
+
+Published ZIP SHA-256: `251e4fecf298b1b1723bfa9f66d3a0244e114e6d3b29e8e2edf283f0464214b6`.
+
+### Previous version — Living City v3.1.0
 
 **[Download the complete standalone world — Aracaju_Living_City_v3.1.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.1.0/Aracaju_Living_City_v3.1.0.zip)** (1.58 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.1.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
