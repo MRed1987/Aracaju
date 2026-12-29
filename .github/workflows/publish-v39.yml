@@ -1,0 +1,117 @@
+name: Build, test and publish Cultural Center v3.9
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v39.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: aracaju-publish-v3-9
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'MRed1987/Aracaju'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies
+        run: python -m pip install numpy scipy shapely pillow
+      - name: Download exact validated v3.8.0 and fixed historic source audit
+        run: |
+          gh release download v3.8.0 --pattern Aracaju_Architectural_Reconstruction_v3.8.0.zip
+          echo 'ca858ecff2584387397735577e3212f26553b7db256561b1d1b0dcb120c752e4  Aracaju_Architectural_Reconstruction_v3.8.0.zip' | sha256sum -c
+          mkdir -p build-v39
+          gh run download 52559020323 --name v39-architecture-audit --dir build-v39
+          jq -e 'length==2' build-v39/audit.json >/dev/null
+      - name: Reconstruct two public landmarks and verify every changed terrain voxel
+        run: |
+          set -o pipefail
+          python v3.9/rebuild.py build Aracaju_Architectural_Reconstruction_v3.8.0.zip build-v39 | tee build-v39/build.log
+      - name: Save architecture checkpoint and previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: v39-cultural-checkpoint
+          path: |
+            build-v39/cultural_validation.json
+            build-v39/cultural_ornaments.json
+            build-v39/build.log
+            build-v39/overlay/previews/Aracaju_v3.9_*.png
+          retention-days: 7
+      - name: Download verified Minecraft Java 1.21.4 server
+        run: |
+          curl -fL --retry 2 -o server-1.21.4.jar https://piston-data.mojang.com/v1/objects/4707d00eb834b446575d89a61a11b5d548d8c001/server.jar
+          echo '4707d00eb834b446575d89a61a11b5d548d8c001  server-1.21.4.jar' | sha1sum -c
+      - name: Verify actual native architecture, access, relief models and menu on private Minecraft server
+        env:
+          ACCEPT_MOJANG_EULA: '1'
+        run: python v3.9/test_server.py Aracaju_Architectural_Reconstruction_v3.8.0.zip build-v39 server-1.21.4.jar
+      - name: Assemble complete standalone world and verify archive
+        run: python v3.9/rebuild.py package Aracaju_Architectural_Reconstruction_v3.8.0.zip build-v39
+      - name: Publish only fully verified v3.9.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd build-v39
+          cp overlay/previews/Aracaju_v3.9_*.png .
+          cp ../v3.9/README.md release-notes.md
+          cp ../v3.9/references.json cultural_references.json
+          printf '\n## Verified build statistics\n\n' >> release-notes.md
+          jq -r '.verified_stats | to_entries[] | "- \(.key): \(.value)"' cultural_validation.json >> release-notes.md
+          release_json=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -c '.[] | select(.tag_name=="v3.9.0")' | head -n1)
+          if [[ -z "$release_json" ]]; then
+            release_json=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" -f tag_name=v3.9.0 -f target_commitish="$GITHUB_SHA" -f name='Aracaju 1:1 — Cultural Center v3.9.0' -f body="$(cat release-notes.md)" -F draft=true -F prerelease=false)
+          fi
+          release_id=$(jq -r '.id' <<< "$release_json")
+          if [[ "$(jq -r '.draft' <<< "$release_json")" != true ]]; then
+            echo "v3.9.0 already published; refusing to replace published assets."
+            exit 1
+          fi
+          for file in Aracaju_Cultural_Center_v3.9.0.zip Aracaju_v3.9_*.png cultural_validation.json cultural_retired_nbt.json.gz cultural_ornaments.json server_test_results.json release_validation.json cultural_references.json; do
+            expected_size=$(stat -c %s "$file")
+            expected_sha="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            asset=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" --jq ".[] | select(.name==\"$file\")")
+            if [[ -n "$asset" ]]; then
+              if [[ "$(jq -r '.state' <<< "$asset")" == uploaded && "$(jq -r '.size' <<< "$asset")" == "$expected_size" && "$(jq -r '.digest' <<< "$asset")" == "$expected_sha" ]]; then
+                echo "Already verified: $file"
+                continue
+              fi
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$(jq -r '.id' <<< "$asset")"
+            fi
+            curl --fail-with-body --silent --show-error --max-time 1200 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" \
+              -H "Accept: application/vnd.github+json" \
+              --data-binary "@$file" \
+              "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$release_id/assets?name=$file" > asset.json
+            jq -e --arg name "$file" --arg digest "$expected_sha" --argjson size "$expected_size" '.name==$name and .size==$size and .state=="uploaded" and (.digest==$digest or .digest==null)' asset.json
+          done
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$release_id" -F draft=false -F prerelease=false -f make_latest=true -f body="$(cat release-notes.md)" --jq '.html_url'
+      - name: Save diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v39-cultural-validation
+          path: |
+            build-v39/audit.json
+            build-v39/cultural_retired_nbt.json.gz
+            build-v39/cultural_ornaments.json
+            build-v39/build.log
+            build-v39/cultural_validation.json
+            build-v39/server_test_results.json
+            build-v39/release_validation.json
+            build-v39/minecraft_server_test.log
+            build-v39/overlay/previews/Aracaju_v3.9_*.png
+          if-no-files-found: warn
