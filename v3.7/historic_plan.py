@@ -3,7 +3,7 @@ import math,json,collections,itertools
 from pathlib import Path
 import numpy as np
 P=Path(__file__).parent
-AIR={'air','cave_air','void_air'}
+AIR={'air','cave_air','void_air','light'}
 STRUCT=('concrete','terracotta','quartz','diorite','stone','sandstone','brick','glass','door','trapdoor','andesite','granite','planks','iron_bars','calcite')
 COL={'cream':'smooth_sandstone','ivory':'smooth_quartz','white':'white_concrete','stone':'polished_diorite','shade':'light_gray_concrete','dark':'dark_oak_planks','bronze':'waxed_weathered_copper','gold':'gold_block','blue':'blue_stained_glass','glass':'light_blue_stained_glass','amber':'yellow_stained_glass','red':'red_terracotta','marble':'quartz_block','gray':'gray_concrete','black':'black_concrete','green':'green_terracotta','wood':'spruce_planks','linen':'white_wool','burgundy':'red_wool','slate':'deepslate_tiles','leaf':'azalea_leaves','ochre':'yellow_terracotta'}
 # Explicit saved-model bounds; source polygon remains recorded separately.
@@ -52,6 +52,32 @@ def ring(u,y,r,col='ivory',dep=.19,spokes=8):
   a=i*math.tau/spokes
   parts+=facade_polyline([(u+.13*math.cos(a),y+.13*math.sin(a)),(u+(r-.12)*math.cos(a),y+(r-.12)*math.sin(a))],.075,dep-.03,col)
  parts.append(cub(u-.15,y-.15,0,u+.15,y+.15,dep+.025,'gold' if col=='cream' else col));return parts
+def rose_medallion(u,y,r,col='ivory'):
+ m=[]
+ for j in np.linspace(-r+.09,r-.09,int(r*15)+1):
+  a=math.sqrt(max(0,(r-.07)**2-j*j))
+  if a>.08:m.append(cub(u-a,y+j-.06,0,u+a,y+j+.06,.045,'blue'))
+ m+=ring(u,y,r,col,.20,8)
+ for j in range(8):
+  a=j*math.tau/8
+  m+=ring(u+r*.55*math.cos(a),y+r*.55*math.sin(a),r*.19,col,.14,0)
+ return m
+def tracery(u,y,w,h,col='ivory'):
+ m=arch(u,y,w,h,'pointed',col,.20,.14)
+ for v in (u-w*.22,u,u+w*.22):m.append(cub(v-.041,y+.08,.008,v+.041,y+h*.68,.10,col))
+ for j in (y+h*.27,y+h*.50):m.append(cub(u-w*.46,j,.008,u+w*.46,j+.075,.09,col))
+ return m
+def rooftop_gable():
+ # Shaped pediment above the generic flat roof; it is a visual decorative volume.
+ m=[cub(-2.0,0,-.55,2.0,.22,.55,'ivory')]
+ for i in range(18):
+  w=1.88*(1-i/18);y=.22+i*.21;m.append(cub(-w,y,-.44,w,y+.22,.44,'cream'))
+ for side in (-1,1):
+  pts=[(-1.92,.26),(0,4.0),(1.92,.26)]
+  for a,b,c in facade_polyline(pts,.16,.12,'ivory'):m.append(cub(a[0],a[1],side*.48-.06,b[0],b[1],side*.48+.06,c))
+  for a,b,c in rose_medallion(0,1.43,.57,'ivory'):m.append(cub(a[0],a[1],side*.48-.07,b[0],b[1],side*.48+.07,c))
+ m.extend([cub(-.06,4.0,-.06,.06,4.67,.06,'gold'),cub(-.26,4.38,-.06,.26,4.48,.06,'gold')])
+ return m
 def pilaster(u,y,h,col='ivory',w=.5):
  m=[cub(u-w*.7,y,0,u+w*.7,y+.14,.26,col),cub(u-w*.55,y+.14,0,u+w*.55,y+.30,.20,col),cub(u-w*.35,y+.30,0,u+w*.35,y+h-.38,.12,col)]
  for dx in [-.22,0,.22]:m.append(cub(u+dx*w-.022,y+.36,.12,u+dx*w+.022,y+h-.44,.165,'white'))
@@ -237,10 +263,12 @@ def generate(s):
   s.windows('E',[(-1567,-1563),(-1559,-1555)],'pointed','ivory','tower_lancet')
   s.windows('N',[(-1569,-1563)],'pointed','ivory','nave_lancet_north')
   s.windows('S',[(-1569,-1563)],'pointed','ivory','nave_lancet_south')
-  s.face('E',-10973.5,-1559,'central_rose_tracery',ring(-10973.5,-1558.4,1.15,'ivory'),.75)
+  s.face('E',-10973.5,-1559,'central_rose_tracery',rose_medallion(-10973.5,-1558.4,1.15,'ivory'),.90,plane=5678)
   for u in (-10981.0,-10966.0):
-   s.face('E',u,-1552,'belfry_oculus',ring(u,-1551.65,.67,'ivory',.15,6),.80)
+   s.face('E',u,-1572,'tower_portal_moulding',arch(u,-1572.0,2.65,4.15,'pointed','ivory',.27,.20,False),.94,plane=5678)
+   s.face('E',u,-1552,'belfry_oculus',rose_medallion(u,-1551.65,.67,'ivory'),.92,plane=5678)
    for y in (-1569.6,-1561.65,-1554.6,-1548.7):s.face('E',u,y,'tower_string_course',cornice(u,y,5.25,'ivory'),.80)
+  s.face('E',-10973.5,-1572,'central_entrance_moulding',arch(-10973.5,-1572,2.15,3.8,'pointed','ivory',.29,.21,False),.90,plane=5678)
   for side in ('N','S'):
    for x in range(5635,5667,4):s.face(side,x+.5,-1571,'nave_buttress_capital',pilaster(x+.5,-1571.7,8.5,'ivory',.54),.83)
    s.band(side,-1561.4,5633,5667,'ivory','nave_cornice')
@@ -295,17 +323,21 @@ def generate(s):
   for u in (5932.9,5936.6,5940.4):
    s.face('S',u,g+1,'salvador_portal_ogive',arch(u,g+1,2.0,4.0,'pointed','cream',.25,.17,False),.83)
   for u in (5932.9,5940.4):
-   s.face('S',u,g+6.6,'salvador_circular_tracery',ring(u,g+6.6,.67,'cream',.20,6),.80)
+   s.face('S',u,g+6.6,'salvador_circular_tracery',rose_medallion(u,g+6.6,.67,'cream'),.95)
   s.face('S',5936.6,g+5.5,'salvador_central_lancet',arch(5936.6,g+5.5,1.7,5.0,'pointed','cream',.20,.14),.80)
   for u,w,h in [(5932.9,3.6,1.6),(5936.6,4.0,2.0),(5940.4,3.6,1.6)]:
-   s.face('S',u,g+10.0,'salvador_gable_relief',pediment(u,g+10.0,w,h,'cream'),.80)
+   s.face('S',u,g+10.0,'salvador_gable_relief',pediment(u,g+10.0,w,h,'cream'),.99)
+  for u,plane in ((5933.4,-11166),(5938.5,-11167)):
+   for yy in (g+6,g+9):s.face('S',u,yy,'salvador_front_lancet_tracery',tracery(u,yy,2.55,2.8,'cream'),.96,plane=plane)
   for side in ('W','E'):
    s.windows(side,[(g+2,g+4),(g+6,g+8)],'pointed','cream','salvador_side_ogive')
    s.band(side,g+5.0,z0+4,z1-3,'cream','salvador_moulded_band')
   # Rooftop volume only if all actual roof supports and display air are verified.
   for x,z in [(5938.5,-11171.5),(5938.5,-11173.5)]:
-   if any(s.floor('salvador_bell_tower',x,y,z,tower(),0) for y in range(g+12,g+18)):break
-  for side in 'SWEN':s.cladding(side,(g+2,g+13),'salvador_cream_masonry','cream')
+   if any(s.floor('salvador_bell_tower',x,y,z,[( [a[0],a[1]*1.3,a[2]], [b[0],b[1]*1.3,b[2]], c) for a,b,c in tower()],0) for y in range(g+12,g+18)):break
+  for x,z in [(5933.0,-11175.5),(5934.3,-11173.5)]:
+   if any(s.floor('salvador_roof_gable',x,y,z,rooftop_gable(),0) for y in range(g+12,g+18)):break
+  for side in 'SWEN':s.cladding(side,(g+2,g+14),'salvador_cream_masonry','cream')
  elif k=='fausto':
   # Maintain real square paths and the saved central monument, add street furniture just outside pedestrian ring.
   cx,cz=s.info['point']

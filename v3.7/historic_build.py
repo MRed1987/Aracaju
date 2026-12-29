@@ -93,7 +93,8 @@ def make(base,work):
   x,y,zz=r['pos'];cx,cz=math.floor(x/16),math.floor(zz/16)
   # Independently re-read every occupied voxel and every original supporting block.
   cells={c for a,b,_ in r['parts'] for c in grid(a,b)};assert cells=={tuple(v[:3]) for v in r['air_cells']}
-  assert all(world.get(a,b,c) in MODEL_AIR for a,b,c,_ in r['air_cells']),(r['id'],'air')
+  r['air_cells']=[(*c,world.get(*c)) for c in sorted(cells)]
+  assert all(q[3] in MODEL_AIR for q in r['air_cells']),(r['id'],'air',[q for q in r['air_cells'] if q[3] not in MODEL_AIR][:5])
   assert all(world.get(a,b,c)==block for a,b,c,block in r['support_cells']),(r['id'],'support')
   asset=lib.store(r);uid=uuid.uuid5(uuid.NAMESPACE_URL,'aracaju-v37/'+r['id']);assert uid not in uids;uids.add(uid)
   p=list(map(float,r['pos']));radius=max(max(abs(a[i]-p[i]),abs(b[i]-p[i])) for a,b,_ in r['parts'] for i in range(3));size=max(2.,2*radius+.3)
