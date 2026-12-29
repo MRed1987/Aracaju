@@ -1,0 +1,20 @@
+name: Retrieve mapped streetscape features v3.3
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/streetscape-source-v33.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python v3.3/data.py streetscape-source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v33-streetscape-source
+          path: streetscape-source/osm_streetscape.json
+          retention-days: 30
