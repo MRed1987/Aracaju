@@ -8,7 +8,18 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Neighborhood Character v3.4.0
+## Download — Tropical Landscape v3.5.0
+
+**[Download the complete standalone world — Aracaju_Tropical_Landscape_v3.5.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.5.0/Aracaju_Tropical_Landscape_v3.5.0.zip)** (1.60 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.5.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- 21,168 additions across 3,118 distinct mapped source features: 16,000 real vanilla plants and 5,168 model displays, including 1,330 park vegetation displays, 98 mangroves, 941 wetland sedges, 866 lagoon-bank details, 1,426 coastal vegetation displays, 232 woodland/green-space details, 270 sports equipment displays, two fully fitted court marking sets and three playground/fitness objects. 138 sports sites improved, 30 original model variants.
+- 33,825,152 other block states in the edited sections independently compared and preserved. Only air/cave_air changed to plants in 8,253 terrain chunks; 890 original terrain regions and 544,355 untouched chunk streams within the 542 edited regions are unchanged. Existing water, protected landmarks, traffic, prior entity records and resources retained. The official private Java 1.21.4 server tests of all placed model categories and all six real plant types, full ZIP CRC, and uploaded SHA passed.
+- `/trigger nature35_menu` opens 80 verified visit destinations. [Model atlas](https://github.com/MRed1987/Aracaju/releases/download/v3.5.0/Aracaju_v3.5_model_atlas.png) · [Saved landscape details](https://github.com/MRed1987/Aracaju/releases/download/v3.5.0/Aracaju_v3.5_saved_landscape_details.png) · [Sports court plans](https://github.com/MRed1987/Aracaju/releases/download/v3.5.0/Aracaju_v3.5_saved_sports_courts.png) · [Placement map](https://github.com/MRed1987/Aracaju/releases/download/v3.5.0/Aracaju_v3.5_location_map.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v3.5.0/landscape_validation.json) · [Server test](https://github.com/MRed1987/Aracaju/releases/download/v3.5.0/server_test_results.json) · [Technical notes](v3.5/README.md).
+- Public OSM habitat/park and sports geometry matched to saved blocks. Plant species/density, sports markings, equipment styles and placements are inferred, not a photograph-based survey. Model displays are non-colliding; goals/equipment do not simulate sports. Native plants are real vanilla blocks. Not every mapped site had suitable geometry; full line markings were verified on two courts. Images are offline visualizations, not Minecraft client screenshots; client visuals and FPS have not been tested.
+
+Published ZIP SHA-256: `c9941d86cbde2d3b7589128606348c217b193b0e763a34b553662f06bd426e4c`.
+
+### Previous version — Neighborhood Character v3.4.0
 
 **[Download the complete standalone world — Aracaju_Neighborhood_Character_v3.4.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.4.0/Aracaju_Neighborhood_Character_v3.4.0.zip)** (1.59 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.4.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
