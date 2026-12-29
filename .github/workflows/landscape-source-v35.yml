@@ -1,0 +1,20 @@
+name: Retrieve mapped parks, habitats and recreation geometry v3.5
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/landscape-source-v35.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python v3.5/data.py landscape-source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v35-landscape-source
+          path: landscape-source/osm_landscape.json
+          retention-days: 30
