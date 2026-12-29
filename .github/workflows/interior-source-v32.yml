@@ -1,0 +1,20 @@
+name: Retrieve open building-use and public interiors source v3.2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/interior-source-v32.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python v3.2/data.py interior-source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v32-interior-source
+          path: interior-source/osm_interiors.json
+          retention-days: 30
