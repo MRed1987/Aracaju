@@ -8,7 +8,19 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Architectural Reconstruction v3.8.0
+## Download — Cultural Center v3.9.0
+
+**[Download the complete standalone world — Aracaju_Cultural_Center_v3.9.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.9.0/Aracaju_Cultural_Center_v3.9.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.9.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- Native physical reconstruction of Museu da Gente Sergipana and Centro Cultural de Aracaju on mapped OSM footprints (2,495 one-metre cells). Real entrances, two accessible levels each, four native staircases, a double-height museum atrium with glass skylight, library, stage, two galleries and original furnishings.
+- 23,609 changed voxels; 2,831,303 unchanged voxels verified within 26 modified terrain chunks, 1,430 of 1,432 terrain region files and 8,705 previous archive entries unchanged. 959 retired display entities archived as original NBT; 383 new facade relief models (2,723 original cuboids). Eight visitor benches/planters, four verified pedestrian approaches; 25 overlapping neighbor columns preserved.
+- All 48 private official Minecraft Java 1.21.4 server checks passed. Complete archive CRC and release upload verification passed.
+- `/trigger centro37_menu` opens the historic tour with corrected arrivals. [Museu before/after](https://github.com/MRed1987/Aracaju/releases/download/v3.9.0/Aracaju_v3.9_museu_reconstruction.png) · [Museu facade](https://github.com/MRed1987/Aracaju/releases/download/v3.9.0/Aracaju_v3.9_museu_facade.png) · [Centro Cultural before/after](https://github.com/MRed1987/Aracaju/releases/download/v3.9.0/Aracaju_v3.9_alfandega_reconstruction.png) · [Centro Cultural facade](https://github.com/MRed1987/Aracaju/releases/download/v3.9.0/Aracaju_v3.9_alfandega_facade.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v3.9.0/cultural_validation.json) · [Server tests](https://github.com/MRed1987/Aracaju/releases/download/v3.9.0/server_test_results.json) · [Technical notes](v3.9/README.md).
+- Mapped horizontal scale; elevations, roofs, annex and interior layouts are reference-informed approximations rather than a measured architectural survey. Displays and visitor furniture are original approximations. Images are offline actual-geometry renders, not client screenshots; no client FPS test.
+
+Published ZIP SHA-256: `837e37720770c91331d7a9ba6ee75a9b5c5f20dd6dba0a33de8c6cf352dc0bfc`.
+
+### Previous version — Architectural Reconstruction v3.8.0
 
 **[Download the complete standalone world — Aracaju_Architectural_Reconstruction_v3.8.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.8.0/Aracaju_Architectural_Reconstruction_v3.8.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.8.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
@@ -18,7 +30,7 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - `/trigger centro37_menu` opens the historic tour with corrected arrivals. [Palácio before/after](https://github.com/MRed1987/Aracaju/releases/download/v3.8.0/Aracaju_v3.8_palacio_reconstruction.png) · [São Salvador before/after](https://github.com/MRed1987/Aracaju/releases/download/v3.8.0/Aracaju_v3.8_salvador_reconstruction.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v3.8.0/reconstruction_validation.json) · [Server test](https://github.com/MRed1987/Aracaju/releases/download/v3.8.0/server_test_results.json) · [Technical notes](v3.8/README.md).
 - Mapped horizontal scale; reference-based, inferred elevations and interior layouts, not survey-grade. Church footprint is inferred; its belfry is not walkable. Images are offline actual-geometry renders, not Minecraft client screenshots; no client FPS test.
 
-Published ZIP SHA-256: `ca858ecff2584387397735577e3212f26553b7db256561b1d0dcb120c752e4`.
+Published ZIP SHA-256: `ca858ecff2584387397735577e3212f26553b7db256561b1d1b0dcb120c752e4`.
 
 ### Previous version — Centro Histórico v3.7.0
 
