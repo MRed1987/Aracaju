@@ -8,7 +8,18 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Authentic Interiors v3.2.0
+## Download — Real Streetscape v3.3.0
+
+**[Download the complete standalone world — Aracaju_Real_Streetscape_v3.3.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.3.0/Aracaju_Real_Streetscape_v3.3.0.zip)** (1.59 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.3.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- 5,814 new validated street displays: 1,800 street-name signs with 809 distinct mapped street names, 294 named commercial/public building signs, 1,806 emitting lamps, 299 independently cycling traffic-light props, 386 bus stops and shelters, 101 inferred waterfront palms, 296 aerial cable spans connecting checked existing mapped supports, 2,661 m decorative curb, and markings at 8 explicitly marked crossings and 11 mapped parking areas.
+- Retained 937 existing matched utility supports and 124 existing mapped trees. All 1,432 original terrain region entries unchanged in the shipping world, 670 previous entity records preserved in modified chunks, all prior resource entries retained. Official Java 1.21.4 server tests of models, real light blocks and changing traffic signals, ZIP CRC and GitHub upload passed.
+- `/trigger street33_menu` opens 12 independently checked sample destinations. [Original model atlas](https://github.com/MRed1987/Aracaju/releases/download/v3.3.0/Aracaju_v3.3_model_atlas.png) · [Saved street cutaways](https://github.com/MRed1987/Aracaju/releases/download/v3.3.0/Aracaju_v3.3_saved_street_cutaways.png) · [Placement map](https://github.com/MRed1987/Aracaju/releases/download/v3.3.0/Aracaju_v3.3_location_map.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v3.3.0/streetscape_validation.json) · [Server test](https://github.com/MRed1987/Aracaju/releases/download/v3.3.0/server_test_results.json) · [Technical notes](v3.3/README.md).
+- Public OSM feature names and road geometry are the basis; signage positions/styles, lamp spacing, parking layout, decorative curb and plants are inferred. Street models and road markings are non-colliding; signal props are not linked to the earlier simulated traffic. Loaded lamps create vanilla invisible light blocks. Images are offline visualizations, not Minecraft client screenshots. Client visuals and FPS have not been tested.
+
+Published ZIP SHA-256: `3b3b8f4f18138416d7abddca5315fb2c7411b713bf02a55080475f25396ff25f`.
+
+### Previous version — Authentic Interiors v3.2.0
 
 **[Download the complete standalone world — Aracaju_Authentic_Interiors_v3.2.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.2.0/Aracaju_Authentic_Interiors_v3.2.0.zip)** (1.58 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.2.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
