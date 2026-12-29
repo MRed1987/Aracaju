@@ -8,7 +8,19 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Centro Histórico v3.7.0
+## Download — Architectural Reconstruction v3.8.0
+
+**[Download the complete standalone world — Aracaju_Architectural_Reconstruction_v3.8.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.8.0/Aracaju_Architectural_Reconstruction_v3.8.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.8.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- Native physical reconstruction of Palácio Olímpio Campos on the mapped 38 × 27 block building footprint (OSM way 332256074), resolving the previously misplaced display model. Two gallery floors, real stair, open entrance, glazing, balconies, original exhibit furniture and carved facade relief.
+- Native southern church reconstruction for Igreja de São Salvador, with three real open portals, side lancets, asymmetrical bell tower, pitched roof, pews, aisle and sanctuary. Adjacent northern structure retained where footprint remains uncertain.
+- 12,803 changed voxels, 1,539,581 unchanged voxels independently verified in 14 changed terrain chunks; 1,431 of 1,432 terrain region files and 8,701 previous archive entries unchanged. 157 new facade relief models (1,338 original cuboids); 879 replaced historic display entities archived as original NBT. All 26 official private Minecraft Java 1.21.4 sample checks passed, and complete archive CRC and release upload checks passed.
+- `/trigger centro37_menu` opens the historic tour with corrected arrivals. [Palácio before/after](https://github.com/MRed1987/Aracaju/releases/download/v3.8.0/Aracaju_v3.8_palacio_reconstruction.png) · [São Salvador before/after](https://github.com/MRed1987/Aracaju/releases/download/v3.8.0/Aracaju_v3.8_salvador_reconstruction.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v3.8.0/reconstruction_validation.json) · [Server test](https://github.com/MRed1987/Aracaju/releases/download/v3.8.0/server_test_results.json) · [Technical notes](v3.8/README.md).
+- Mapped horizontal scale; reference-based, inferred elevations and interior layouts, not survey-grade. Church footprint is inferred; its belfry is not walkable. Images are offline actual-geometry renders, not Minecraft client screenshots; no client FPS test.
+
+Published ZIP SHA-256: `ca858ecff2584387397735577e3212f26553b7db256561b1d0dcb120c752e4`.
+
+### Previous version — Centro Histórico v3.7.0
 
 **[Download the complete standalone world — Aracaju_Centro_Historico_v3.7.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.7.0/Aracaju_Centro_Historico_v3.7.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.7.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
