@@ -1,0 +1,124 @@
+name: Build, test and publish Architectural Realism v3.0
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v30.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: aracaju-publish-v3-0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'MRed1987/Aracaju'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install build dependencies
+        run: python -m pip install numpy pillow shapely
+      - name: Compile exterior pass and independent verifier
+        run: |
+          g++ -std=c++17 -O3 -pthread v3.0/architecture.cpp -lz -o architecture
+          g++ -std=c++17 -O3 -pthread v3.0/verify.cpp -lz -o verify
+          python v3.0/test_fixture.py ./architecture ./verify
+      - name: Download exact validated v2.9.0 and public OSM source artifact
+        run: |
+          gh release download v2.9.0 --pattern Aracaju_Aruana_Resort_Edition_v2.9.0.zip
+          echo 'bcbaa02ea95179dbfa59d43b10dcd352813f6f4eb89a602469ad3f1d53e67dac  Aracaju_Aruana_Resort_Edition_v2.9.0.zip' | sha256sum -c
+          mkdir -p build-v30
+          gh run download 52470982153 --name v30-open-architecture --dir build-v30
+          jq -e '.provenance.tagged_closed_ways==4195 and .provenance.status=="available"' build-v30/osm_architecture.json >/dev/null
+      - name: Prepare and protect all existing landmark and entity chunks
+        run: python v3.0/prepare.py Aracaju_Aruana_Resort_Edition_v2.9.0.zip build-v30
+      - name: Scan and refine every terrain region
+        run: |
+          set -o pipefail
+          ./architecture build-v30/source build-v30/built build-v30/protected_chunks.txt 5 | tee build-v30/architecture.log
+      - name: Independently verify all terrain chunks and exterior changes
+        run: |
+          set -o pipefail
+          ./verify build-v30/source build-v30/built build-v30/protected_chunks.txt 5 | tee build-v30/verify.log
+      - name: Match source architecture and apply explicitly tagged materials
+        run: python v3.0/geodata.py Aracaju_Aruana_Resort_Edition_v2.9.0.zip build-v30 build-v30/osm_architecture.json
+      - name: Generate audit, actual-world comparison previews and tour
+        run: python v3.0/assemble.py make Aracaju_Aruana_Resort_Edition_v2.9.0.zip build-v30
+      - name: Download verified Minecraft Java 1.21.4 server
+        run: |
+          curl -fL --retry 2 -o server-1.21.4.jar https://piston-data.mojang.com/v1/objects/4707d00eb834b446575d89a61a11b5d548d8c001/server.jar
+          echo '4707d00eb834b446575d89a61a11b5d548d8c001  server-1.21.4.jar' | sha1sum -c
+      - name: Test actual improved exterior blocks on private Minecraft server
+        env:
+          ACCEPT_MOJANG_EULA: '1'
+        run: python v3.0/test_server.py Aracaju_Aruana_Resort_Edition_v2.9.0.zip build-v30 server-1.21.4.jar
+      - name: Assemble complete standalone world and verify archive
+        run: python v3.0/assemble.py package Aracaju_Aruana_Resort_Edition_v2.9.0.zip build-v30
+      - name: Publish only fully verified v3.0.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd build-v30
+          cp overlay/previews/Aracaju_v3.0_*.png .
+          cp ../v3.0/README.md release-notes.md
+          printf '\n## Verified build statistics\n\n' >> release-notes.md
+          jq -r '.architecture_build | to_entries[] | "- \(.key): \(.value)"' architecture_validation.json >> release-notes.md
+          printf '\n## Geographic source audit\n\n' >> release-notes.md
+          jq -r '.tag_counts | to_entries[] | "- \(.key): \(.value)"' geodata_validation.json >> release-notes.md
+          jq -r '.material_edits | to_entries[] | "- Source-tagged \(.key) blocks: \(.value)"' geodata_validation.json >> release-notes.md
+          release_json=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -c '.[] | select(.tag_name=="v3.0.0")' | head -n1)
+          if [[ -z "$release_json" ]]; then
+            release_json=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" -f tag_name=v3.0.0 -f target_commitish="$GITHUB_SHA" -f name='Aracaju 1:1 — Architectural Realism v3.0.0' -f body="$(cat release-notes.md)" -F draft=true -F prerelease=false)
+          fi
+          release_id=$(jq -r '.id' <<< "$release_json")
+          if [[ "$(jq -r '.draft' <<< "$release_json")" != true ]]; then
+            echo "v3.0.0 already published; refusing to replace published assets."
+            exit 1
+          fi
+          for file in Aracaju_Architectural_Realism_v3.0.0.zip Aracaju_v3.0_*.png architecture_validation.json geodata_validation.json geographic_building_audit.csv osm_architecture.json server_test_results.json release_validation.json; do
+            expected_size=$(stat -c %s "$file")
+            expected_sha="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            asset=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" --jq ".[] | select(.name==\"$file\")")
+            if [[ -n "$asset" ]]; then
+              if [[ "$(jq -r '.state' <<< "$asset")" == uploaded && "$(jq -r '.size' <<< "$asset")" == "$expected_size" && "$(jq -r '.digest' <<< "$asset")" == "$expected_sha" ]]; then
+                echo "Already verified: $file"
+                continue
+              fi
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$(jq -r '.id' <<< "$asset")"
+            fi
+            curl --fail-with-body --silent --show-error --max-time 1200 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" \
+              -H "Accept: application/vnd.github+json" \
+              --data-binary "@$file" \
+              "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$release_id/assets?name=$file" > asset.json
+            jq -e --arg name "$file" --arg digest "$expected_sha" --argjson size "$expected_size" '.name==$name and .size==$size and .state=="uploaded" and (.digest==$digest or .digest==null)' asset.json
+          done
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$release_id" -F draft=false -F prerelease=false -f make_latest=true -f body="$(cat release-notes.md)" --jq '.html_url'
+      - name: Save diagnostic audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v30-architecture-audit
+          path: |
+            build-v30/architecture_validation.json
+            build-v30/geodata_validation.json
+            build-v30/geographic_building_audit.csv
+            build-v30/architecture.log
+            build-v30/verify.log
+            build-v30/server_test_results.json
+            build-v30/release_validation.json
+            build-v30/minecraft_server_test.log
+            build-v30/overlay/previews/*.png
+          if-no-files-found: warn
