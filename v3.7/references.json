@@ -1,0 +1,14 @@
+{
+  "method": "Photographs and municipal or academic descriptions consulted for original model design only. No external photographs, logos, artworks or official signage are redistributed. OpenStreetMap coordinates are used under ODbL 1.0; audit geometry and existing Minecraft geometry are distinguished.",
+  "sources": [
+    {"site":"catedral","url":"https://www.aracaju.se.gov.br/noticias/114691/catedral_metropolitana_de_aracaju_celebra_150_anos_como_simbolo_de_fe%2C_historia_e_identidade_urbana.html","design":"Neo-Gothic white twin towers, pointed openings, tracery and moldings. Retain the previous saved shell."},
+    {"site":"palacio","url":"https://sergipe.se.gov.br/vge/noticia/palacio_museu_olimpio_campos_recebe_exposicao_rosa_faria_e_a_arte_de_retratar_aracaju_","design":"Symmetrical pale ornate classical elevations, arched window surrounds, pilasters, dentil cornices. The saved v1.2 model lies away from the mapped OSM POI; the old tagged geometry—not the unrelated node location—is the intervention boundary."},
+    {"site":"museu","url":"https://www.solutudo.com.br/se/aracaju/locais/museu-da-gente-sergipana/174","design":"Restored classical former school, ornamental horizontal bands and stone base. Existing v1.2 facade models preserved; original ceramic/boat interpretation displays."},
+    {"site":"salvador","url":"https://sergipetradetour.automatoweb.com/atrativo/19","design":"Cream Gothic-style facade, pointed arch portals, circular openings, tall asymmetric belfry and pinnacles; mapped node is within the candidate saved narrow shell. No survey-grade footprint or elevation available."},
+    {"site":"salvador","url":"https://ri.ufs.br/bitstream/riufs/24680/2/Anna_Luiza_Gusm%C3%A3o_Silva.pdf#page=113","design":"Historical architectural inventory; one vertically emphasized religious building on Calçadão da Rua Laranjeiras."},
+    {"site":"alfandega","url":"https://www.hoteis.com/go/brasil/br-passeios-imperdiveis-em-aracaju","design":"Daylight photo, pale gray restored stone facade, arched central openings, decorative balcony and tall windows."},
+    {"site":"alfandega","url":"https://transparencia.aracaju.se.gov.br/archives/relatorios_gestao/pma_seplog_relat_gestao_2015_01.pdf#page=56","design":"Former customs house now Centro Cultural, historic facade with three arched central entrances and a public library."},
+    {"site":"fausto","url":"https://www.aracaju.se.gov.br/noticias/110476/praca_fausto_cardoso_recebe_abertura_do_forro_caju_2025_nesta_sexta-feira%2C_30%3B_confira_programacao.html","design":"Retain existing central monument and circular promenade. Add original understated garden furniture around the existing park, not a reconstruction of actual furniture or statue."},
+    {"site":"all","url":"https://www.openstreetmap.org/copyright","design":"Public OSM source polygons/nodes, attributed; saved voxel audit and exact archived base used for placement."}
+  ]
+}
