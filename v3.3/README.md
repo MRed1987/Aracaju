@@ -1,0 +1,13 @@
+# Aracaju 1:1 — Real Streetscape v3.3.0
+
+A complete standalone Minecraft Java Edition 1.21.4 world; keep the resource pack and built-in datapacks. No mods, external plugin or preceding release needed. Existing architecture, interiors, priority landmarks, and moving city life are retained.
+
+The streetscape pass uses public OpenStreetMap road names, tagged lit roads and sidewalks, explicit marked crossings, parking polygons, public business names, point features, and mapped power ways. The placement planner samples actual existing saved ground/road blocks, clear space, protected coordinates, original entities and moving path clearance. A second verifier checks support blocks, clear headroom and facade wall evidence. Original 1:1 model assets and Portuguese signage are made for the project, without copied business logos. Exact geographic placements versus inferred sign, lamp, and planting positions are recorded in the placement plan.
+
+New lamps use a vanilla datapack to place invisible light blocks when loaded, only if the target block is air. Dedicated traffic signal prop models rotate red/green/amber independently using vanilla functions; they do not control the previously simulated traffic. Other street objects and paint stripes are non-colliding item displays. The release preserves all 1,432 original terrain region entries and existing resource entries, and all old entity records. The test fixture uses actual shipping regions and the official Minecraft Java 1.21.4 server to verify the sample entity models, lighting and signal changes.
+
+Enter `/trigger street33_menu` for selected places or use the main explorer menu. Three PNGs provide a model catalogue, mapped actual placement positions and saved street cutaways. They are offline geometry renders, not in-game screenshots; client-rendering quality and FPS are not tested.
+
+**Authenticity limits:** No survey or private source data used. Mapped points may be relocated a short distance to safe existing ground; signal posts, road-name sign placement, commercial signs, tagged-road lamp spacing, parking layout, decorative curb and waterfront plantings are inferred. Generic street objects are not replicas of the actual installed street furniture. Power support style/height is inferred where tags lack exact detail; wires require a mapped connecting span and safe clear geometry. Untagged or unsuitable features and previously protected landmarks are skipped. The shipping terrain remains unchanged; loaded lamps add only the vanilla light block in the running save.
+
+Data © OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright. Source snapshot and validation audit are included.
