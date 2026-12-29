@@ -8,7 +8,19 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Citywide Renewal Edition v2.8.1
+## Download — Aruanã Resort Edition v2.9.0
+
+**[Download the complete standalone world — Aracaju_Aruana_Resort_Edition_v2.9.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.9.0/Aracaju_Aruana_Resort_Edition_v2.9.0.zip)** (1.57 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v2.9.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- Refined Aruanã Eco Praia Hotel: 1,608 roof tiles/slabs renewed, 223 m² organic swimming pool (formerly 83 m²), 224 m² deck, circular wet bar, waterfall feature, 12 loungers, six parasols, garden path, three remodeled illustrative guestroom areas, two bathroom vanities, lobby seating and six breakfast-style tables.
+- 2,446 edited blocks and 1,382 new fine-scale display parts; 31 terrain chunks and 13 entity chunks modified. All other terrain and entity chunks in the affected regions were verified byte-identical; 1,431 untouched terrain region files retained.
+- Official Minecraft Java 1.21.4 private server test and full archive CRC validation passed. `/function aruana:tour` opens hotel shortcuts.
+- [Resort aerial preview](https://github.com/MRed1987/Aracaju/releases/download/v2.9.0/Aracaju_v2.9_Aruana_aerial.png) · [Pool preview](https://github.com/MRed1987/Aracaju/releases/download/v2.9.0/Aracaju_v2.9_Aruana_pool.png) · [Guestroom cutaway](https://github.com/MRed1987/Aracaju/releases/download/v2.9.0/Aracaju_v2.9_Aruana_guestroom_cutaway.png) · [Hotel audit](https://github.com/MRed1987/Aracaju/releases/download/v2.9.0/hotel_validation.json) · [Server test](https://github.com/MRed1987/Aracaju/releases/download/v2.9.0/server_test_results.json) · [Technical notes](v2.9/README.md).
+- Previews are offline visualizations of saved geometry, not game screenshots. Renovations use public photographic references and inferred interiors; no surveyed architectural dimensions or private floor plans were available. Client visuals and FPS have not been tested.
+
+Published ZIP SHA-256: `bcbaa02ea95179dbfa59d43b10dcd352813f6f4eb89a602469ad3f1d53e67dac`.
+
+### Previous version — Citywide Renewal Edition v2.8.1
 
 **[Download the complete standalone world — Aracaju_Ultimate_Citywide_Renewal_v2.8.1.zip](https://github.com/MRed1987/Aracaju/releases/download/v2.8.1/Aracaju_Ultimate_Citywide_Renewal_v2.8.1.zip)** (1.57 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v2.8.1). Minecraft Java Edition **1.21.4**; no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
