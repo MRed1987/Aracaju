@@ -1,0 +1,20 @@
+name: Retrieve mapped neighborhoods and residential geometry v3.4
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/neighborhood-source-v34.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python v3.4/data.py neighborhood-source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v34-neighborhood-source
+          path: neighborhood-source/osm_neighborhoods.json
+          retention-days: 30
