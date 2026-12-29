@@ -1,0 +1,20 @@
+{
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0; https://www.openstreetmap.org/copyright",
+  "palacio": {
+    "osm_way": "https://www.openstreetmap.org/way/332256074",
+    "conflicting_osm_node": "https://www.openstreetmap.org/node/1159488139",
+    "wikimedia_coordinate": [
+      -10.913001,
+      -37.049384
+    ],
+    "travel_reference_coordinate": [
+      -10.912966,
+      -37.049236
+    ],
+    "reference": "Public images and architectural descriptions of Palácio Olímpio Campos; original geometry built from visual reference, not a copied image or surveyed building plan."
+  },
+  "salvador": {
+    "osm_node": "https://www.openstreetmap.org/node/2068429105",
+    "reference": "Public exterior photographs of Igreja de São Salvador, Aracaju; southern saved shell is an inferred footprint. Coordinates from pre-build audit are authoritative."
+  }
+}
