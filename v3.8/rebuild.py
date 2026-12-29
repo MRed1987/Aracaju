@@ -7,7 +7,7 @@ from design import palace,church
 from ornaments import details,PALETTE
 from preview import render
 from PIL import Image
-import sys,json,zipfile,subprocess,shutil,base64,gzip,uuid,random,math,collections
+import sys,json,zipfile,subprocess,shutil,base64,gzip,uuid,random,math,collections,copy
 HERE=Path(__file__).resolve().parent
 OUT='Aracaju_Architectural_Reconstruction_v3.8.0.zip'
 SCALE=8.
@@ -48,7 +48,19 @@ def verify_terrain(world,root,plan):
   original=read_region_chunk(world.region(cx,cz),cx,cz);before=Chunk(original);ch=Chunk(original)
   expected={}
   for (x,y,z),(b,props) in ls.items():
-   assert y//16 in ch.sections,(cx,cz,y)
+   sy=y//16
+   if sy not in ch.sections:
+    # The new bell tower rises into a previously all-air section. Preserve an existing
+    # biome-only section if present; otherwise inherit nearest existing biome palette.
+    assert b!='air' and -127<=sy<=127
+    present=next((d for d in listv(ch.d,'sections') if get(d,'Y')==sy),None)
+    if present is None:
+     nearest=min(ch.sections.values(),key=lambda sec:abs(sec.sy-sy))
+     present={'Y':T(1,sy),'biomes':copy.deepcopy(nearest.d.get('biomes',T(10,{'palette':T(9,(8,['minecraft:plains']))})))}
+     listv(ch.d,'sections').append(present)
+    assert 'block_states' not in present
+    present['block_states']=T(10,{'palette':T(9,(10,[state('air')]))})
+    ch.sections[sy]=Section(present)
    ch.set(x,y,z,b,props);expected[y//16,y%16,z%16,x%16]=val(10,state(b,props));changed_cells.add((x,y,z))
   if 'block_entities' in ch.d:
    keep=[]
@@ -72,9 +84,13 @@ def verify_terrain(world,root,plan):
     if k=='MOTION_BLOCKING_NO_LEAVES':ignore|={n for s in ch.sections.values() for n in s.names if n.endswith('_leaves')}
     a[z*16+x]=max(0,ch.top(x,z,ignore)[0]+1-base)
    hs[k]=T(12,pack_longs(a,bits))
-  data=encode(ch.name,ch.d);check=Chunk(data);assert before.sections.keys()==check.sections.keys()
-  for sy,oldsec in before.sections.items():
-   newsec=check.sections[sy];A=oldsec.decode().ravel();B=newsec.decode().ravel()
+  data=encode(ch.name,ch.d);check=Chunk(data);assert before.sections.keys()<=check.sections.keys()
+  for sy,newsec in check.sections.items():
+   oldsec=before.sections.get(sy)
+   if oldsec is None:
+    assert any(q[0]==sy for q in expected)
+    oldsec=Section({'Y':T(1,sy),'block_states':T(10,{'palette':T(9,(10,[state('air')]))})})
+   A=oldsec.decode().ravel();B=newsec.decode().ravel()
    ap=[val(10,p) for p in oldsec.palette];bp=[val(10,p) for p in newsec.palette]
    allids={v:i for i,v in enumerate(set(ap+bp))}
    diff=np.flatnonzero(np.array([allids[v] for v in ap])[A]!=np.array([allids[v] for v in bp])[B])
