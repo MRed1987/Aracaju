@@ -1,0 +1,16 @@
+{
+  "method": "Public architectural references are used to choose original decorative geometry. No copied photographs, logos, artwork, exact modern building plans, or private interior layouts. Placement is separately verified against OpenStreetMap and existing Minecraft blocks. Historical architectural styles are reference-based; modern details and all interior arrangements are inferred.",
+  "references": {
+    "catedral": [
+      {"url":"https://www.snh2013.anpuh.org/resources/anais/37/1424132618_ARQUIVO_PriscilaMariadeJesuseSuraSousaCarmo.pdf","observed":"Neo-Gothic character and pointed lancet arches; light decorative masonry."},
+      {"url":"https://www.ifs.edu.br/images/arquivos/Mestrado_Turismo/%C3%8Dtala_Margareth_Ranyol_Aben-Athar.pdf","observed":"Two historic towers and Gothic/classical detailing. Towers not fabricated because the existing saved shell is retained."}
+    ],
+    "palacio": [{"url":"https://www.aracaju.se.gov.br/noticias/64601","observed":"Neoclassical institutional architecture, later historic renovation; pilasters, mouldings and a classical relief vocabulary are used only on actual supported walls."}],
+    "museu": [{"url":"https://www.museudagentesergipana.com.br/museu","observed":"Former Atheneu school, restored museum."},{"url":"https://www.gov.br/iphan/pt-br/acesso-a-informacao/acoes-e-programas/premios/premio-rodrigo-melo-franco-de-andrade/revista_2013.pdf/%40%40display-file/file","observed":"Historic eclectic facade with tall windows, arches and architectural ornaments. Original ceramic exhibits are illustrative, not reproductions of museum objects."}],
+    "alfandega": [{"url":"https://transparencia.aracaju.se.gov.br/archives/relatorios_gestao/pma_seplog_relat_gestao_2015_01.pdf","observed":"Former customs building; ornate facade, tall windows and three central arched doors. Only supported classical trim added; doorway counts not invented."}],
+    "salvador": [{"url":"https://www.aracaju.se.gov.br/userfiles/plano-diretor-vpreliminiar-jul2015/CAPITULO-IV-PATIMONIO-HISTORICO-E-CULTURAL.pdf","observed":"Historic church on downtown pedestrian shopping street; restrained religious masonry vocabulary. Exact elevation not verified."}],
+    "teatro": [{"url":"https://www.se.gov.br/agencia/funcap/unidades/unidades_ocultas/teatro_tobias_barreto","observed":"Modern performing arts venue; generic modern fascia and theatre furniture, no copied facade."}],
+    "jardins": [{"source":"OpenStreetMap mapped public name/use and footprint","observed":"Commercial use and identity, modern retail detailing inferred; no architectural survey."}],
+    "riomar": [{"source":"OpenStreetMap mapped public name/use and footprint","observed":"Commercial use and identity, modern retail detailing inferred; no architectural survey."}]
+  }
+}
