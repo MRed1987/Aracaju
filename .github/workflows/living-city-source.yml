@@ -1,0 +1,20 @@
+name: Retrieve open street and bus-stop source v3.1
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/living-city-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python v3.1/data.py street-source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v31-street-source
+          path: street-source/osm_streets.json
+          retention-days: 30
