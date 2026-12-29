@@ -8,7 +8,18 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Public Landmarks v3.6.0
+## Download — Centro Histórico v3.7.0
+
+**[Download the complete standalone world — Aracaju_Centro_Historico_v3.7.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.7.0/Aracaju_Centro_Historico_v3.7.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.7.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- 368 individually fitted models, 11,257 original geometry cuboids, across six historic sites: Catedral Metropolitana (62), Palácio Olímpio Campos (35), Museu da Gente Sergipana (22), Igreja de São Salvador (115), Centro Cultural de Aracaju (112), and Praça Fausto Cardoso (22).
+- 2,802 independently checked clear model cells. All 1,432 original terrain region files and 8,681 original archive files unchanged; 1,350 prior entities preserved in modified chunks; 324 untouched entity chunk streams are byte-identical. 12 sample entities and support/clear block checks passed the official private Java 1.21.4 server test; complete ZIP CRC and release upload checks passed.
+- `/trigger centro37_menu` opens six verified arrival destinations. [Before/after overview](https://github.com/MRed1987/Aracaju/releases/download/v3.7.0/Aracaju_v3.7_historic_comparison.png) · [Detail atlas](https://github.com/MRed1987/Aracaju/releases/download/v3.7.0/Aracaju_v3.7_detail_atlas.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v3.7.0/historic_validation.json) · [Server test](https://github.com/MRed1987/Aracaju/releases/download/v3.7.0/server_test_results.json) · [Technical notes](v3.7/README.md).
+- Reference-based decorative improvements, not measured architectural reconstruction. A specific saved Palácio/OSM location discrepancy remains unresolved; previous tagged model retained. São Salvador uses an inferred saved shell and non-walkable decorative rooftop volumes. Interiors are original use-based approximations. The offline comparisons show saved blocks, previous block displays and new models, omitting prior item displays. No live client visuals or FPS test.
+
+Published ZIP SHA-256: `e40707004fafc87645fee535a43de57ff861c2fab3b89446c57812195fed96c5`.
+
+### Previous version — Public Landmarks v3.6.0
 
 **[Download the complete standalone world — Aracaju_Public_Landmarks_v3.6.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.6.0/Aracaju_Public_Landmarks_v3.6.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.6.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
