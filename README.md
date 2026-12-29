@@ -8,7 +8,18 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Real Streetscape v3.3.0
+## Download — Neighborhood Character v3.4.0
+
+**[Download the complete standalone world — Aracaju_Neighborhood_Character_v3.4.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.4.0/Aracaju_Neighborhood_Character_v3.4.0.zip)** (1.59 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.4.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- 4,121 new verified displays across 1,846 enhanced building footprints and 67 nearest named locality groups, with 1,935 window surrounds/shutters, 181 decorative balconies, 1,102 roof-edge details, 139 masonry accents, 734 inferred tropical pots, 28 mapped garden details, one mapped wall and one open gate. 33 original model variants, 30,192 clear voxel cells checked.
+- The original 1,432 terrain region files and 8,387 previous files are unchanged; all old resource entries retained, 7,645 prior entities preserved in modified chunks and 9,850 untouched entity chunk streams are byte-identical. All ten actual placed prop categories passed an official private 1.21.4 server test; complete ZIP CRC and uploaded SHA passed.
+- `/trigger district34_menu` opens 63 verified locality visit destinations. [Model atlas](https://github.com/MRed1987/Aracaju/releases/download/v3.4.0/Aracaju_v3.4_model_atlas.png) · [Saved residential details](https://github.com/MRed1987/Aracaju/releases/download/v3.4.0/Aracaju_v3.4_saved_residential_details.png) · [Placement map](https://github.com/MRed1987/Aracaju/releases/download/v3.4.0/Aracaju_v3.4_location_map.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v3.4.0/neighborhood_validation.json) · [Server test](https://github.com/MRed1987/Aracaju/releases/download/v3.4.0/server_test_results.json) · [Technical notes](v3.4/README.md).
+- Public OSM building outlines and actual saved blocks determine matching; facade/clay details are informed estimates rather than surveyed replicas. 1,344 enhanced buildings have explicit residential tags and 502 are inferred from residential landuse. Mapped fences and driveways did not pass the fit criteria this stage. All models are non-colliding; balconies are not walkable. Images are offline visualizations, not Minecraft client screenshots. Client visuals and FPS have not been tested.
+
+Published ZIP SHA-256: `08a82b4af679b9f4d6c5f99ca1778a567df1010b33de2fc580c4ea7dad8cf846`.
+
+### Previous version — Real Streetscape v3.3.0
 
 **[Download the complete standalone world — Aracaju_Real_Streetscape_v3.3.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.3.0/Aracaju_Real_Streetscape_v3.3.0.zip)** (1.59 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.3.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
