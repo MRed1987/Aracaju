@@ -44,8 +44,8 @@ def make(base,work):
   selected.append(s)
   if len(selected)>=3:break
  assert selected
- with zipfile.ZipFile(base) as z:
-  n,d=Reader(gzip.decompress(z.read(PREFIX+'level.dat'))).root();get(d,'Data')['LevelName']=T(8,'Aracaju 1:1 — Architectural Realism v3.0.0');(root/'level.dat').write_bytes(gzip.compress(encode(n,d)))
+ with zipfile.ZipFile(base) as archive:
+  n,d=Reader(gzip.decompress(archive.read(PREFIX+'level.dat'))).root();get(d,'Data')['LevelName']=T(8,'Aracaju 1:1 — Architectural Realism v3.0.0');(root/'level.dat').write_bytes(gzip.compress(encode(n,d)))
   # Keep old navigation menu and add a separate vanilla architecture menu.
   packs=get(get(d,'Data'),'DataPacks');enabled=listv(packs,'Enabled')
   if 'file/architecture' not in enabled:enabled.append('file/architecture')
@@ -59,8 +59,8 @@ def make(base,work):
    menu.append({'text':f'Vista {i} / {x}, {z}\n','color':'aqua','clickEvent':{'action':'run_command','value':'/function architecture:'+name}})
   (fn/'tour.mcfunction').write_text('tellraw @s '+json.dumps(menu,ensure_ascii=False,separators=(',',':'))+'\n')
   for fn in ('README_EN.txt','LAES-MIG.txt'):
-   if fn in z.namelist():
-    txt=z.read(fn).decode('utf-8-sig')
+   if fn in archive.namelist():
+    txt=archive.read(fn).decode('utf-8-sig')
     (overlay/fn).write_text('ARACAJU 1:1 — ARCHITECTURAL REALISM v3.0.0\nUse /function architecture:tour for the new spectator viewpoints. Real OSM tag audit and conservative exterior block refinements. Heights are assessed, not silently rescaled; non-mapped detail is inferred. No mods.\n\n'+txt)
  old.reset();final.reset()
  from preview import render
