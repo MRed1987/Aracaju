@@ -1,0 +1,36 @@
+name: Audit real historic structures v3.8
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/audit-v38.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy shapely pillow
+      - run: |
+          gh release download v3.7.0 --pattern Aracaju_Centro_Historico_v3.7.0.zip
+          echo 'e40707004fafc87645fee535a43de57ff861c2fab3b89446c57812195fed96c5  Aracaju_Centro_Historico_v3.7.0.zip' | sha256sum -c
+          mkdir source
+          gh run download 52539017991 --name v37-historic-audit --dir source
+          python v3.8/audit.py Aracaju_Centro_Historico_v3.7.0.zip reconstruction-audit source/historic_source.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v38-architecture-audit
+          path: |
+            reconstruction-audit/*.json
+            reconstruction-audit/*.npz
+            reconstruction-audit/*_audit.png
+          retention-days: 30
