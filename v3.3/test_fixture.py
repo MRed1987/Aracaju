@@ -2,6 +2,8 @@ import tempfile,math,json
 from pathlib import Path
 from planner import *
 from models import Library
+import build
+assert build.shutil.copyfile
 def run():
  with tempfile.TemporaryDirectory() as d:
   l=Library(Path(d));assert 'palm' in l.geo and 'signal_green' in l.geo and 'utility_tower' in l.geo

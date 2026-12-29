@@ -2,7 +2,7 @@
 from planner import *
 from models import Library,SCALE
 from preview import previews
-import uuid,gzip,subprocess
+import uuid,gzip,subprocess,shutil
 def put(p,x):
  p.parent.mkdir(parents=True,exist_ok=True);p.write_text(x if isinstance(x,str) else json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n')
 def rawchunks(p):

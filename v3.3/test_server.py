@@ -8,7 +8,7 @@ def main(base,work,jar):
  work=Path(work);overlay=work/'overlay';root=overlay/PREFIX;test=work/'server_fixture';dest=test/'world';dest.mkdir(parents=True,exist_ok=True)
  report=json.loads((work/'streetscape_validation.json').read_text())
  samples=report['test_samples']
- locations=[r['pos'] for r in samples]
+ locations=[r['pos'] for r in samples]+[[a,b,c] for r in samples if r['kind']=='utility_wire' for a,b,c,_ in r['support_cells']]
  n,d=Reader(gzip.decompress((root/'level.dat').read_bytes())).root();a=get(d,'Data');g=get(a,'GameRules');g['spawnChunkRadius']=T(8,'0');g['randomTickSpeed']=T(8,'0')
  for k,v in zip(('SpawnX','SpawnY','SpawnZ'),locations[0]):a[k]=T(3,math.floor(v))
  (dest/'level.dat').write_bytes(gzip.compress(encode(n,d)))
@@ -67,6 +67,7 @@ def main(base,work,jar):
    assert len(scales)==3 and all(abs(a-b)<max(.01,abs(b)*.0001) for a,b in zip(scales,r['scale'])),(scales,r['scale'])
    if r['support_cells']:
     a,b,c,block=r['support_cells'][0]
+    if r['kind']=='utility_wire':cmd(f'forceload add {a} {c}');time.sleep(2)
     cmd(f'execute if block {a} {b} {c} minecraft:{block} run say STREET_SUPPORT_OK');wait('STREET_SUPPORT_OK',20)
    if r['kind'] in ('mapped_lamp','inferred_lamp'):
     cmd('function ruas:lighting');wait('Running function ruas:lighting',20)

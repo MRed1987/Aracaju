@@ -42,6 +42,14 @@ jobs:
         run: |
           set -o pipefail
           python v3.3/planner.py Aracaju_Authentic_Interiors_v3.2.0.zip build-v33 | tee build-v33/planning.log
+      - name: Save verified placement checkpoint
+        uses: actions/upload-artifact@v4
+        with:
+          name: v33-placement-checkpoint
+          path: |
+            build-v33/street_placements.json
+            build-v33/planning_report.json
+          retention-days: 7
       - name: Independently verify placements, extend resource pack and entity regions
         run: |
           set -o pipefail
@@ -102,6 +110,7 @@ jobs:
           path: |
             build-v33/planning.log
             build-v33/planning_report.json
+            build-v33/street_placements.json
             build-v33/build.log
             build-v33/streetscape_validation.json
             build-v33/server_test_results.json

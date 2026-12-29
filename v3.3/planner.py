@@ -389,27 +389,41 @@ class Plan:
      self.marked.update(used);self.stats['parking_areas']+=1;self.stats['parking_bays']+=3;break
   print('PARKING',self.stats['parking_areas'],flush=True)
  def wires(self):
+  known={n['id'] for n in self.source['points'] if n['tags'].get('power') in ('pole','tower')}
+  seen=set()
   for w in self.source['ways']:
    if w['tags'].get('power') not in ('line','minor_line'):continue
-   for a,b in zip(w['nodes'],w['nodes'][1:]):
-    if a not in self.poles or b not in self.poles:continue
+   ids=w['nodes'];pts=[np.array(project(self.one,lat,lon)) for lon,lat in w['coords']];indices=[i for i,n in enumerate(ids) if n in known]
+   for i,j in zip(indices,indices[1:]):
+    a,b=ids[i],ids[j]
+    if a not in self.poles or b not in self.poles or tuple(sorted((a,b))) in seen:continue
+    seen.add(tuple(sorted((a,b))))
+    if any(LineString([pts[i],pts[j]]).distance(Point(t))>1.3 for t in pts[i+1:j]):continue
     A=self.poles[a];B=self.poles[b]
     x,y,z=A['pos'];X,Y,Z=B['pos'];p=np.array([x,A['cable_y'],z]);q=np.array([X,B['cable_y'],Z]);L=math.dist(p,q)
     if not 4<=L<=100:continue
-    ok=True
+    self.stats['mapped_candidate_wire_spans']+=1
+    ok=True;oldcable=0;interior=0
     for p2 in line_samples(p,q,.8):
-     x,y,z=map(float,p2);ix,iz=math.floor(x),math.floor(z)
-     if self.locked(ix,iz):ok=False;break
+     x,y,z=map(float,p2);ix,iz=math.floor(x),math.floor(z);near=min(math.dist(p2,p),math.dist(p2,q))<=2.5
+     if self.locked(ix,iz):ok=False;self.reject['wire_protected']+=1;break
      try:
-      # No cables clipping existing blocks or hanging close above ground.
-      if any(self.world.get(ix,math.floor(y)+h,iz) not in AIR for h in (-1,0,1)):ok=False;break
-      sy,bk=self.world.top(ix,iz)
-      if min(math.dist(p2,p),math.dist(p2,q))>2.5 and sy>y-4:ok=False;break
-     except ValueError:ok=False;break
-    if not ok:continue
+      # Endpoint support blocks are below the aerial cable attachment; only the
+      # actual wire-height cells are required clear there.
+      if any(self.world.get(ix,math.floor(y)+h,iz) not in AIR for h in (0,1)):ok=False;self.reject['wire_collision']+=1;break
+      if not near:
+       interior+=1;sy,bk=self.world.top(ix,iz)
+       if sy>y-4:
+        ok=False
+        if bk in ('iron_bars','chain','black_concrete','blackstone_wall','iron_block') and abs(sy-y)<2:oldcable+=1
+        else:self.reject['wire_ground_clearance']+=1;break
+     except ValueError:ok=False;self.reject['wire_missing_chunk']+=1;break
+    if not ok:
+     if interior>=3 and oldcable>=.6*interior:self.stats['possible_existing_wire_spans_retained']+=1
+     continue
     r={'pos':((p+q)/2).tolist(),'yaw':0.,'height':0.,'radius':L/2,'endpoints':[p.tolist(),q.tolist()],'source_nodes':[a,b],'support_cells':[r['support_top']+[r['top_block']] for r in (A,B) if 'support_top' in r]}
     self.add(r,'utility_wire','wire','mapped_power_way_between_verified_supports',w['id'],scale=[8.,8.,8.*L],quat=align_z(q-p),occupy=False)
-  print('WIRES',self.stats['utility_wire'],flush=True)
+  print('WIRES',self.stats['utility_wire'],'candidates',self.stats['mapped_candidate_wire_spans'],'existing',self.stats['possible_existing_wire_spans_retained'],flush=True)
  def businesses(self):
   src=json.loads(self.z.read('osm_interiors.json'));near=json.loads(self.z.read('osm_poi_buildings.json'))
   ways={str(w['id']):w for w in near['buildings']};ways.update({str(w['id']):w for w in src['buildings']})
