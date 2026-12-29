@@ -38,10 +38,11 @@ jobs:
           mkdir -p build-v35
           gh run download 52491266976 --name v35-landscape-source --dir build-v35
           jq -e '.provenance.features==9760 and .provenance.points==273' build-v35/osm_landscape.json >/dev/null
+          gh run download 52492744409 --name v35-placement-checkpoint --dir build-v35
       - name: Match mapped habitats, sports and recreation features and verify serializable voxel coordinates
         run: |
           set -o pipefail
-          python v3.5/planner.py Aracaju_Neighborhood_Character_v3.4.0.zip build-v35 | tee build-v35/planning.log
+          python v3.5/planner.py Aracaju_Neighborhood_Character_v3.4.0.zip build-v35 checkpoint-sports | tee build-v35/planning.log
       - name: Save verified placement checkpoint
         uses: actions/upload-artifact@v4
         with:

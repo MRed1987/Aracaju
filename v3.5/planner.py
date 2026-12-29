@@ -192,6 +192,11 @@ class Plan:
   else:n=rng.choice(['short_grass','short_grass','short_grass','fern','fern'])
   self.plantings.append({'source_id':int(a['id']),'source_type':a['type'],'site_name':a['tags'].get('name',''),'tags':a['tags'],'kind':kind,'x':int(x),'y':int(y+1),'z':int(z),'old':original,'new':n,'support':b,'evidence':'mapped_habitat_existing_clear_suitable_soil_inferred_vanilla_plant'})
   self.occupied.add((x,y+1,z));self.count['plant_'+n]+=1;self.register(a,'real_plant_'+kind);return True
+ def sport_surface(self,x,z):
+  h,b=self.world.roof_top(x,z)
+  colored=b.endswith(('_concrete','_concrete_powder','_terracotta','_wool'))
+  ok=-1610<h<-1450 and (b in COURT or colored) and self.get(x,h-1,z) not in AIR|{'missing','water','lava'} and self.get(x,h+1,z) in PLAIN and self.get(x,h+2,z) in PLAIN
+  return h,b,ok
  def sports(self):
   fs=[(a,q) for a,q in self.features if a['tags'].get('leisure')=='pitch']
   fs.sort(key=lambda t:(not bool(t[0]['tags'].get('name')), t[0]['id']))
@@ -202,54 +207,77 @@ class Plan:
    if D is None:self.reject['pitch_nonrectangular']+=1;continue
    center,wide,long,W,L=D
    if not (8<=W<=85 and 12<=L<=125 and 1.12<=L/W<=3.2):self.reject['pitch_dimensions']+=1;continue
-   # Real source footprint, inset to leave room for goals or court-side posts.
    width=W-1.6;length=L-(4.8 if sport in ('soccer','futsal','basketball') else 1.5)
    if width<6 or length<10:continue
    if sport in ('volleyball','beachvolleyball') and not 1.4<length/width<2.8:continue
    if sport=='tennis' and not 1.6<length/width<3.1:continue
    if sport=='basketball' and not 1.3<length/width<2.5:continue
    yaw=face(-long);samples=[]
-   for i in np.linspace(-.48,.48,7):
-    for j in np.linspace(-.48,.48,11):
-     p=center+wide*width*i+long*length*j;X,Z=cell(p);samples.append((X,Z,self.world.surface(X,Z)))
-   hs=[h for _,_,(h,b,f) in samples if f and b in COURT]
-   if len(hs)!=len(samples) or max(hs)-min(hs)>0:self.reject['pitch_surface_or_grade']+=1;continue
-   h=hs[0]
+   for i in np.linspace(-.46,.46,7):
+    for j in np.linspace(-.46,.46,11):
+     p=center+wide*width*i+long*length*j;X,Z=cell(p);samples.append((X,Z,self.sport_surface(X,Z)))
+   hs=[h for _,_,(h,b,f) in samples if f]
+   if len(hs)<.82*len(samples):self.reject['pitch_surface_coverage']+=1;continue
+   h=int(np.median(hs))
+   if sum(abs(yy-h)<=2 for yy in hs)<.90*len(samples):self.reject['pitch_height_variation']+=1;continue
+   # Compare with exposed ground near the outline, excluding roof-top courts.
+   ring=[]
+   for i in (-.6,.6):
+    for j in (-.4,0,.4):
+     for p in (center+wide*W*i+long*L*j,center+wide*W*j+long*L*i):
+      X,Z=cell(p);gy,b,ok=self.sport_surface(X,Z)
+      if ok:ring.append(gy)
+   if len(ring)<3 or abs(h-np.median(ring))>3:self.reject['pitch_ground_reference']+=1;continue
    if any(self.locked(x,z) for x,z,_ in samples) or not self.road_safe(center,0,False):self.reject['pitch_protected_or_route']+=1;continue
+   self.count['surface_matched_sports_sites']+=1
    pos=[center[0],h+1.015,center[1]];scale=[8*width,8,8*length];model='lines_'+sport;cells=volumes(model,pos,yaw,scale)
-   if any(not q.buffer(.5).covers(Point(x+.5,z+.5)) for x,_,z in cells):self.reject['pitch_boundary']+=1;continue
-   support=sorted({(x,h,z) for x,_,z in cells});sv=[self.world.surface(x,z) for x,_,z in support]
-   if any(not f or yy!=h or b not in COURT for yy,b,f in sv):self.reject['pitch_marking_clearance']+=1;continue
-   # Do not lay over old markings, old props, or moving routes.
+   support=sorted({(x,h,z) for x,_,z in cells});sv=[self.sport_surface(x,z) for x,_,z in support]
    pp=np.array([[x+.5,z+.5] for x,_,z in support])
-   if min(self.traffic.query(pp)[0])<4 or min(self.walk.query(pp)[0])<1.4:self.reject['pitch_route_conflict']+=1;continue
-   if not self.add(a,'court_'+sport,model,pos,yaw,support,'mapped_sport_rectangular_footprint_existing_flat_surface_inferred_line_layout',scale):self.reject['pitch_display_no_fit']+=1;continue
-   self.records[-1].update({'playing_width_m':round(width,2),'playing_length_m':round(length,2),'source_area_m2':round(q.area,2)})
-   self.count['matched_courts']+=1;court_cells=set(cells)
-   # Goals/hoops paired. If one fails, neither is added; markings remain.
+   # Full court lines only on uniform actual surface. Leave already marked fields alone.
+   existing_marks=sum(b in ('white_concrete','yellow_concrete','white_wool','white_concrete_powder') for _,b,_ in sv)
+   court_cells=set()
+   if existing_marks>=max(4,len(sv)*.025):self.reject['pitch_existing_markings_preserved']+=1
+   elif any(not q.buffer(.5).covers(Point(x+.5,z+.5)) for x,_,z in cells):self.reject['pitch_boundary']+=1
+   elif any(not f or yy!=h for yy,b,f in sv):self.reject['pitch_marking_clearance']+=1
+   elif min(self.traffic.query(pp)[0])<4 or min(self.walk.query(pp)[0])<1.4:self.reject['pitch_route_conflict']+=1
+   elif self.add(a,'court_'+sport,model,pos,yaw,support,'mapped_sport_rectangular_footprint_existing_flat_surface_inferred_line_layout',scale):
+    self.records[-1].update({'playing_width_m':round(width,2),'playing_length_m':round(length,2),'source_area_m2':round(q.area,2)})
+    self.count['matched_courts']+=1;court_cells=set(cells)
+   else:self.reject['pitch_display_no_fit']+=1
+   # Equipment may fit real ground at the ends even if the full surface is slightly uneven
+   # or the original court already has painted lines. Each end must have its own uniform support.
    pairs=[]
    if sport in ('soccer','futsal'):
     goal_name='goal_full' if sport=='soccer' and width>45 and length>75 else 'goal_small' if sport=='soccer' and width>15 else 'goal_futsal'
     for k in (-1,1):
-     p=center+long*(k*length/2);pairs.append((goal_name,p,yaw+(180 if k<0 else 0),(8.,8.,8.)))
+     p=center+long*(k*length/2);pairs.append((goal_name,p,yaw+(180 if k<0 else 0),(8.,8.,8.),k))
    elif sport=='basketball':
     for k in (-1,1):
-     p=center+long*(k*length/2);pairs.append(('basket_hoop',p,yaw+(180 if k<0 else 0),(8.,8.,8.)))
+     p=center+long*(k*length/2);pairs.append(('basket_hoop',p,yaw+(180 if k<0 else 0),(8.,8.,8.),k))
    elif sport in ('tennis','volleyball','beachvolleyball'):
-    pairs.append(('tennis_net' if sport=='tennis' else 'beachvolley_net' if sport=='beachvolleyball' else 'volleyball_net',center,yaw,(8*width,8.,8.)))
+    pairs.append(('tennis_net' if sport=='tennis' else 'beachvolley_net' if sport=='beachvolleyball' else 'volleyball_net',center,yaw,(8*width,8.,8.),0))
    begin=len(self.records);added=[]
-   for model,p,f,sc in pairs:
-    pp=[p[0],h+1.01,p[1]];cc=volumes(model,pp,f,sc);ss=sorted({(x,h,z) for x,Y,z in cc if Y==h+1})
-    if not ss or any(not q.buffer(.45).covers(Point(x+.5,z+.5)) or self.world.surface(x,z)[0]!=h or self.world.surface(x,z)[1] not in COURT or not self.world.surface(x,z)[2] for x,_,z in ss):break
-    arr=np.array([[x+.5,z+.5] for x,_,z in ss])
-    if min(self.traffic.query(arr)[0])<4 or min(self.walk.query(arr)[0])<1.4:break
-    if not self.add(a,'sport_equipment_'+model,model,pp,f,ss,'matched_pitch_equipment_style_inferred',sc,overlap=court_cells,arrival=False):break
-    added.append(cc)
+   for model,orig,f,sc,k in pairs:
+    found=False
+    for shift in (0.,.5,1.0,1.5):
+     p=orig-long*k*shift;X,Z=cell(p);g,b,ok=self.sport_surface(X,Z)
+     if not ok or abs(g-h)>2:continue
+     pp=[p[0],g+1.01,p[1]];cc=volumes(model,pp,f,sc);ss=sorted({(x,g,z) for x,Y,z in cc if Y==g+1})
+     if not ss or any(not q.buffer(.45).covers(Point(x+.5,z+.5)) or self.sport_surface(x,z)[0]!=g or not self.sport_surface(x,z)[2] for x,_,z in ss):continue
+     ar=np.array([[x+.5,z+.5] for x,_,z in ss])
+     if min(self.traffic.query(ar)[0])<4 or min(self.walk.query(ar)[0])<1.4:continue
+     if self.add(a,'sport_equipment_'+model,model,pp,f,ss,'mapped_surface_matched_pitch_equipment_style_inferred',sc,overlap=court_cells,arrival=False):
+      self.records[-1].update({'playing_width_m':round(width,2),'playing_length_m':round(length,2),'source_area_m2':round(q.area,2),'goal_or_net_inset_m':shift});added.append(cc);found=True;break
+    if not found:break
    if len(added)!=len(pairs):
     for r in self.records[begin:]:self.count[r['kind']]-=1;self.sites[r['kind']].discard((a['type'],a['id']))
     self.records=self.records[:begin]
     for cc in added:self.occupied.difference_update(cc-court_cells)
     self.reject['paired_equipment_no_fit']+=1
+   elif added:
+    self.count['sports_sites_with_equipment']+=1
+    r=self.records[begin];visit=self.arrival([r['pos'][0],r['pos'][2]])
+    if visit:r['arrival']=visit
   print('SPORTS',dict(self.count),dict(self.reject),flush=True)
  def mangrove(self,a,q,p,yaw):
   if not q.covers(Point(p).buffer(1.7)) or not self.road_safe(p,2.1,True) or self.near(self.exclusion_tree,p,2.5):return False
@@ -357,9 +385,22 @@ class Plan:
    for delta in ((0,0),(1,0),(-1,0),(0,1),(0,-1)):
     r=np.floor(p+delta)+.5
     if self.ground(a,q,'mapped_picnic','picnic_table',r,0,SOIL|SITE,'mapped_picnic_site_inferred_table_existing_open_ground',(1.9,1.55),1.25):break
+ def replan_sports(self):
+  oldreport=json.loads((self.work/'planning_report.json').read_text())
+  self.records=[r for r in json.loads((self.work/'landscape_placements.json').read_text()) if not r['kind'].startswith(('court_','sport_equipment_'))]
+  self.plantings=json.loads((self.work/'landscape_plantings.json').read_text())
+  for i,r in enumerate(self.records):
+   r['id']=i;self.occupied.update(tuple(p[:3]) for p in r['air_cells']);self.count[r['kind']]+=1;self.sites[r['kind']].add((r['source_type'],r['source_id']))
+   if r['site_name']:self.site_names.add(r['site_name'])
+  for r in self.plantings:
+   self.occupied.add((r['x'],r['y'],r['z']));self.count['plant_'+r['new']]+=1;self.sites['real_plant_'+r['kind']].add((r['source_type'],r['source_id']))
+   if r['site_name']:self.site_names.add(r['site_name'])
+  self.sports();self.finish()
  def run(self):
-  self.sports();self.playgrounds();self.outdoor_points();self.landscape();self.shoreline()
+  self.sports();self.playgrounds();self.outdoor_points();self.landscape();self.shoreline();self.finish()
+ def finish(self):
   assert len(self.records)>150 and len(self.plantings)>300,(len(self.records),len(self.plantings),self.count,self.reject)
   report={'provenance':self.src['provenance'],'counts':dict(self.count),'rejections':dict(self.reject),'source_sites_by_category':{k:len(v) for k,v in self.sites.items()},'distinct_source_sites':len(set().union(*self.sites.values())),'named_sites':sorted(self.site_names),'scope':'Original landscape models and vanilla plants selected from actual mapped public geometry, not surveyed species or exact sports equipment. All existing water and non-air blocks retained.'}
   write(self.work/'planning_report.json',report);write(self.work/'landscape_placements.json',self.records);write(self.work/'landscape_plantings.json',self.plantings);print('LANDSCAPE PLANNING COMPLETE',json.dumps(report,ensure_ascii=False),flush=True)
-if __name__=='__main__':Plan(Path(sys.argv[1]),Path(sys.argv[2])).run()
+if __name__=='__main__':
+ p=Plan(Path(sys.argv[1]),Path(sys.argv[2]));p.replan_sports() if len(sys.argv)>3 and sys.argv[3]=='checkpoint-sports' else p.run()
