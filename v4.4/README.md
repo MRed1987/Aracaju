@@ -1,0 +1,14 @@
+# Aracaju 1:1 — Orla Architecture v4.4.0
+
+Complete standalone Minecraft Java 1.21.4 save; no mods or previous release needed. Built from the exact published v4.3.0 release with the entire city retained.
+
+- **Passarela do Artesão:** completely replace the inaccurate generic closed multistorey building with two rows of 45 compact yellow craft booths, an open-air central promenade, a white entrance arch, Portuguese signage, cupboards and colorful merchandise. The 90 booth access routes connect to the existing external pedestrian network. 27 superseded display records are removed deliberately and archived as recoverable NBT.
+- **Vidam Hotel Aracaju:** modern pale facade and blue-tinted glazing. Replace the generic pitched roof with a flat rooftop restaurant deck, parapet, 18 four-seat table groups, sheltered bar and an extension of the existing ladder. Keep original guest floors and display models.
+- **Tropical Praia Hotel:** reference-informed white and blue exterior with blue-tinted glazing; preserve the saved structure, openings and interior furniture.
+- **Sal e Brasa Churrascaria:** replace generic upper floors with a low red fascia; retain the entrance, ground-floor structure and existing furniture and add seven native dining groups.
+- Bound all edits to actual connected native shell geometry, independently checked against the mapped footprint and traffic clearance. Existing datapacks, moving-city systems, resource pack and unaffected native block states are retained.
+- Official Minecraft Java 1.21.4 private server verification, full archive CRC and release upload validation required before publication.
+
+Sources: OpenStreetMap contributors (ODbL): [Passarela](https://www.openstreetmap.org/way/379849928), [Vidam](https://www.openstreetmap.org/way/390164414), [Tropical](https://www.openstreetmap.org/way/390164376), [Sal e Brasa](https://www.openstreetmap.org/way/390164387). Reference imagery and descriptions: [Sergipe Trade Tour — Passarela](https://sergipetradetour.com.br/busca/detalhes/38), [Infonet](https://infonet.com.br/noticias/cultura/passarela-do-artesao-abre-as-portas-para-receber-visitas/), [Orla photographs](https://www.temqueir.com.br/2020/10/orla-de-atalaia-aracaju.html), [Vidam photo gallery](https://book.omnibees.com/chain/1328/gallery?lang=pt-BR&q=12938), [Tropical Praia](https://tropicalpraia.aracajuhotel.com/pt/), [Sal e Brasa restaurant references](https://www.tripadvisor.com.br/RestaurantsNear-g303638-d4564018-Orla_de_Atalaia-Aracaju_State_of_Sergipe.html).
+
+Mapped horizontal footprint at the existing 1 metre raster; verified existing shell fringe (within 2.1 m). Exact building heights, actual stall identities, restaurant floorplans and materials are not individually surveyed; reference-informed designs and furnishing are original approximations. No new traffic in this stage. Images are offline actual stored-block projections; text/item display entities are not depicted. Not client screenshots.
