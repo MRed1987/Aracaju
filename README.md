@@ -8,7 +8,21 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Orla de Atalaia v4.1.0
+## Download — Orla Visitantes v4.2.0
+
+**[Download the complete standalone world — Aracaju_Orla_Visitantes_v4.2.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v4.2.0/Aracaju_Orla_Visitantes_v4.2.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v4.2.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- Mundo Maravilhoso da Criança: native rainbow gateway over verified mapped western pedestrian access, carousel-inspired seated pavilion, three slide structures, three swing frames, eight lollipop ornaments and Portuguese name sign.
+- Oceanário: preserved mapped turtle shape and native roof elevations, 1,245 refinished roof columns, 25 glass skylight columns; four additional sealed glass exhibits with 55 new water cells, eight persistent live tropical fish and four text labels. All three original pools and existing fixtures retained.
+- Lake margins and Praça de Eventos: three palms, 24 benches, 19 planted flowerbeds and 24 lights. 90 verified adjacent clear bypasses including aquariums.
+- 3,124 changed voxels; 8,983,500 unchanged voxels verified in 84 changed terrain chunks. 1,426 of 1,432 terrain region files and 8,727 previous archive entries unchanged. All 89 existing entity anchors in audits preserved; no existing block entities or displays retired. Original resource pack and all datapacks unchanged.
+- All 104 private official Minecraft Java 1.21.4 checks passed; all eight fish confirmed persistent, in water inside their tanks and observed at positions different from spawn (0.41–2.37 blocks displacement). Complete archive CRC and release upload checks passed.
+- [Playground details](https://github.com/MRed1987/Aracaju/releases/download/v4.2.0/Aracaju_v4.2_crianca_detail.png) · [Oceanário roof](https://github.com/MRed1987/Aracaju/releases/download/v4.2.0/Aracaju_v4.2_oceanario_detail.png) · [Aquarium interior](https://github.com/MRed1987/Aracaju/releases/download/v4.2.0/Aracaju_v4.2_oceanario_interior.png) · [Praça de Eventos](https://github.com/MRed1987/Aracaju/releases/download/v4.2.0/Aracaju_v4.2_eventos_detail.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v4.2.0/visitantes_validation.json) · [Server tests](https://github.com/MRed1987/Aracaju/releases/download/v4.2.0/server_test_results.json) · [Technical notes](v4.2/README.md).
+- Mapped horizontal scale; gateway location, play equipment, skylight and exhibits are original reference-informed approximations rather than a measured architectural survey. Images are offline actual-geometry renders, not client screenshots. The real museum's precise tank count/species and actual ride physics are not reproduced.
+
+Published ZIP SHA-256: `0d2a1fe71b8eb14ff92ed5d119c683502782e5458554daba5177090a9395d2af`.
+
+### Previous version — Orla de Atalaia v4.1.0
 
 **[Download the complete standalone world — Aracaju_Orla_Atalaia_v4.1.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v4.1.0/Aracaju_Orla_Atalaia_v4.1.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v4.1.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
