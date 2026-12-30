@@ -14,7 +14,7 @@ from planner import route_points
 BASE_SHA='a87d196bf988c99158a8608296fac16ef2e5a34b396ddd26129846b3aeb1796d'
 LOCALITIES={'grageru':'grageru','atalaia':'atalaia','farolandia':'farolandia'}
 RES={'house','detached','terrace','semidetached_house','apartments','residential','dormitory'}
-SIZE=224
+SIZE=256
 LANDMARKS=[(5741,-2232,100),(6034,-2571,80),(6481,-3365,85),(6824,-3676,95),(2865,1665,110)]
 def norm(s):return ''.join(c for c in unicodedata.normalize('NFKD',s.lower()) if not unicodedata.combining(c))
 def geom(f,one):
@@ -27,7 +27,7 @@ def run(base,out):
  z=zipfile.ZipFile(base);one=json.loads(z.read(PREFIX+'arnis_one_world.json'));world=Saved(z,out/'partial')
  src=json.loads(z.read('osm_neighborhoods.json'));public=json.loads(z.read('osm_public_buildings.json'))
  locked={tuple(map(int,l.split())) for l in (HERE.parent/'v2.4/protected_chunks.txt').read_text().splitlines() if l.strip()}
- roads=[];traffic,walk=route_points(z)
+ roads=[];resroads=[];traffic,walk=route_points(z)
  from shapely import LineString
  for f in json.loads(z.read('osm_streets.json'))['ways']:
   t=f['tags'];h=t.get('highway','')
@@ -35,8 +35,10 @@ def run(base,out):
   else:w=5.2 if h in ('primary','secondary','tertiary','trunk') else 3.2
   if len(f['coords'])<2:continue
   q=LineString([project(one,lat,lon) for lon,lat in f['coords']])
-  if q.length>0:roads.append(q.buffer(w,cap_style=2))
- roadtree=STRtree(roads)
+  if q.length>0:
+   roads.append(q.buffer(w,cap_style=2))
+   if h in ('residential','living_street'):resroads.append(q.buffer(55,cap_style=2))
+ roadtree=STRtree(roads);resroadtree=STRtree(resroads)
  land=[g for f in src['features'] if f['tags'].get('landuse')=='residential' and (g:=geom(f,one)) is not None];landtree=STRtree(land)
  pub=[g for f in public['buildings'] if any(x in f['tags'] for x in ('amenity','tourism','shop','leisure','name')) and (g:=sourcegeom(f,one)) is not None and g.geom_type in ('Polygon','MultiPolygon')]
  pubtree=STRtree(pub)
@@ -47,7 +49,12 @@ def run(base,out):
   polys.append(g);features.append(f)
   k=f['tags'].get('building:use',f['tags'].get('building'))
   if not 28<=g.area<=390:continue
-  if k not in RES and not (k=='yes' and g.area<=240 and len(landtree.query(g.representative_point(),predicate='within'))):continue
+  if k in RES:evidence='explicit_residential'
+  elif k=='yes' and g.area<=250:
+   if len(landtree.query(g.representative_point(),predicate='within')):evidence='residential_landuse_inference'
+   elif len(resroadtree.query(g.representative_point(),predicate='within')):evidence='near_residential_street_inference'
+   else:continue
+  else:continue
   if k=='apartments':
    try:
     if float(f['tags'].get('building:levels','1').split(';')[0])>5:continue
@@ -56,7 +63,7 @@ def run(base,out):
   c=g.representative_point();x,zz=c.coords[0]
   if any((x-X)**2+(zz-Z)**2<(R+20)**2 for X,Z,R in LANDMARKS):continue
   if (math.floor(x/16),math.floor(zz/16)) in locked:continue
-  candidates.append((len(polys)-1,c.x,c.y,'explicit_residential' if k in RES else 'residential_landuse_inference'))
+  candidates.append((len(polys)-1,c.x,c.y,evidence))
  tree=STRtree(polys);arr=np.array([[x,z] for i,x,z,e in candidates])
  locality={}
  for f in src['points']:
@@ -76,7 +83,7 @@ def run(base,out):
     b=box(x0,z0,x0+SIZE,z0+SIZE);mid=b.centroid
     if math.hypot(mid.x-cx,mid.y-cz)>500 or any(b.intersects(q) for q in used):continue
     ix=np.flatnonzero((arr[:,0]>=x0+9)&(arr[:,0]<x0+SIZE-9)&(arr[:,1]>=z0+9)&(arr[:,1]<z0+SIZE-9))
-    if len(ix)<8:continue
+    if len(ix)<5:continue
     # Prefer most residential geometries, penalize distance gently.
     score=len(ix)-math.hypot(mid.x-cx,mid.y-cz)/65
     tiles.append((score,x0,z0,ix))

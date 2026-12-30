@@ -1,4 +1,4 @@
-name: Audit Residential quarters v4.6
+name: Audit Residential quarters v4.6 — broadened mapped coverage
 on:
   workflow_dispatch:
   push:
