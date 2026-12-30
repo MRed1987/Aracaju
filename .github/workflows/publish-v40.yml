@@ -1,0 +1,113 @@
+name: Build, test and publish Living Centro v4.0
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v40.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: aracaju-publish-v4-0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'MRed1987/Aracaju'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies
+        run: python -m pip install numpy scipy shapely pillow
+      - name: Download exact validated v3.9.0 and verified pedestrian source audit
+        run: |
+          gh release download v3.9.0 --pattern Aracaju_Cultural_Center_v3.9.0.zip
+          echo '837e37720770c91331d7a9ba6ee75a9b5c5f20dd6dba0a33de8c6cf352dc0bfc  Aracaju_Cultural_Center_v3.9.0.zip' | sha256sum -c
+          mkdir -p build-v40
+          gh run download 52613528568 --name v40-centro-audit --dir build-v40
+          jq -e 'length==2' build-v40/audit.json >/dev/null
+      - name: Build pedestrian streets, shop bays and public plaza with complete voxel verification
+        run: |
+          set -o pipefail
+          python v4.0/rebuild.py build Aracaju_Cultural_Center_v3.9.0.zip build-v40 | tee build-v40/build.log
+      - name: Save Centro checkpoint and previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: v40-centro-checkpoint
+          path: |
+            build-v40/centro_validation.json
+            build-v40/build.log
+            build-v40/overlay/previews/Aracaju_v4.0_*.png
+          retention-days: 7
+      - name: Download verified Minecraft Java 1.21.4 server
+        run: |
+          curl -fL --retry 2 -o server-1.21.4.jar https://piston-data.mojang.com/v1/objects/4707d00eb834b446575d89a61a11b5d548d8c001/server.jar
+          echo '4707d00eb834b446575d89a61a11b5d548d8c001  server-1.21.4.jar' | sha1sum -c
+      - name: Verify actual native streets, shop access, plaza objects and signs on private Minecraft server
+        env:
+          ACCEPT_MOJANG_EULA: '1'
+        run: python v4.0/test_server.py Aracaju_Cultural_Center_v3.9.0.zip build-v40 server-1.21.4.jar
+      - name: Assemble complete standalone world and verify archive
+        run: python v4.0/rebuild.py package Aracaju_Cultural_Center_v3.9.0.zip build-v40
+      - name: Publish only fully verified v4.0.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd build-v40
+          cp overlay/previews/Aracaju_v4.0_*.png .
+          cp ../v4.0/README.md release-notes.md
+          printf '\n## Verified build statistics\n\n' >> release-notes.md
+          jq -r '.verified_stats | to_entries[] | "- \(.key): \(.value)"' centro_validation.json >> release-notes.md
+          release_json=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -c '.[] | select(.tag_name=="v4.0.0")' | head -n1)
+          if [[ -z "$release_json" ]]; then
+            release_json=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" -f tag_name=v4.0.0 -f target_commitish="$GITHUB_SHA" -f name='Aracaju 1:1 — Living Centro v4.0.0' -f body="$(cat release-notes.md)" -F draft=true -F prerelease=false)
+          fi
+          release_id=$(jq -r '.id' <<< "$release_json")
+          if [[ "$(jq -r '.draft' <<< "$release_json")" != true ]]; then
+            echo "v4.0.0 already published; refusing to replace published assets."
+            exit 1
+          fi
+          for file in Aracaju_Living_Centro_v4.0.0.zip Aracaju_v4.0_*.png centro_validation.json server_test_results.json release_validation.json pedestrian_source.json; do
+            expected_size=$(stat -c %s "$file")
+            expected_sha="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            asset=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" --jq ".[] | select(.name==\"$file\")")
+            if [[ -n "$asset" ]]; then
+              if [[ "$(jq -r '.state' <<< "$asset")" == uploaded && "$(jq -r '.size' <<< "$asset")" == "$expected_size" && "$(jq -r '.digest' <<< "$asset")" == "$expected_sha" ]]; then
+                echo "Already verified: $file"
+                continue
+              fi
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$(jq -r '.id' <<< "$asset")"
+            fi
+            curl --fail-with-body --silent --show-error --max-time 1200 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" \
+              -H "Accept: application/vnd.github+json" \
+              --data-binary "@$file" \
+              "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$release_id/assets?name=$file" > asset.json
+            jq -e --arg name "$file" --arg digest "$expected_sha" --argjson size "$expected_size" '.name==$name and .size==$size and .state=="uploaded" and (.digest==$digest or .digest==null)' asset.json
+          done
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$release_id" -F draft=false -F prerelease=false -f make_latest=true -f body="$(cat release-notes.md)" --jq '.html_url'
+      - name: Save diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v40-centro-validation
+          path: |
+            build-v40/audit.json
+            build-v40/build.log
+            build-v40/centro_validation.json
+            build-v40/server_test_results.json
+            build-v40/release_validation.json
+            build-v40/minecraft_server_test.log
+            build-v40/overlay/previews/Aracaju_v4.0_*.png
+          if-no-files-found: warn
