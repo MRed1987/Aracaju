@@ -28,3 +28,7 @@ Dette er et register over dokumenteret arbejde. De maskinelle markeringer i v4.7
 ## Opfølgning i v4.8
 
 [Casas](../v4.8/README.md) gennemgik samtlige 18 boliger i den oprindelige liste. Ti stueetager blev indrettet. Otte blev bevaret. Brug [oversigten med OSM-id'er og besøgspunkter](../v4.8/RUNDTUR.md) ved nye indgreb. De oprindelige v4.7-lister beskriver stadig v4.6 og må ikke behandles som udestående arbejde. [Objekttæthed og områder uden for kortudtrækket](../v4.8/ANALYSE.md) er undersøgt separat.
+
+## Opfølgning i v4.9
+
+[Espaços](../v4.9/ANALYSE.md) har gennemgået alle 100 prioriterede felter fra v4.8. 152 rum i 71 felter er indrettet. Bevar [dørene og adgangspositionerne](../v4.9/rooms.csv) ved senere arbejde. Rummene er afgrænset ud fra blokke. De har ingen dokumenteret bygningsfunktion. Feltlisten er nu behandlet og kan ikke genbruges som en liste over manglende inventar.

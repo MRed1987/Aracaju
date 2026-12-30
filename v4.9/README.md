@@ -7,3 +7,7 @@ The survey covers the 100 priority squares from v4.8, with 32-block inspection m
 The 152 qualifying rooms are geometry-based candidates, not a count of complete buildings or known private homes. Reading areas, seating, tables and shelves are original interpretations. Every placement must replace air and preserve a connected walking area. The validation report includes coordinates and approach positions. Cutaways are offline block projections. Client graphics and frame rate have not been tested.
 
 Based on the SHA-256 verified Casas v4.8 world and the [v4.8 survey](https://github.com/MRed1987/Aracaju/blob/main/v4.8/ANALYSE.md). Geographic data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+## Project records
+
+[Tour with ten stops](https://github.com/MRed1987/Aracaju/blob/main/v4.9/RUNDTUR.md) · [All 152 rooms](https://github.com/MRed1987/Aracaju/blob/main/v4.9/rooms.csv) · [Detection, exclusions and limitations](https://github.com/MRed1987/Aracaju/blob/main/v4.9/ANALYSE.md)

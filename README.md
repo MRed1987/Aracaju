@@ -8,7 +8,17 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Casas v4.8.0
+## Download — Espaços v4.9.0
+
+**[Download the complete world (1.62 GB)](https://github.com/MRed1987/Aracaju/releases/download/v4.9.0/Aracaju_Espacos_v4.9.0.zip)** · [Tour](v4.9/RUNDTUR.md) · [All 152 rooms](v4.9/rooms.csv) · [Previews and reports](https://github.com/MRed1987/Aracaju/releases/tag/v4.9.0)
+
+Back up your previous world and extract `saves/Aracaju Ultimate` into your saves folder. Java 1.21.4 with the included datapacks and resource pack. No mods required.
+
+Across 100 survey tiles, 152 enclosed rooms received 414 furniture groups. 139 rooms span chunk boundaries. All 2,007 [server checks](https://github.com/MRed1987/Aracaju/actions/runs/52752210988) passed. [Method and limitations](v4.9/ANALYSE.md).
+
+SHA-256: `6bd2b2c996296af3373c5e2b91a1a70b30ed71c78faf430059b2e3ef71cd4236`.
+
+## Previous download — Casas v4.8.0
 
 **[Download the complete world (1.62 GB)](https://github.com/MRed1987/Aracaju/releases/download/v4.8.0/Aracaju_Casas_v4.8.0.zip)** · [10-stop tour](v4.8/RUNDTUR.md) · [Previews and validation](https://github.com/MRed1987/Aracaju/releases/tag/v4.8.0)
 
