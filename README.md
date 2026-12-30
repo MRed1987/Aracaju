@@ -8,7 +8,20 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Cultural Center v3.9.0
+## Download — Living Centro v4.0.0
+
+**[Download the complete standalone world — Aracaju_Living_Centro_v4.0.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v4.0.0/Aracaju_Living_Centro_v4.0.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v4.0.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- Native Portuguese-mosaic-inspired paving in the three mapped commercial pedestrian streets: Rua João Pessoa, Rua Laranjeiras and Rua São Cristóvão. 13,275 paved or fitted one-metre cells; three accessible furnished shop bays with generic Portuguese signs.
+- Ten native vendor stalls on the open northern Praça de Eventos do Mercado; 25 lights, 30 benches and 29 planters across both audited zones. All 94 objects have verified adjacent clear bypasses. 13 native text signs.
+- 13,996 changed voxels; 13,203,796 unchanged voxels verified in 120 modified terrain chunks, 1,429 of 1,432 terrain region files and 8,716 previous archive entries unchanged. All 13,754 original entities in audited chunks preserved. No existing block or display entities retired; resource pack byte-identical.
+- All 98 private official Minecraft Java 1.21.4 server checks passed. Complete archive CRC and release upload verification passed. Existing traffic and pedestrian simulations retained; the new vendor stalls and street fixtures are static.
+- [Calçadão overview](https://github.com/MRed1987/Aracaju/releases/download/v4.0.0/Aracaju_v4.0_calcadao_overview.png) · [Shop interior](https://github.com/MRed1987/Aracaju/releases/download/v4.0.0/Aracaju_v4.0_calcadao_detail.png) · [Market plaza overview](https://github.com/MRed1987/Aracaju/releases/download/v4.0.0/Aracaju_v4.0_market_overview.png) · [Market stalls](https://github.com/MRed1987/Aracaju/releases/download/v4.0.0/Aracaju_v4.0_market_detail.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v4.0.0/centro_validation.json) · [Server tests](https://github.com/MRed1987/Aracaju/releases/download/v4.0.0/server_test_results.json) · [Technical notes](v4.0/README.md).
+- Mapped horizontal scale; paving patterns, shop layouts and fixtures are original reference-informed approximations, not measured replicas. Images are offline actual-geometry renders, not client screenshots. All earlier market buildings and display models are preserved; improvements are limited to the audited open northern exterior.
+
+Published ZIP SHA-256: `83bf26f7593498c195e38549f19eb25384171119594dbf91417a27d9dedac5a8`.
+
+### Previous version — Cultural Center v3.9.0
 
 **[Download the complete standalone world — Aracaju_Cultural_Center_v3.9.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v3.9.0/Aracaju_Cultural_Center_v3.9.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v3.9.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
