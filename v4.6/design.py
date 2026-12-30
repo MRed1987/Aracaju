@@ -25,6 +25,7 @@ class Tile:
   return str(self.names[int(self.v[y-self.y0,z-self.z0,x-self.x0])])
  def now(self,x,y,z):return self.plan.get((x,y,z),(None,{}))[0] or self.get(x,y,z)
  def build(self,world=None):
+  self.world=world
   for r in self.info['records']:
    h=House(self,r)
    if not h.matched():self.rejections[h.reason]+=1;continue
@@ -160,6 +161,11 @@ class House:
    stairs=np.isin(self.v[i-1:i+4],[j for j,b in enumerate(self.names) if b=='ladder' or b.endswith(('_door','_trapdoor'))]).any(axis=0)
    if self.door and y==self.g:stairs[self.idx(*self.door)]=True
    free=self.allowed&w&(self.top>=y+3)&self.air_native[self.v[i+1]]&self.air_native[self.v[i+2]]&~p&~binary_dilation(stairs,iterations=2)&np.isin(ll,list(valid))
+   if self.t.world is not None:
+    # Audit deliberately normalizes invisible light to air. Resolve exact block
+    # states before choosing fixtures, preserving lights without dropping the house.
+    for X,Z in self.coords(free):
+     if any(self.t.world.get(X,y+h,Z)=='light' for h in (1,2)):free[self.idx(X,Z)]=False
    reserve=free.copy();active=w.copy();n_before=len(self.groups);dist=distance_transform_edt(w&self.m)
    target=min(5,max(1,int(free.sum()//16)))
    # Varied room functions, with a working vanilla bed, seating, kitchen and desk.

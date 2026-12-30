@@ -1,4 +1,4 @@
-name: Build, test and publish Bairros Vivos v4.6
+name: Build, test and publish Bairros Vivos v4.6 — preserve native lights
 on:
   workflow_dispatch:
   push:
@@ -9,7 +9,7 @@ permissions:
   actions: read
 concurrency:
   group: aracaju-publish-v4-6
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   publish:
     if: github.repository == 'MRed1987/Aracaju'

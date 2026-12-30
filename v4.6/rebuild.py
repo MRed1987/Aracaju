@@ -182,7 +182,7 @@ def make(base,work):
    elif s['label'].startswith('new native exterior door'):s['state_properties']=a.plan[p][1];selected.append(s)
    elif group not in seen:seen.add(group);selected.append(s)
   print('PLANNED',k,len(a.plan),len(a.houses),dict(counts),dict(a.rejections),flush=True)
- assert totals['matched_enhanced_buildings']>=20 and totals['new_furniture_groups']>=100 and totals['new_bed_blocks']>=30
+ assert totals['matched_enhanced_buildings']>=30 and totals['new_furniture_groups']>=100 and totals['new_bed_blocks']>=30
  # Each bed consists of two neighboring, supported correctly oriented parts.
  for p,part in beds.items():
   x,y,z0=p;b,props=plan[p];dx,dz={'north':(0,-1),'south':(0,1),'east':(1,0),'west':(-1,0)}[props['facing']];q=(x+dx,y,z0+dz) if part=='foot' else (x-dx,y,z0-dz)
