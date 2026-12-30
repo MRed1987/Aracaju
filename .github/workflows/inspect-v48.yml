@@ -1,0 +1,34 @@
+name: Read-only v4.8 residential inspection
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/inspect-v48.yml','v4.8/inspect_world.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify and extract terrain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir out terrain
+          gh release download v4.6.0 -p Aracaju_Bairros_Vivos_v4.6.0.zip -O base.zip
+          echo '60577dac41de8ee5ce41fc5f577e0f6eb181469a0cdbbcaf9cca5bc382d44863  base.zip' | sha256sum -c
+      - run: |
+          pip install 'numpy<2' scipy shapely pillow nbtlib
+          python -u v4.8/inspect_world.py base.zip out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v48-inspection
+          path: |
+            out/*.npz
+            out/*.json
+          retention-days: 30
