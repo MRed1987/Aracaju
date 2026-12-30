@@ -1,0 +1,113 @@
+{
+  "stats": {
+    "entity_regions": 836,
+    "entity_chunks": 30303,
+    "traffic_points": 30524,
+    "walk_points": 6938,
+    "route_chunks": 1690,
+    "entity_total": 125099,
+    "peak_saved_entities_per_chunk": 1664,
+    "sections": 37579152,
+    "door_chunks": 148345,
+    "bed_chunks": 58,
+    "glass_chunks": 268233,
+    "ladder_chunks": 93083,
+    "fixture_chunks": 168426,
+    "foliage_chunks": 430411,
+    "light_chunks": 251113,
+    "carpet_chunks": 185730,
+    "chunks": 1391718,
+    "source_records": 8261,
+    "mapped": 8145,
+    "v46_matched": 39,
+    "review": 18,
+    "has_anchor": 2697,
+    "door_footprints": 4418,
+    "bed_footprints": 39,
+    "glass_footprints": 7961,
+    "ladder_footprints": 4668,
+    "fixture_footprints": 6126,
+    "foliage_footprints": 226,
+    "light_footprints": 8015,
+    "carpet_footprints": 6115
+  },
+  "entities": {
+    "minecraft:item_display": 40562,
+    "minecraft:block_display": 84378,
+    "minecraft:villager": 16,
+    "minecraft:text_display": 135,
+    "minecraft:tropical_fish": 8
+  },
+  "hotspots": [
+    [
+      [
+        271,
+        -502
+      ],
+      1664
+    ],
+    [
+      [
+        372,
+        -727
+      ],
+      1385
+    ],
+    [
+      [
+        269,
+        -502
+      ],
+      1368
+    ],
+    [
+      [
+        269,
+        -501
+      ],
+      1307
+    ],
+    [
+      [
+        372,
+        -728
+      ],
+      1202
+    ],
+    [
+      [
+        373,
+        -727
+      ],
+      1178
+    ],
+    [
+      [
+        271,
+        -501
+      ],
+      925
+    ],
+    [
+      [
+        373,
+        -728
+      ],
+      775
+    ],
+    [
+      [
+        371,
+        -727
+      ],
+      663
+    ],
+    [
+      [
+        372,
+        -729
+      ],
+      651
+    ]
+  ]
+}
