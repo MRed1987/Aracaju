@@ -8,7 +8,19 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Orla Cultura v4.3.0
+## Download — Orla Architecture v4.4.0
+
+**[Download the complete standalone world — Aracaju_Orla_Architecture_v4.4.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v4.4.0/Aracaju_Orla_Architecture_v4.4.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v4.4.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- Passarela do Artesão: reconstruct the previously inaccurate closed multistorey building as a 123.2 m open-air two-row craft promenade with 90 yellow booths, a white gateway, native displays and Portuguese labels. All 90 booths have exterior walking access; 678 open-sky central promenade cells.
+- Vidam Hotel Aracaju: reference-informed modern pale facade and blue-tinted glazing, flat rooftop with 18 dining groups, sheltered bar, parapet and an extended existing ladder accessing the roof.
+- Tropical Praia Hotel: reference-informed white and blue facade and blue glazing; original building volume and fixtures retained. Sal e Brasa: low red fascia, seven new dining groups and retained ground-floor access.
+- 37,755 native blocks changed; 116 new fixture/booth groups, 23 new signs. 6,204,549 unchanged block states verified in 56 changed chunks; 1,429 of 1,432 terrain region files and 8,746 existing archive entries unchanged. 27 superseded Passarela displays deliberately archived as recoverable NBT, all other audited display anchors retained. No block entities removed. Original resource pack and datapacks unchanged.
+- All 319 private official Minecraft Java 1.21.4 tests passed; ZIP CRC and release upload digest verified. SHA-256: `d65995c562e01b94a8ea920d06195134af9e8b85eb0fd3d0f8343e69283f9b03`.
+- [Passarela before/after](https://github.com/MRed1987/Aracaju/releases/download/v4.4.0/Aracaju_v4.4_passarela_overview.png) · [Passarela booth detail](https://github.com/MRed1987/Aracaju/releases/download/v4.4.0/Aracaju_v4.4_passarela_detail.png) · [Vidam before/after](https://github.com/MRed1987/Aracaju/releases/download/v4.4.0/Aracaju_v4.4_vidam_overview.png) · [Tropical before/after](https://github.com/MRed1987/Aracaju/releases/download/v4.4.0/Aracaju_v4.4_tropical_overview.png) · [Sal e Brasa before/after](https://github.com/MRed1987/Aracaju/releases/download/v4.4.0/Aracaju_v4.4_salebrasa_overview.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v4.4.0/architecture_validation.json) · [Server tests](https://github.com/MRed1987/Aracaju/releases/download/v4.4.0/server_test_results.json) · [Technical notes](v4.4/README.md).
+- Mapped horizontal scale; building heights, roof layout, booths, facade and fixtures are reference-informed approximations rather than a surveyed 1:1 architectural reconstruction. Previews are offline actual-block projections, not client screenshots.
+
+### Previous version — Orla Cultura v4.3.0
 
 **[Download the complete standalone world — Aracaju_Orla_Cultura_v4.3.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v4.3.0/Aracaju_Orla_Cultura_v4.3.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v4.3.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
