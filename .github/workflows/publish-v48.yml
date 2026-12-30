@@ -28,13 +28,16 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Install dependencies
-        run: python -m pip install numpy scipy shapely pillow
+        run: python -m pip install "numpy<2" scipy shapely pillow
       - name: Download exact validated v4.6.0 and verified residential source audit
         run: |
           gh release download v4.6.0 --pattern Aracaju_Bairros_Vivos_v4.6.0.zip
           echo '60577dac41de8ee5ce41fc5f577e0f6eb181469a0cdbbcaf9cca5bc382d44863  Aracaju_Bairros_Vivos_v4.6.0.zip' | sha256sum -c
           mkdir -p build-v48
-          gh run download 52748834081 --name v48-inspection --dir build-v48
+          if ! gh run download 52748834081 --name v48-inspection --dir build-v48; then
+            pip install nbtlib
+            python v4.8/inspect_world.py Aracaju_Bairros_Vivos_v4.6.0.zip build-v48
+          fi
           jq -e 'length==18' build-v48/audit.json >/dev/null
       - name: Fit accessible interiors with complete voxel verification
         run: |
@@ -56,7 +59,9 @@ jobs:
       - name: Verify native bed pairs, furniture and access on private Minecraft server
         env:
           ACCEPT_MOJANG_EULA: '1'
-        run: python v4.6/test_server.py Aracaju_Bairros_Vivos_v4.6.0.zip build-v48 server-1.21.4.jar
+        run: |
+          python v4.6/test_server.py Aracaju_Bairros_Vivos_v4.6.0.zip build-v48 server-1.21.4.jar
+          mv build-v48/overlay/residential46_server_test_results.json build-v48/overlay/residential48_server_test_results.json
       - name: Assemble complete standalone world and verify archive
         run: python v4.8/build.py package Aracaju_Bairros_Vivos_v4.6.0.zip build-v48
       - name: Publish only fully verified v4.8.0
