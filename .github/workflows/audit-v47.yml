@@ -1,0 +1,41 @@
+name: Read-only v4.7 world inventory
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/audit-v47.yml','v4.7/*.py','v4.7/*.cpp']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify and extract terrain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir out terrain
+          gh release download v4.6.0 -p Aracaju_Bairros_Vivos_v4.6.0.zip -O base.zip
+          echo '60577dac41de8ee5ce41fc5f577e0f6eb181469a0cdbbcaf9cca5bc382d44863  base.zip' | sha256sum -c
+          unzip -jq base.zip 'saves/Aracaju Ultimate/region/*.mca' -d terrain
+          test "$(ls terrain/*.mca | wc -l)" = 1432
+      - name: Count placed blocks across all 1432 regions
+        run: |
+          g++ -O3 -std=c++20 v4.7/scan.cpp -lz -o scan
+          ./scan terrain/*.mca > terrain.txt
+          wc -l terrain.txt
+      - name: Compare mapped footprints with blocks, entities and routes
+        run: |
+          pip install 'numpy<2' scipy shapely pillow nbtlib
+          python -u v4.7/report.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v47-inventory
+          path: out/
+          retention-days: 30
