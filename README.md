@@ -8,7 +8,20 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Living Centro v4.0.0
+## Download — Orla de Atalaia v4.1.0
+
+**[Download the complete standalone world — Aracaju_Orla_Atalaia_v4.1.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v4.1.0/Aracaju_Orla_Atalaia_v4.1.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v4.1.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- Three audited coastal sectors around the Arcos, coastal squares and lake/recreation area. 14,515 refinished one-metre surface cells, including mapped pedestrian and cycle corridors, squares, and three existing marked sports courts.
+- 13 native palms, 28 lights, 25 benches, 18 plant boxes; actual mapped concrete skate area with 3 banks, 3 funboxes, 4 ledges and 3 rails. All 97 objects have checked clear bypasses.
+- 15,825 changed voxels; 43,102,767 unchanged voxels verified in 403 changed terrain chunks. 1,423 of 1,432 terrain region files and 8,718 previous archive entries unchanged. All 1,616 original entity anchors in audits preserved; no existing block entities or displays retired, and all entity files, datapacks and original resource pack retained.
+- All 91 private official Minecraft Java 1.21.4 server checks passed. Complete archive CRC and release upload verification passed. Existing moving traffic/pedestrian/boat systems retained; new skate elements and furniture are static.
+- [Arcos overview](https://github.com/MRed1987/Aracaju/releases/download/v4.1.0/Aracaju_v4.1_arcos_overview.png) · [Arcos details](https://github.com/MRed1987/Aracaju/releases/download/v4.1.0/Aracaju_v4.1_arcos_detail.png) · [Coastal squares](https://github.com/MRed1987/Aracaju/releases/download/v4.1.0/Aracaju_v4.1_pracas_detail.png) · [Skate area](https://github.com/MRed1987/Aracaju/releases/download/v4.1.0/Aracaju_v4.1_lagos_detail.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v4.1.0/orla_validation.json) · [Server tests](https://github.com/MRed1987/Aracaju/releases/download/v4.1.0/server_test_results.json) · [Technical notes](v4.1/README.md).
+- Mapped horizontal scale; paving, new furniture and skate equipment are original reference-informed approximations rather than a measured architectural survey. Images are offline actual-geometry renders, not client screenshots. Existing special landmark models retained; no claim of an exact full waterfront reconstruction or skating simulation.
+
+Published ZIP SHA-256: `3c49397d08878a3200dfc69ca03e9441bebf9011a04f048608bf051597aee4aa`.
+
+### Previous version — Living Centro v4.0.0
 
 **[Download the complete standalone world — Aracaju_Living_Centro_v4.0.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v4.0.0/Aracaju_Living_Centro_v4.0.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v4.0.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
