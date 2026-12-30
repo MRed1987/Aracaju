@@ -7,3 +7,10 @@ The v4.7 inventory flagged 18 mapped residential footprints. Ten ground floors r
 The build checks changed chunks against a block plan and tests every new fixture position, bed pair, entry and sampled approach on copied chunks in a private official server. The images are offline projections. No in-client FPS measurement was made. The 63 densest reviewed chunks are documented in density.json and preserved.
 
 Geographic source © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, from the bundled neighborhood extract. The furniture is illustrative and does not reproduce private floor plans.
+
+## Project records
+
+- [Tour and per-building decisions in Danish](RUNDTUR.md)
+- [Detailed placement checks](verified.json)
+- [Density findings and expansion beyond the mapped sample](ANALYSE.md)
+- [Build log](https://github.com/MRed1987/Aracaju/actions/runs/52749354791)

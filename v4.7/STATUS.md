@@ -24,3 +24,7 @@ Grundlag er [versionshistorikken til og med 4.6](https://github.com/MRed1987/Ara
 Tilføj sted, version, kildedata, ændrede koordinater eller OSM-id'er og testresultat efter hver etape. Markér, hvis en ændring erstatter en ældre konstruktion. Bevar historiske oplysninger om, hvad der blev ændret.
 
 Dette er et register over dokumenteret arbejde. De maskinelle markeringer i v4.7 omfatter den tidligere beskyttelsesliste, ruteområder, gemte objekter og v4.6-id'er. De dækker ikke nødvendigvis alle specialbyggerier ovenfor. En umarkeret bygning kræver stadig lokal kontrol før redigering.
+
+## Opfølgning i v4.8
+
+[Casas](../v4.8/README.md) gennemgik samtlige 18 boliger i den oprindelige liste. Ti stueetager blev indrettet. Otte blev bevaret. Brug [oversigten med OSM-id'er og besøgspunkter](../v4.8/RUNDTUR.md) ved nye indgreb. De oprindelige v4.7-lister beskriver stadig v4.6 og må ikke behandles som udestående arbejde. [Objekttæthed og områder uden for kortudtrækket](../v4.8/ANALYSE.md) er undersøgt separat.
