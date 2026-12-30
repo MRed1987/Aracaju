@@ -1,0 +1,13 @@
+# Aracaju 1:1 — Orla Cultura v4.3.0
+
+Complete standalone Minecraft Java 1.21.4 save; no mods or previous release needed. Built from the exact published v4.2.0 release with the entire city retained.
+
+- **Feira do Turista:** colourful artisan booths, ceramics, textiles, souvenirs and regional food counters; dining tables and lanterns. A two-block-wide new opening through the actual existing market masonry connects the furnished hall to the existing exterior pedestrian network. Native black-and-white wave-pattern entrance floor interpretation, with a Portuguese entrance sign.
+- **Centro de Cultura e Arte J. Inácio:** originally designed art display plinths, regional craft exhibits, gallery seating and Portuguese labels. Safe portions of the existing white upper facade recoloured yellow based on reference photographs. Keep all original windows and roof.
+- **Passarela do Artesanato:** fill safe ground-floor spaces with smaller native craft kiosks, shelves and goods. Keep the existing saved shell and earlier inventory; full correction to the real open-air layout remains future work.
+- All new furniture groups have an independently checked ground-floor exterior route and two-cell clear front aisle. No existing entities or block entities retired. All previous datapacks, moving city systems, resource pack and unaffected native block states are retained.
+- Official Minecraft Java 1.21.4 private server verification, full archive CRC and release upload validation required before publication.
+
+Sources: OpenStreetMap contributors (ODbL): [Feira do Turista](https://www.openstreetmap.org/way/529107006), [Centro de Cultura e Arte J. Inácio](https://www.openstreetmap.org/way/93266699), [Passarela do Artesanato](https://www.openstreetmap.org/way/379849928); [Feira craft and food categories](https://guia.melhoresdestinos.com.br/feira-do-turista-182-4873-l.html), [reference entrance photo](https://www.abraceomundo.com/feira-do-turista-de-aracaju-uma-opcao-pratica-para-quem-esta-na-orla-de-atalaia/), [J. Inácio façade reference](https://sergipeemfotos.blogspot.com/2014/06/centro-de-arte-e-cultura-j-inacio-orla.html), [reference cultural exhibits and Passarela](https://www.temqueir.com.br/2020/10/orla-de-atalaia-aracaju.html).
+
+Mapped horizontal footprint at the existing 1 metre raster; interior fixtures and new entrance placement are original reference-informed approximations, not a measured building survey or exact shop list. Only independently safe native wall segments are recoloured. No new simulated vehicles in this stage. Images are offline actual stored-block projections (roof removed in the illustrations); text/item display entities are not depicted. Not client screenshots.
