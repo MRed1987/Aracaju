@@ -1,0 +1,89 @@
+"""Audit genuine mapped open coastal recreation and pedestrian areas, on v4.0 saved blocks."""
+import sys,math,json,zipfile,subprocess,importlib.util
+from pathlib import Path
+import numpy as np
+from PIL import Image
+from shapely import Point,box,contains_xy
+from shapely.ops import unary_union
+HERE=Path(__file__).resolve().parent
+p=HERE.parent/('v4.0' if (HERE.parent/'v4.0').exists() else 'v40')/'audit.py'
+spec=importlib.util.spec_from_file_location('audit40',p);a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a)
+Saved,project,sourcegeom,sha,PREFIX,extract,colors=a.Saved,a.project,a.sourcegeom,a.sha,a.PREFIX,a.extract,a.colors
+from planner import route_points
+BASE_SHA='83bf26f7593498c195e38549f19eb25384171119594dbf91417a27d9dedac5a8'
+BBOX='(-10.9975,-37.0555,-10.9720,-37.0335)'
+# Distinct coastal stretches; no overlap of audited rectangles.
+REGIONS={'arcos':(5880,6352,-2800,-2370),'pracas':(6352,6768,-3490,-2950),'lagos':(6768,7248,-4190,-3550)}
+LANDMARKS=[(5741,-2232,100),(6034,-2571,80),(6481,-3365,85),(6824,-3676,95),(2865,1665,110)]
+def fetch(out):
+ q=f'[out:json][timeout:60];(way["highway"~"^(footway|pedestrian|cycleway|path)$"]{BBOX};way["leisure"~"^(pitch|park|playground|sports_centre|skatepark|recreation_ground)$"]{BBOX};way["place"="square"]{BBOX};way["natural"="water"]{BBOX};way["waterway"]{BBOX};);out geom;'
+ for url in ('https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'):
+  try:
+   subprocess.run(['curl','-fLsS','--max-time','90','-A','Aracaju-Minecraft-Orla/4.1','-G','--data-urlencode','data='+q,url,'-o',str(out/'raw.json')],check=True)
+   d=json.loads((out/'raw.json').read_text());assert not d.get('remark')
+   rows=[{'id':i['id'],'type':'way','coords':[[x['lon'],x['lat']] for x in i['geometry']],'tags':{k:v for k,v in i.get('tags',{}).items() if k in ('name','highway','place','area','surface','width','access','foot','motor_vehicle','leisure','sport','natural','waterway','lit','bridge','bicycle','footway')}} for i in d['elements'] if i['type']=='way' and len(i.get('geometry',[]))>1]
+   assert len(rows)>20 and any(r['tags'].get('highway')=='footway' for r in rows)
+   return {'source':url,'osm_timestamp':d['osm3s']['timestamp_osm_base'],'bbox':BBOX,'attribution':'© OpenStreetMap contributors; ODbL 1.0; https://www.openstreetmap.org/copyright','ways':rows}
+  except Exception as e:print('Source attempt',url,str(e)[:250],flush=True)
+ raise RuntimeError('No verified coastal geometry')
+def run(base,out):
+ assert sha(base)==BASE_SHA;out.mkdir(parents=True,exist_ok=True)
+ source=fetch(out);(out/'coastal_source.json').write_text(json.dumps(source,ensure_ascii=False))
+ z=zipfile.ZipFile(base);one=json.loads(z.read(PREFIX+'arnis_one_world.json'));world=Saved(z,out/'partial');public=json.loads(z.read('osm_public_buildings.json'))
+ traffic,walk=route_points(z)
+ bld=[g for f in public['buildings'] if (g:=sourcegeom(f,one)) is not None and g.geom_type in ('Polygon','MultiPolygon')]
+ roads=[]
+ for r in json.loads(z.read('osm_streets.json'))['ways']:
+  if r['tags'].get('highway') in ('footway','pedestrian','cycleway','path','steps'):continue
+  q=sourcegeom({'type':'way','coords':r['coords']},one)
+  if q is not None and q.geom_type=='LineString':roads.append(q.buffer(5.2 if r['tags'].get('highway') in ('primary','secondary','tertiary') else 3.4,cap_style=2))
+ locked={tuple(map(int,l.split())) for l in (HERE.parent/'v2.4/protected_chunks.txt').read_text().splitlines() if l.strip()}
+ metadata={}
+ features=[(f,g) for f in source['ways'] if (g:=sourcegeom(f,one)) is not None]
+ for k,(x0,x1,z0,z1) in REGIONS.items():
+  b=box(x0,z0,x1,z1);y0,y1=-1590,-1538
+  X,Z=np.meshgrid(np.arange(x0,x1)+.5,np.arange(z0,z1)+.5);positions=np.column_stack((X.ravel(),Z.ravel()))
+  def mask(g):return contains_xy(g,X,Z)
+  def combined(ls):return mask(unary_union(ls)) if ls else np.zeros(X.shape,bool)
+  v,n,e=extract(world,(x0,x1,z0,z1,y0,y1));dt=traffic.query(positions)[0].reshape(X.shape).astype('float32');dw=walk.query(positions)[0].reshape(X.shape).astype('float32')
+  path=[];cycle=[];squares=[];recreation=[];water=[];sport=[];fs=[]
+  for f,g in features:
+   if not g.intersects(b):continue
+   t=f['tags'];h=t.get('highway','');l=t.get('leisure','')
+   if t.get('access') in ('private','no') or t.get('foot')=='no':continue
+   if h in ('footway','pedestrian','path','cycleway'):
+    if t.get('bridge')=='yes' or t.get('footway')=='crossing':continue
+    wid=2.2 if h=='pedestrian' else 1.2
+    try:wid=max(.6,min(3.5,float(t['width'])/2))
+    except (ValueError,KeyError):pass
+    (cycle if h=='cycleway' else path).append(g.buffer(wid,cap_style=2) if g.geom_type=='LineString' else g)
+   elif t.get('natural')=='water' or t.get('waterway'):water.append(g.buffer(3) if g.geom_type=='Polygon' else g.buffer(6))
+   elif g.geom_type=='Polygon':
+    if t.get('place')=='square':squares.append(g)
+    elif l=='pitch':sport.append(g); 
+    elif l in ('park','playground','skatepark','sports_centre','recreation_ground'):recreation.append(g)
+   else:continue
+   fs.append({'id':f['id'],'tags':t,'geometry':g.__geo_interface__})
+  paths=combined(path);cycles=combined(cycle);plaza=combined(squares);recs=combined(recreation);pitches=combined(sport)
+  road=combined([q for q in roads if q.intersects(b)]);building=combined([q.buffer(2) for q in bld if q.intersects(b)])
+  protected=combined([Point(x,z).buffer(r) for x,z,r in LANDMARKS]);wet=combined(water)
+  lock=np.zeros(X.shape,bool)
+  for cx,cz in locked:
+   xa=max(0,cx*16-x0);xb=min(x1-x0,(cx+1)*16-x0);za=max(0,cz*16-z0);zb=min(z1-z0,(cz+1)*16-z0)
+   if xa<xb and za<zb:lock[za:zb,xa:xb]=True
+  # Conservative extent of every previous display, including large and translated models.
+  for en in e:
+   x,Y,z0a=en['pos'];tr=en['transformation'];r=max(5,math.sqrt(sum(float(q)**2 for q in tr.get('scale',[])))+math.sqrt(sum(float(q)**2 for q in tr.get('translation',[])))+6)
+   xa=max(0,math.floor(x-r-x0));xb=min(X.shape[1],math.ceil(x+r-x0)+1);za=max(0,math.floor(z0a-r-z0));zb=min(X.shape[0],math.ceil(z0a+r-z0)+1)
+   if xa<xb and za<zb:protected[za:zb,xa:xb]|=(X[za:zb,xa:xb]-x)**2+(Z[za:zb,xa:xb]-z0a)**2<=r*r
+  allmask=(paths|cycles|plaza|recs|pitches)
+  np.savez_compressed(out/(k+'.npz'),v=v,names=np.array(n),mask=allmask,path=paths,cycle=cycles,plaza=plaza,recreation=recs,pitch=pitches,road=road,building=building,protect=protected,lock=lock,wet=wet,traffic=dt,walk=dw)
+  (out/(k+'_entities.json')).write_text(json.dumps(e,ensure_ascii=False))
+  metadata[k]={'origin':[y0,z0,x0],'bounds':[x0,x1,z0,z1,y0,y1],'features':fs,'entity_count':len(e),'mask_cells':int(allmask.sum())}
+  top=np.max(np.where(v>0,np.arange(v.shape[0],dtype=np.int16)[:,None,None],-1),axis=0);zz,xx=np.indices(top.shape);palette=np.array([colors(a0) for a0 in n],np.uint8);img=palette[v[np.maximum(top,0),zz,xx]]
+  for m,c in ((paths,[246,218,156]),(cycles,[247,95,90]),(plaza,[245,219,75]),(pitches,[75,220,130]),(protected,[130,70,200])):
+   img[m]=np.round(.55*img[m]+.45*np.array(c)).astype(np.uint8)
+  Image.fromarray(img).resize((img.shape[1]*2,img.shape[0]*2),Image.Resampling.NEAREST).save(out/(k+'_audit.png'))
+  print('REGION',k,'paths',int(paths.sum()),'cycle',int(cycles.sum()),'plaza',int(plaza.sum()),'recreation',int(recs.sum()),'pitch',int(pitches.sum()),'protected',int(protected.sum()),'lock',int(lock.sum()),'entity',len(e),flush=True)
+ (out/'audit.json').write_text(json.dumps(metadata,ensure_ascii=False))
+if __name__=='__main__':run(Path(sys.argv[1]),Path(sys.argv[2]))
