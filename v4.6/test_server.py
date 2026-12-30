@@ -74,7 +74,7 @@ def main(base,work,jar):
       cmd(f'data get block {x} {y} {z} id');s=wait('has the following block data:',30);assert 'minecraft:bed' in s,s
       test['native_bed_block_entity']=True;test['part']=r['bed_part']
      result['tests'].append(test);print('PASS',r,flush=True)
-   cmd('forceload remove all');wait('Marked|Removed|No chunks',30);time.sleep(2)
+   cmd('forceload remove all');wait('Unmarked|Marked|Removed|No chunks',30);time.sleep(2)
   # Check every new native sign's UUID, text, and tag. Prior market display entities
   # were independently preserved byte-for-byte; no sampling of their private contents.
   for r in report['signs']:

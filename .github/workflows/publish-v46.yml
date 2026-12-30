@@ -1,4 +1,4 @@
-name: Build, test and publish Bairros Vivos v4.6 — preserve native lights
+name: Build, test and publish Bairros Vivos v4.6 — preserve native lights and bounded test batches
 on:
   workflow_dispatch:
   push:
