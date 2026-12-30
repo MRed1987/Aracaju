@@ -8,7 +8,17 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Orla Architecture v4.4.0
+## Download — Atalaia Hotéis v4.5.0
+
+**[Download the complete standalone world — Aracaju_Atalaia_Hoteis_v4.5.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v4.5.0/Aracaju_Atalaia_Hoteis_v4.5.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v4.5.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
+
+- Reference-informed facade repairs at Celi, ibis budget, Praia e Mar and Via Mar Praia hotels; 131 new native furnishing groups including 96 guest desk groups on 17 floors. Rainha da Peixada and former mapped Coco Sergipe ground floors receive dining groups; Coco receives a new verified access opening. 11 decorative white sill/glass accents at Praia e Mar.
+- 5,621 changed native blocks, 5,073 facade material swaps, 4,229,643 unchanged block states verified across 38 changed chunks. 1,429 of 1,432 terrain region files and 8,760 existing archive entries unchanged. All entity regions, existing block entities, datapacks and resource pack retained.
+- All 557 private official Minecraft Java 1.21.4 checks passed; complete ZIP CRC and release upload digest verified. SHA-256: `a87d196bf988c99158a8608296fac16ef2e5a34b396ddd26129846b3aeb1796d`.
+- [Celi before/after](https://github.com/MRed1987/Aracaju/releases/download/v4.5.0/Aracaju_v4.5_celi_overview.png) · [ibis before/after](https://github.com/MRed1987/Aracaju/releases/download/v4.5.0/Aracaju_v4.5_ibis_overview.png) · [Praia e Mar before/after](https://github.com/MRed1987/Aracaju/releases/download/v4.5.0/Aracaju_v4.5_praiaemar_overview.png) · [Via Mar before/after](https://github.com/MRed1987/Aracaju/releases/download/v4.5.0/Aracaju_v4.5_viamar_overview.png) · [Rainha fixtures](https://github.com/MRed1987/Aracaju/releases/download/v4.5.0/Aracaju_v4.5_rainha_detail.png) · [Coco fixtures](https://github.com/MRed1987/Aracaju/releases/download/v4.5.0/Aracaju_v4.5_coco_detail.png) · [Validation](https://github.com/MRed1987/Aracaju/releases/download/v4.5.0/hotel_validation.json) · [Server tests](https://github.com/MRed1987/Aracaju/releases/download/v4.5.0/server_test_results.json) · [Technical notes](v4.5/README.md).
+- Mapped horizontal scale; facade colors and interiors are interpretations, not a fully measured architectural survey. Via Mar's overlapping source polygons allow only conservative material swaps. Coco's current operator and restaurant upper-floor access were not verified. Previews are offline actual-block projections, not client screenshots.
+
+### Previous version — Orla Architecture v4.4.0
 
 **[Download the complete standalone world — Aracaju_Orla_Architecture_v4.4.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v4.4.0/Aracaju_Orla_Architecture_v4.4.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v4.4.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
