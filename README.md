@@ -8,7 +8,17 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Atalaia Hotéis v4.5.0
+## Download — Bairros Vivos v4.6.0
+
+**[Download the complete world (1.61 GB)](https://github.com/MRed1987/Aracaju/releases/download/v4.6.0/Aracaju_Bairros_Vivos_v4.6.0.zip)** · [39-stop teleport tour in Danish](v4.6/RUNDTUR.md) · [Previews and validation files](https://github.com/MRed1987/Aracaju/releases/tag/v4.6.0)
+
+Back up your previous world, then extract `saves/Aracaju Ultimate` into your Minecraft Java 1.21.4 saves folder. Keep the bundled datapacks and resource pack. No mods or prior downloads required.
+
+Three small areas near Grageru (13 buildings), Atalaia (7) and Farolândia (19) now have 492 furniture groups across 117 floors, including 117 functional beds. The update changes 3,749 facade blocks. Room layouts are approximations. [Scope and limitations](v4.6/README.md).
+
+[Build and server tests](https://github.com/MRed1987/Aracaju/actions/runs/52745191257) passed with 883 checks on copied chunks and a full ZIP CRC check. SHA-256: `60577dac41de8ee5ce41fc5f577e0f6eb181469a0cdbbcaf9cca5bc382d44863`.
+
+## Previous download — Atalaia Hotéis v4.5.0
 
 **[Download the complete standalone world — Aracaju_Atalaia_Hoteis_v4.5.0.zip](https://github.com/MRed1987/Aracaju/releases/download/v4.5.0/Aracaju_Atalaia_Hoteis_v4.5.0.zip)** (1.61 GB). [Release notes and all downloads](https://github.com/MRed1987/Aracaju/releases/tag/v4.5.0). Minecraft Java Edition **1.21.4**, no mods or previous release needed. Extract and move `saves/Aracaju Ultimate` into your saves folder, backing up any earlier edition.
 
