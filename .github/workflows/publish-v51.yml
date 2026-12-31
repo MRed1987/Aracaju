@@ -1,4 +1,4 @@
-name: Build, test and publish Coberturas v5.1
+name: Build, test and publish Coberturas v5.1 · preserve capped utilities
 on:
   workflow_dispatch:
   push:

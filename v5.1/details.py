@@ -17,6 +17,8 @@ def plan(k,r,data,world=None):
  door=mask(lambda b:b.endswith('_door') and b!='iron_door')[v]
  glass=mask(lambda b:'glass' in b)[v].any(axis=0)
  fittings=mask(lambda b:b in ('iron_block','iron_trapdoor','iron_bars','chiseled_quartz_block','blue_concrete','blue_terracotta','cauldron','water','barrel','ladder','lightning_rod','end_rod','lodestone') or b.endswith(('_fence_gate','_wall')))[surface]
+ legacy=mask(lambda b:b in ('polished_blackstone_slab','dark_prismarine_slab','daylight_detector','stone_pressure_plate'))[surface]|mask(lambda b:b in ('blue_concrete','black_concrete','iron_bars','ladder'))[v].any(axis=0)
+ fittings |= legacy
  gates=mask(lambda b:b.endswith('_fence_gate') or b in ('iron_door','iron_bars'))[v].any(axis=0)
  safe=~(lock|road)&(dist<31)&(x>12)&(z>12)&(x<179)&(z<179)
  opens=door.any(axis=0)|glass
@@ -35,14 +37,14 @@ def plan(k,r,data,world=None):
  # Reject uneven surfaces and roof components carrying earlier installations.
  usable=wall[surface]&(t>3)&(t<len(v)-5)
  ceiling=usable&(v[t-1,z,x]==0)&(v[t-2,z,x]==0)
- cand=ceiling&safe&(minimum_filter(t,5)==maximum_filter(t,5))&minimum_filter(usable,5)&maximum_filter(opens,19)&~maximum_filter(fittings,21)
+ cand=ceiling&safe&(minimum_filter(t,5)==maximum_filter(t,5))&minimum_filter(usable,5)&maximum_filter(opens,19)&~maximum_filter(fittings,31)
  a.stats['roof_candidates']=int(cand.sum())
  used=[]
  for g in np.unique(t[cand]).tolist():
   cc,_=label(usable&(t==g))
   for cid in np.unique(cc[cand&(t==g)]).tolist():
    roof=cc==cid
-   if roof.sum()<36 or roof.sum()>440 or (roof&maximum_filter(fittings,7)).any():continue
+   if roof.sum()<36 or roof.sum()>440 or (roof&maximum_filter(fittings,9)).any():continue
    if not (roof&opens).any():continue
    for w,u in np.argwhere(cand&roof).tolist():
     if any((u-X)**2+(w-Z)**2<24**2 for X,Z in used):continue
