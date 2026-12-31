@@ -10,13 +10,14 @@ def run(base,out):
  roads=[];targets=[]
  for f in json.loads(zfile.read('osm_streets.json'))['ways']:
   t=f['tags']
-  if not t.get('highway') or len(f['coords'])<2:continue
+  if not (t.get('highway') or t.get('service')=='driveway') or len(f.get('coords',[]))<2:continue
   line=LineString([streets.project(one,lat,lon) for lon,lat in f['coords']])
   if line.length<1:continue
   drive=t.get('service')=='driveway'
   if drive and 10<=line.length<=50 and not t.get('tunnel') and not t.get('bridge'):
    targets.append((f['id'],line))
   roads.append((f['id'],line.buffer(2 if drive or t.get('highway') in ('steps','cycleway','footway','path') else 5)))
+ assert len(targets)>0
  tree=STRtree([p for _,p in roads]);out.mkdir(exist_ok=True)
  metadata={}
  for ident,line in targets:
