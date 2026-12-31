@@ -1,0 +1,69 @@
+street,osm_way,type,block_x,block_y,block_z,command
+Rua Conego José Félix de Oliveira,82285499,canopy,6151,-1577,-3910,/tp @s 6145.5 -1579 -3909.5 -90 -15
+Rua Conego José Félix de Oliveira,82285499,shade,6171,-1575,-3894,/tp @s 6171.5 -1579 -3887.5 180 -15
+Rua B,173642758,shade,-79,-1574,4055,/tp @s -72.5 -1577 4055.5 90 -15
+Rua Fabio Aparecido Santos,168899514,shade,-1072,-1572,-9814,/tp @s -1074.5 -1576 -9813.5 -90 -15
+Rua Fabio Aparecido Santos,168899514,shade,-1062,-1572,-9820,/tp @s -1061.5 -1576 -9825.5 0 -15
+Rua Fabio Aparecido Santos,168899514,shade,-1086,-1572,-9818,/tp @s -1085.5 -1576 -9819.5 0 -15
+Rua Coronel Andrade,119329033,ac,2882,-1570,-10284,
+Rua Coronel Andrade,119329033,shade,2902,-1566,-10367,/tp @s 2907.5 -1570 -10366.5 90 -15
+Rua Coronel Andrade,119329033,shade,2879,-1567,-10321,/tp @s 2885.5 -1571 -10320.5 90 -15
+Rua Bruna Mayara Lopes dos Santos,81738055,shade,3559,-1569,-12150,/tp @s 3563.5 -1573 -12149.5 90 -15
+Rua Bruna Mayara Lopes dos Santos,81738055,shade,3650,-1568,-12173,/tp @s 3644.5 -1571 -12172.5 -90 -15
+Rua Bruna Mayara Lopes dos Santos,81738055,shade,3630,-1569,-12165,/tp @s 3626.5 -1572 -12164.5 -90 -15
+Rua Bruna Mayara Lopes dos Santos,81738055,shade,3648,-1569,-12118,/tp @s 3648.5 -1573 -12123.5 0 -15
+Rua Bruna Mayara Lopes dos Santos,81738055,shade,3663,-1569,-12115,/tp @s 3663.5 -1573 -12118.5 0 -15
+Rua Verde Prata,150935921,shade,2505,-1571,-14949,/tp @s 2499.5 -1574 -14948.5 -90 -15
+Rua Juarez Carvalho,186239274,ac,5602,-1572,-7699,/tp @s 5602.5 -1574 -7696.5 180 -15
+Rua Juarez Carvalho,186239274,shade,5530,-1571,-7681,/tp @s 5530.5 -1575 -7685.5 0 -15
+Rua M1,227366708,canopy,-2205,-1572,-9437,/tp @s -2204.5 -1574 -9430.5 180 -15
+Rua M1,227366708,ac,-2166,-1572,-9422,
+Rua M1,227366708,canopy,-2204,-1572,-9408,/tp @s -2203.5 -1574 -9409.5 0 -15
+Rua M1,227366708,shade,-2113,-1571,-9392,/tp @s -2112.5 -1574 -9393.5 0 -15
+Rua M1,227366708,shade,-2058,-1570,-9390,/tp @s -2057.5 -1574 -9392.5 0 -15
+Rua José Steremberg,82233442,shade,5895,-1576,-3443,/tp @s 5899.5 -1579 -3442.5 90 -15
+Rua José Steremberg,82233442,shade,5943,-1576,-3429,/tp @s 5941.5 -1579 -3428.5 -90 -15
+Rua José Steremberg,82233442,shade,5914,-1575,-3396,/tp @s 5912.5 -1579 -3395.5 -90 -15
+Rua José Steremberg,82233442,shade,5908,-1575,-3344,/tp @s 5902.5 -1579 -3343.5 -90 -15
+Rua Maruim,305260222,ac,5682,-1573,-10778,/tp @s 5682.5 -1575 -10779.5 0 -15
+Rua Monte das Oliveira,84069930,shade,3195,-1573,-5827,/tp @s 3198.5 -1577 -5826.5 90 -15
+Rua Dr. José Calumby,1497347877,canopy,3948,-1572,-9621,
+Rua Dr. José Calumby,1497347877,shade,3973,-1570,-9658,/tp @s 3973.5 -1574 -9653.5 180 -15
+Rua Deodoro da Fonseca,322781650,canopy,-1255,-1549,-7597,
+Rua Deodoro da Fonseca,322781650,shade,-1271,-1546,-7606,/tp @s -1270.5 -1550 -7610.5 0 -15
+Rua Deodoro da Fonseca,322781650,shade,-1312,-1543,-7598,/tp @s -1311.5 -1547 -7603.5 0 -15
+Rua Francisco Alves Lima,82690590,shade,2792,-1568,-9794,/tp @s 2786.5 -1572 -9793.5 -90 -15
+Rua Rodrigues Dórea,81176327,canopy,3600,-1574,-8396,/tp @s 3594.5 -1576 -8395.5 -90 -15
+Rua Rodrigues Dórea,81176327,ac,3571,-1574,-8327,/tp @s 3575.5 -1576 -8326.5 90 -15
+Rua Rodrigues Dórea,81176327,shade,3570,-1572,-8315,/tp @s 3576.5 -1576 -8314.5 90 -15
+Rua Rodrigues Dórea,81176327,shade,3552,-1572,-8299,/tp @s 3558.5 -1576 -8298.5 90 -15
+Rua São Lucas,97787263,ac,7442,-1575,-12375,/tp @s 7442.5 -1577 -12376.5 0 -15
+Rua São Lucas,97787263,ac,7510,-1574,-12383,/tp @s 7510.5 -1576 -12385.5 0 -15
+Rua São Lucas,97787263,shade,7507,-1573,-12373,/tp @s 7507.5 -1576 -12378.5 0 -15
+Rua São Lucas,97787263,shade,7428,-1573,-12372,/tp @s 7428.5 -1577 -12374.5 0 -15
+Rua São Lucas,97787263,shade,7523,-1573,-12369,/tp @s 7523.5 -1577 -12370.5 0 -15
+Rua Arnaldo Dantas,82694394,shade,4975,-1571,-11977,/tp @s 4975.5 -1575 -11970.5 180 -15
+Rua Arnaldo Dantas,82694394,shade,4988,-1571,-11976,/tp @s 4988.5 -1575 -11969.5 180 -15
+Rua Arnaldo Dantas,82694394,shade,4951,-1572,-11929,
+Rua Arnaldo Dantas,82694394,shade,5014,-1572,-11929,/tp @s 5014.5 -1576 -11932.5 0 -15
+Rua Arnaldo Dantas,82694394,shade,4903,-1572,-11923,/tp @s 4903.5 -1576 -11928.5 0 -15
+Travessa José Rodrigues,82540163,shade,5305,-1574,-9736,
+Rua Alagoas,84269398,shade,1369,-1574,-12033,/tp @s 1369.5 -1578 -12036.5 0 -15
+Rua Ferroviário José Matias de Siqueira,168775482,ac,2741,-1574,-5581,/tp @s 2745.5 -1576 -5580.5 90 -15
+Avenida José Correia Santos Neto,170003785,ac,-2,-1576,-8697,/tp @s -1.5 -1578 -8699.5 0 -15
+Travessa Ayrton Senna,207731516,ac,-4597,-1573,9860,/tp @s -4596.5 -1575 9854.5 0 -15
+Travessa Vitória,167283721,shade,3172,-1562,-14949,
+Rua Valdemar Francisco das Chagas,84270851,ac,294,-1576,-13409,
+Rua Valdemar Francisco das Chagas,84270851,shade,315,-1573,-13548,/tp @s 319.5 -1577 -13547.5 90 -15
+Rua Valdemar Francisco das Chagas,84270851,shade,300,-1574,-13465,/tp @s 302.5 -1577 -13464.5 90 -15
+Rua Valdemar Francisco das Chagas,84270851,shade,296,-1573,-13448,/tp @s 298.5 -1577 -13447.5 90 -15
+Avenida Guanabara,514052801,ac,2862,-1571,-10043,
+Avenida Guanabara,514052801,shade,2939,-1570,-10046,
+Avenida Guanabara,514052801,shade,2987,-1569,-10036,
+Avenida Guanabara,514052801,shade,3002,-1569,-10035,/tp @s 3002.5 -1573 -10032.5 180 -15
+Rua Vereador João Menezes Oliveira,125833541,shade,5369,-1573,-12668,/tp @s 5369.5 -1577 -12673.5 0 -15
+Rua Maria Ramos Mendonça,164768060,tank,2548,-1571,-183,/tp @s 2552.5 -1571 -182.5 90 15
+Rua César Augusto Leite,164071320,shade,365,-1571,-2094,/tp @s 365.5 -1575 -2087.5 180 -15
+Rua César Augusto Leite,164071320,shade,387,-1571,-2084,/tp @s 387.5 -1575 -2077.5 180 -15
+Rua César Augusto Leite,164071320,shade,284,-1570,-2076,/tp @s 284.5 -1574 -2081.5 0 -15
+Rua Florianópolis,81660857,shade,3495,-1569,-10869,/tp @s 3495.5 -1573 -10862.5 180 -15
