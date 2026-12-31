@@ -8,7 +8,9 @@ def run(base,out):
  blocked={tuple(map(int,l.split())) for l in Path('v2.4/protected_chunks.txt').read_text().splitlines() if l.strip()}
  traffic,walk=streets.route_points(zfile)
  roads=[];targets=[]
- for f in json.loads(zfile.read('osm_streets.json'))['ways']:
+ ways={f['id']:f for f in json.loads(zfile.read('osm_streets.json'))['ways']}
+ ways.update({f['id']:f for f in json.loads(zfile.read('osm_neighborhoods.json'))['features'] if f['tags'].get('service')=='driveway'})
+ for f in ways.values():
   t=f['tags']
   if not (t.get('highway') or t.get('service')=='driveway') or len(f.get('coords',[]))<2:continue
   line=LineString([streets.project(one,lat,lon) for lon,lat in f['coords']])
