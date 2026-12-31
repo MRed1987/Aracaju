@@ -32,3 +32,7 @@ Dette er et register over dokumenteret arbejde. De maskinelle markeringer i v4.7
 ## Opfølgning i v4.9
 
 [Espaços](../v4.9/ANALYSE.md) har gennemgået alle 100 prioriterede felter fra v4.8. 152 rum i 71 felter er indrettet. Bevar [dørene og adgangspositionerne](../v4.9/rooms.csv) ved senere arbejde. Rummene er afgrænset ud fra blokke. De har ingen dokumenteret bygningsfunktion. Feltlisten er nu behandlet og kan ikke genbruges som en liste over manglende inventar.
+
+## Opfølgning i v5.0
+
+[Ruas](../v5.0/ANALYSE.md) undersøger [50 navngivne gadeudsnit](../v5.0/streets.csv) og ændrer 46. Bevar 157 behandlede murstykker og 176 blomsterbede. Den præcise placering fremgår af ruas50_validation.json i verdensarkivet. Brug besøgspunkterne ved senere kontrol. Veje, fortovsbelægning og bygningernes indretning blev ikke ombygget i denne etape.

@@ -7,3 +7,5 @@ This pass surveys 50 separate stretches of mapped residential streets. It change
 The images show the front wall plane with changes highlighted in gold. Colors are indicative and foreground objects are omitted. These are comparison diagrams. Tests use actual saved chunks on an isolated Minecraft server. Client graphics and performance have not been tested.
 
 Based on the SHA-256 verified v4.9.0 world and bundled geographic data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+[Tour in Danish](RUNDTUR.md) · [All street samples](streets.csv) · [Scope and validation](ANALYSE.md)
