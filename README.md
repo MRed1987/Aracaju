@@ -8,7 +8,17 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Pátios v5.2.0
+## Download — Jardins v5.3.0
+
+**[Download the complete world (1.62 GB)](https://github.com/MRed1987/Aracaju/releases/download/v5.3.0/Aracaju_Jardins_v5.3.0.zip)** · [43 stops and garden plans](v5.3/RUNDTUR.md) · [Inventory](v5.3/details.csv) · [Six diagrams and reports](https://github.com/MRed1987/Aracaju/releases/tag/v5.3.0)
+
+Back up your previous world and move it out of the way before extracting `saves/Aracaju Ultimate` into your saves folder. Use Java 1.21.4 with the included datapacks and resource pack. No mods required.
+
+43 open garden gates across 22 street sections, including 15 with short wooden fences. All 447 new blocks replace air. The [server build](https://github.com/MRed1987/Aracaju/actions/runs/52960798935) passed 1,049 checks. Garden designs are interpretations of existing terrain. [Method and limitations](v5.3/ANALYSE.md).
+
+SHA-256: `de29ba101aeb2245a437d75b81dd4163de114f8a24bafa3a61d8d5df7614d923`.
+
+## Previous download — Pátios v5.2.0
 
 **[Download the complete world (1.62 GB)](https://github.com/MRed1987/Aracaju/releases/download/v5.2.0/Aracaju_Patios_v5.2.0.zip)** · [50 stops](v5.2/RUNDTUR.md) · [Inventory](v5.2/details.csv) · [Eight before-and-after diagrams and reports](https://github.com/MRed1987/Aracaju/releases/tag/v5.2.0)
 

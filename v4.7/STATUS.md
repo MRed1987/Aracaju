@@ -44,3 +44,7 @@ Dette er et register over dokumenteret arbejde. De maskinelle markeringer i v4.7
 ## Opfølgning i v5.2
 
 [Pátios](../v5.2/ANALYSE.md) ændrede 30 af de samme 50 gadeudsnit samt tre særskilte indkørsler. Brug [oversigten](../v5.2/details.csv) til at undgå gentagelser. Bevar alle tre passager og adgang ved de 24 døre. De 131 øvrige indkørsler kræver en ny vurdering, før der eventuelt kan bygges der.
+
+## Opfølgning i v5.3
+
+[Jardins](../v5.3/ANALYSE.md) tilføjede 43 åbne havelåger i 22 gadeudsnit. 15 har træhegn på begge sider. Bevar [lågerne](../v5.3/details.csv) og deres fem felter lange passager. Kortlæg eksisterende adgang til fortove før yderligere arbejde ved disse steder. Der er ikke fastlagt skel.
