@@ -7,3 +7,5 @@ New details include small sheltered porches, flush patterned paving outside exis
 Existing v5.0 and v5.1 test positions are protected. Server tests check the changed blocks, entrance clearances, clear lanes and visit positions. Preview images are offline projections with approximate colors and geometry. No in-client performance test.
 
 Geographic data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+[Walking tour](RUNDTUR.md) · [Inventory](details.csv) · [Validation and limitations](ANALYSE.md)

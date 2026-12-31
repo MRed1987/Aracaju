@@ -36,3 +36,11 @@ Dette er et register over dokumenteret arbejde. De maskinelle markeringer i v4.7
 ## Opfølgning i v5.0
 
 [Ruas](../v5.0/ANALYSE.md) undersøger [50 navngivne gadeudsnit](../v5.0/streets.csv) og ændrer 46. Bevar 157 behandlede murstykker og 176 blomsterbede. Den præcise placering fremgår af ruas50_validation.json i verdensarkivet. Brug besøgspunkterne ved senere kontrol. Veje, fortovsbelægning og bygningernes indretning blev ikke ombygget i denne etape.
+
+## Opfølgning i v5.1
+
+[Coberturas](../v5.1/RUNDTUR.md) tilføjede 49 solskærme, seks overdækninger, 12 klimaanlæg og en vandtank i 29 af de 50 gadeudsnit. Bevar de [68 detaljer](../v5.1/details.csv) og 57 besøgspunkter.
+
+## Opfølgning i v5.2
+
+[Pátios](../v5.2/ANALYSE.md) ændrede 30 af de samme 50 gadeudsnit samt tre særskilte indkørsler. Brug [oversigten](../v5.2/details.csv) til at undgå gentagelser. Bevar alle tre passager og adgang ved de 24 døre. De 131 øvrige indkørsler kræver en ny vurdering, før der eventuelt kan bygges der.

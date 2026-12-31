@@ -1,0 +1,51 @@
+street,osm_way,type,block_x,block_y,block_z,command
+Rua Conego José Félix de Oliveira,82285499,threshold,6161,-1580,-3876,/tp @s 6162.5 -1579 -3877.5 0 25
+Rua B,173642758,garden,-180,-1577,4159,/tp @s -174.5 -1577 4159.5 90 0
+Rua Fabio Aparecido Santos,168899514,threshold,-949,-1577,-9889,/tp @s -949.5 -1576 -9884.5 180 25
+Rua Matapoã,83432622,threshold,4764,-1575,-4293,/tp @s 4763.5 -1574 -4288.5 180 25
+Rua Cristóvão de Barros,82542658,garden,5749,-1580,-9082,/tp @s 5754.5 -1580 -9081.5 90 0
+Rua Coronel Andrade,119329033,threshold,2890,-1571,-10346,/tp @s 2889.5 -1570 -10341.5 180 25
+Rua Coronel Andrade,119329033,garden,2848,-1572,-10237,/tp @s 2853.5 -1572 -10236.5 90 0
+Rua Coronel Andrade,119329033,garden,2862,-1572,-10237,/tp @s 2867.5 -1572 -10236.5 90 0
+Rua Bruna Mayara Lopes dos Santos,81738055,porch,3573,-1574,-12141,/tp @s 3577.5 -1573 -12139.5 90 0
+Rua Bruna Mayara Lopes dos Santos,81738055,threshold,3621,-1574,-12121,/tp @s 3622.5 -1573 -12124.5 0 25
+Rua 62,446492620,garden,-2383,-1568,-13835,/tp @s -2377.5 -1568 -13834.5 90 0
+Rua Verde Prata,150935921,garden,2477,-1576,-15057,/tp @s 2481.5 -1576 -15056.5 90 0
+Rua Verde Prata,150935921,garden,2489,-1576,-15040,/tp @s 2493.5 -1576 -15039.5 90 0
+Rua Rua Maria Barros,83432855,garden,3349,-1574,-4705,/tp @s 3354.5 -1574 -4704.5 90 0
+Rua Juarez Carvalho,186239274,garden,5549,-1574,-7726,/tp @s 5549.5 -1574 -7720.5 180 0
+Rua Juarez Carvalho,186239274,garden,5573,-1575,-7725,/tp @s 5578.5 -1575 -7724.5 90 0
+Rua Jurandi Gomes de Santana,82691954,threshold,2608,-1572,-9360,/tp @s 2607.5 -1571 -9358.5 180 25
+Rua Jurandi Gomes de Santana,82691954,garden,2541,-1573,-9342,/tp @s 2546.5 -1573 -9341.5 90 0
+Rua Jurandi Gomes de Santana,82691954,garden,2553,-1573,-9321,/tp @s 2558.5 -1573 -9320.5 90 0
+Rua José Steremberg,82233442,threshold,5890,-1580,-3440,/tp @s 5889.5 -1579 -3436.5 180 25
+Rua Monte das Oliveira,84069930,garden,3311,-1577,-5925,/tp @s 3314.5 -1577 -5924.5 90 0
+Rua Monte das Oliveira,84069930,garden,3293,-1579,-5847,/tp @s 3298.5 -1579 -5846.5 90 0
+Rua Dr. José Calumby,1497347877,threshold,3979,-1574,-9617,/tp @s 3980.5 -1573 -9619.5 0 25
+Rua Deodoro da Fonseca,322781650,threshold,-1205,-1558,-7624,/tp @s -1206.5 -1557 -7624.5 -90 25
+Rua Rodrigues Dórea,81176327,threshold,3553,-1577,-8264,/tp @s 3557.5 -1576 -8262.5 90 25
+Rua São Lucas,97787263,threshold,7445,-1578,-12375,/tp @s 7446.5 -1577 -12376.5 0 25
+Rua São Lucas,97787263,threshold,7438,-1578,-12351,/tp @s 7439.5 -1577 -12354.5 0 25
+Rua Arnaldo Dantas,82694394,threshold,4888,-1576,-11976,/tp @s 4887.5 -1575 -11971.5 180 25
+Rua M,755873994,threshold,-4009,-1551,-11565,/tp @s -4007.5 -1550 -11568.5 0 25
+Rua M,755873994,threshold,-4049,-1550,-11580,/tp @s -4047.5 -1549 -11583.5 0 25
+Rua M,755873994,garden,-3898,-1553,-11529,/tp @s -3892.5 -1553 -11528.5 90 0
+Rua Alagoas,84269398,threshold,1320,-1579,-12036,/tp @s 1321.5 -1578 -12039.5 0 25
+Rua Alagoas,84269398,porch,1329,-1579,-12029,/tp @s 1333.5 -1578 -12027.5 90 0
+Rua Alagoas,84269398,threshold,1422,-1578,-12001,/tp @s 1426.5 -1577 -11999.5 90 25
+Rua Ferroviário José Matias de Siqueira,168775482,threshold,2745,-1577,-5608,/tp @s 2747.5 -1576 -5606.5 90 25
+Rua Ferroviário José Matias de Siqueira,168775482,threshold,2739,-1577,-5566,/tp @s 2743.5 -1576 -5564.5 90 25
+Avenida José Correia Santos Neto,170003785,garden,-31,-1579,-8736,/tp @s -25.5 -1579 -8735.5 90 0
+Rua Valdemar Francisco das Chagas,84270851,threshold,280,-1579,-13402,/tp @s 279.5 -1578 -13397.5 180 25
+Rua Capitão Edvaldo Lima Santos,619013519,threshold,7270,-1579,-4610,/tp @s 7274.5 -1578 -4608.5 90 25
+Rua Leopoldo Mesquita,1196297773,garden,4962,-1578,-8380,/tp @s 4967.5 -1578 -8379.5 90 0
+Rua Leopoldo Mesquita,1196297773,garden,4902,-1576,-8364,/tp @s 4904.5 -1576 -8363.5 90 0
+Avenida Guanabara,514052801,garden,2896,-1574,-10060,/tp @s 2901.5 -1574 -10059.5 90 0
+Rua A5,668377856,threshold,674,-1579,-2442,/tp @s 672.5 -1578 -2442.5 -90 25
+Rua C,317081491,garden,1434,-1576,3605,/tp @s 1439.5 -1576 3605.5 90 0
+Rua C,317081491,garden,1415,-1575,3645,/tp @s 1420.5 -1575 3645.5 90 0
+Rua Maria Ramos Mendonça,164768060,garden,2558,-1575,-222,/tp @s 2563.5 -1575 -221.5 90 0
+Rua Maria Ramos Mendonça,164768060,garden,2516,-1575,-188,/tp @s 2521.5 -1575 -187.5 90 0
+Acesso 137433347,137433347,carport,3933,-1573,-1605,/tp @s 3942.5 -1576 -1602.5 90 0
+Acesso 767654563,767654563,carport,2154,-1576,-5637,/tp @s 2156.5 -1579 -5645.5 0 0
+Acesso 976252887,976252887,carport,-1196,-1535,-12071,/tp @s -1197.5 -1538 -12061.5 180 0

@@ -8,7 +8,25 @@ A real-world recreation of Aracaju, Sergipe, Brazil, for Minecraft Java Edition.
 - Game mode: Creative
 - Minecraft Java Edition **1.21.4** recommended for Ultimate Edition (no mods required; keep bundled datapacks)
 
-## Download — Ruas v5.0.0
+## Download — Pátios v5.2.0
+
+**[Download the complete world (1.62 GB)](https://github.com/MRed1987/Aracaju/releases/download/v5.2.0/Aracaju_Patios_v5.2.0.zip)** · [50 stops](v5.2/RUNDTUR.md) · [Inventory](v5.2/details.csv) · [Eight before-and-after diagrams and reports](https://github.com/MRed1987/Aracaju/releases/tag/v5.2.0)
+
+Back up your previous world and move it out of the way before extracting `saves/Aracaju Ultimate` into your saves folder. Use Java 1.21.4 with the included datapacks and resource pack. No mods required.
+
+24 paved entrances including two covered porches, 23 garden trees and three open carports. The [server build](https://github.com/MRed1987/Aracaju/actions/runs/52918188054) passed 1,520 checks. The designs are interpretations fitted to existing terrain. [Method and limitations](v5.2/ANALYSE.md).
+
+SHA-256: `c9ce6f4c41ab6978cb45aed4dc6d6bd2be1dd0a40d315dd5b96ffaf22176ea61`.
+
+## Previous download — Coberturas v5.1.0
+
+[Complete world (1.62 GB)](https://github.com/MRed1987/Aracaju/releases/download/v5.1.0/Aracaju_Coberturas_v5.1.0.zip) · [57 stops](v5.1/RUNDTUR.md) · [Inventory](v5.1/details.csv) · [Diagrams and reports](https://github.com/MRed1987/Aracaju/releases/tag/v5.1.0)
+
+49 sunshades, six entrance canopies, 12 air conditioning units and one rooftop water tank across 29 street sections. All 310 server checks passed.
+
+SHA-256: `cd27e74196d0a6c20e117b19df061fb50074af5d07c79e0aec7e1ddbf7c07218`.
+
+## Previous download — Ruas v5.0.0
 
 **[Download the complete world (1.62 GB)](https://github.com/MRed1987/Aracaju/releases/download/v5.0.0/Aracaju_Ruas_v5.0.0.zip)** · [34 stops](v5.0/RUNDTUR.md) · [Street inventory](v5.0/streets.csv) · [Facade diagrams and reports](https://github.com/MRed1987/Aracaju/releases/tag/v5.0.0)
 
