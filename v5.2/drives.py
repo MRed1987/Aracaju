@@ -6,9 +6,9 @@ def run(base,out):
  assert streets.sha(base)==BASE
  zfile=zipfile.ZipFile(base);one=json.loads(zfile.read(streets.PREFIX+'arnis_one_world.json'))
  blocked={tuple(map(int,l.split())) for l in Path('v2.4/protected_chunks.txt').read_text().splitlines() if l.strip()}
- traffic,walk=streets.route_points(z)
+ traffic,walk=streets.route_points(zfile)
  roads=[];targets=[]
- for f in json.loads(z.read('osm_streets.json'))['ways']:
+ for f in json.loads(zfile.read('osm_streets.json'))['ways']:
   t=f['tags']
   if not t.get('highway') or len(f['coords'])<2:continue
   line=LineString([streets.project(one,lat,lon) for lon,lat in f['coords']])
