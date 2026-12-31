@@ -1,0 +1,34 @@
+name: Read-only v5.1 residential inspection
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/inspect-v51.yml','v5.1/survey51.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify and extract terrain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir out terrain
+          gh release download v5.0.0 -p Aracaju_Ruas_v5.0.0.zip -O base.zip
+          echo 'cfd1d7cd0449a42075ab5ab41272dce9ae1f3f6a9425745069599bf14f42e736  base.zip' | sha256sum -c
+      - run: |
+          pip install 'numpy<2' scipy shapely pillow nbtlib
+          python -u v5.1/survey51.py base.zip out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v51-inspection
+          path: |
+            out/*.npz
+            out/*.json
+          retention-days: 30
