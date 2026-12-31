@@ -1,4 +1,4 @@
-name: Build, test and publish Coberturas v5.1 · preserve capped utilities
+name: Build, test and publish Coberturas v5.1 · preserve capped utilities at roof height
 on:
   workflow_dispatch:
   push:
