@@ -1,0 +1,119 @@
+name: Build, test and publish Ruas v5.0
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v50.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: aracaju-publish-v5-0
+  cancel-in-progress: true
+jobs:
+  publish:
+    if: github.repository == 'MRed1987/Aracaju'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies
+        run: python -m pip install "numpy<2" scipy shapely pillow
+      - name: Download exact validated v4.9.0 and verified street survey
+        run: |
+          gh release download v4.9.0 --pattern Aracaju_Espacos_v4.9.0.zip
+          echo '6bd2b2c996296af3373c5e2b91a1a70b30ed71c78faf430059b2e3ef71cd4236  Aracaju_Espacos_v4.9.0.zip' | sha256sum -c
+          mkdir -p build-v50
+          if ! gh run download 52880111194 --name v50-inspection --dir build-v50; then
+            pip install nbtlib
+            python v5.0/streets.py Aracaju_Espacos_v4.9.0.zip build-v50
+          fi
+          jq -e 'length==50' build-v50/audit.json >/dev/null
+      - name: Improve street frontages with complete voxel verification
+        run: |
+          set -o pipefail
+          python v5.0/build50.py build Aracaju_Espacos_v4.9.0.zip build-v50 | tee build-v50/build.log
+      - name: Save residential checkpoint and previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: v50-residential-checkpoint
+          path: |
+            build-v50/residential_validation.json
+            build-v50/build.log
+            build-v50/overlay/previews/Aracaju_v5.0_*.png
+          retention-days: 7
+      - name: Download verified Minecraft Java 1.21.4 server
+        run: |
+          curl -fL --retry 2 -o server-1.21.4.jar https://piston-data.mojang.com/v1/objects/4707d00eb834b446575d89a61a11b5d548d8c001/server.jar
+          echo '4707d00eb834b446575d89a61a11b5d548d8c001  server-1.21.4.jar' | sha1sum -c
+      - name: Verify facade materials, planting and access on private Minecraft server
+        env:
+          ACCEPT_MOJANG_EULA: '1'
+        run: |
+          python v4.6/test_server.py Aracaju_Espacos_v4.9.0.zip build-v50 server-1.21.4.jar
+          mv build-v50/overlay/residential46_server_test_results.json build-v50/overlay/ruas50_server_test_results.json
+      - name: Assemble complete standalone world and verify archive
+        run: python v5.0/build50.py package Aracaju_Espacos_v4.9.0.zip build-v50
+      - name: Publish only fully verified v5.0.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd build-v50
+          cp overlay/previews/Aracaju_v5.0_*.png .
+          cp ../v5.0/README.md release-notes.md
+          printf '\n## Verified build statistics\n\n' >> release-notes.md
+          jq -r '.verified_stats | to_entries[] | "- \(.key): \(.value)"' residential_validation.json >> release-notes.md
+          release_json=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -c '.[] | select(.tag_name=="v5.0.0")' | head -n1)
+          if [[ -z "$release_json" ]]; then
+            release_json=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" -f tag_name=v5.0.0 -f target_commitish="$GITHUB_SHA" -f name='Aracaju 1:1 — Ruas v5.0.0' -f body="$(cat release-notes.md)" -F draft=true -F prerelease=false)
+          fi
+          release_id=$(jq -r '.id' <<< "$release_json")
+          if [[ "$(jq -r '.draft' <<< "$release_json")" != true ]]; then
+            echo "v5.0.0 already published; refusing to replace published assets."
+            exit 1
+          fi
+          for file in Aracaju_Ruas_v5.0.0.zip Aracaju_v5.0_*.png residential_validation.json server_test_results.json release_validation.json; do
+            expected_size=$(stat -c %s "$file")
+            expected_sha="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            asset=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" --jq ".[] | select(.name==\"$file\")")
+            if [[ -n "$asset" ]]; then
+              if [[ "$(jq -r '.state' <<< "$asset")" == uploaded && "$(jq -r '.size' <<< "$asset")" == "$expected_size" && "$(jq -r '.digest' <<< "$asset")" == "$expected_sha" ]]; then
+                echo "Already verified: $file"
+                continue
+              fi
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$(jq -r '.id' <<< "$asset")"
+            fi
+            curl --fail-with-body --silent --show-error --max-time 1200 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" \
+              -H "Accept: application/vnd.github+json" \
+              --data-binary "@$file" \
+              "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$release_id/assets?name=$file" > asset.json
+            jq -e --arg name "$file" --arg digest "$expected_sha" --argjson size "$expected_size" '.name==$name and .size==$size and .state=="uploaded" and .digest==$digest' asset.json
+          done
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$release_id" -F draft=false -F prerelease=false -f make_latest=true -f body="$(cat release-notes.md)" --jq '.html_url'
+      - name: Save diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v50-residential-validation
+          path: |
+            build-v50/audit.json
+            build-v50/build.log
+            build-v50/residential_validation.json
+            build-v50/server_test_results.json
+            build-v50/release_validation.json
+            build-v50/minecraft_server_test.log
+            build-v50/overlay/previews/Aracaju_v5.0_*.png
+          if-no-files-found: warn
+
